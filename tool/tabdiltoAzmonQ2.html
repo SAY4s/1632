@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تبدیل‌گر سوالات آزمون</title>
+
+<style>
+:root{
+ --bg:#0c1018;
+ --panel:#151c29;
+ --panel2:#111a28;
+ --border:#2a374b;
+ --text:#edf2fa;
+ --muted:#9aa9bd;
+ --primary:#818cf8;
+ --green:#34d399;
+ --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#202c46 0%,transparent 55%),var(--bg);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+ line-height:1.8;
+}
+button,input,textarea{font:inherit}
+.container{
+ width:min(940px,calc(100% - 28px));
+ margin:auto;
+ padding:38px 0;
+}
+.header{margin-bottom:28px}
+.logo{
+ display:flex;align-items:center;justify-content:center;
+ width:52px;height:52px;background:#29345c;
+ border:1px solid #4858a2;border-radius:15px;
+ font-size:25px;margin-bottom:12px;
+}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+.panel{
+ background:rgba(21,28,41,.97);
+ border:1px solid var(--border);
+ border-radius:17px;padding:23px;margin-bottom:17px;
+ box-shadow:0 12px 35px rgba(0,0,0,.15);
+}
+.panel-title{font-size:16px;margin:0 0 17px}
+.upload{
+ display:block;border:2px dashed #465574;
+ background:#111a29;border-radius:14px;
+ padding:30px 15px;text-align:center;cursor:pointer;
+ transition:.2s;
+}
+.upload:hover,.upload.drag{
+ border-color:var(--primary);background:#1b2540;
+}
+.upload-icon{font-size:36px;margin-bottom:8px}
+.upload-title{font-weight:bold;font-size:15px}
+.upload-hint{color:var(--muted);font-size:12px;margin-top:5px}
+#file{display:none}
+.file-info{
+ display:none;background:var(--panel2);
+ border:1px solid var(--border);border-radius:10px;
+ padding:12px;margin-top:12px;font-size:13px;
+ overflow-wrap:anywhere;
+}
+.or{
+ text-align:center;color:var(--muted);
+ margin:18px 0;font-size:12px;
+}
+textarea{
+ display:block;width:100%;min-height:220px;
+ background:#0c121d;color:var(--text);
+ border:1px solid var(--border);border-radius:12px;
+ padding:15px;resize:vertical;outline:none;
+ line-height:2;direction:rtl;
+}
+textarea:focus{border-color:var(--primary)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{
+ border:0;border-radius:10px;padding:12px 18px;
+ cursor:pointer;transition:.2s;font-size:13px;font-weight:bold;
+}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#818cf8,#6366f1);color:white}
+.secondary{background:#263449;color:var(--text);border:1px solid #3a4b64}
+.danger{background:#4a2634;color:#ffb6c1;border:1px solid #73364b}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stat{
+ background:#111a28;border:1px solid var(--border);
+ padding:15px;border-radius:12px;min-width:0;
+}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{display:block;font-size:24px;font-weight:bold;margin-top:5px;overflow-wrap:anywhere}
+.status{
+ margin-top:16px;padding:12px 14px;
+ background:#111a28;border-radius:10px;
+ font-size:13px;color:var(--muted);overflow-wrap:anywhere;
+}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+pre{
+ direction:ltr;text-align:left;white-space:pre-wrap;
+ overflow-wrap:anywhere;word-break:break-word;
+ background:#0c121d;border:1px solid var(--border);
+ padding:15px;border-radius:11px;color:#c7d2fe;
+ font-family:Consolas,monospace;font-size:12px;
+ line-height:1.8;max-height:350px;overflow:auto;margin:0;
+}
+.year-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.year-tag{
+ background:#253455;border:1px solid #405889;
+ color:#c7d2fe;border-radius:20px;padding:4px 12px;font-size:12px;
+}
+.footer{text-align:center;color:#68778d;font-size:11px;padding:12px}
+@media(max-width:650px){
+ .container{width:calc(100% - 22px);padding:24px 0}
+ .panel{padding:16px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .actions{flex-direction:column}
+ button{width:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+ <div class="logo">⇄</div>
+ <h1>تبدیل‌گر سوالات آزمون</h1>
+ <p class="subtitle">تبدیل متن و فایل TXT به JSON با تشخیص سال و درس</p>
+</header>
+
+<section class="panel">
+ <h2 class="panel-title">۱. ورودی اطلاعات</h2>
+
+ <label class="upload" id="drop">
+  <div class="upload-icon">📄</div>
+  <div class="upload-title">انتخاب فایل TXT</div>
+  <div class="upload-hint">یا فایل را اینجا رها کن</div>
+  <input type="file" id="file" accept=".txt,text/plain">
+ </label>
+
+ <div class="file-info" id="fileInfo"></div>
+
+ <div class="or">ـــــــ یا متن را مستقیماً وارد کن ـــــــ</div>
+
+ <textarea id="inputText"
+ placeholder="متن سوالات را اینجا Paste کن..."></textarea>
+
+ <div class="actions">
+  <button class="secondary" id="pasteText">📋 چسباندن از کلیپ‌بورد</button>
+  <button class="secondary" id="clearInput">پاک کردن متن ورودی</button>
+ </div>
+
+ <div class="actions">
+  <button class="primary" id="convert">شروع تبدیل</button>
+  <button class="secondary" id="download" disabled>دانلود JSON</button>
+  <button class="danger" id="reset">پاک کردن همه</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="panel-title">۲. نتیجه پردازش</h2>
+
+ <div class="stats">
+  <div class="stat">
+   <span class="stat-label">سؤالات استخراج‌شده</span>
+   <strong class="stat-value" id="count">۰</strong>
+  </div>
+  <div class="stat">
+   <span class="stat-label">خطاها</span>
+   <strong class="stat-value" id="errors">۰</strong>
+  </div>
+  <div class="stat">
+   <span class="stat-label">تعداد درس‌ها</span>
+   <strong class="stat-value" id="sections">۰</strong>
+  </div>
+  <div class="stat">
+   <span class="stat-label">تعداد سال‌ها</span>
+   <strong class="stat-value" id="years">۰</strong>
+  </div>
+ </div>
+
+ <div class="year-list" id="yearList"></div>
+ <div class="status" id="status">منتظر ورود اطلاعات هستیم.</div>
+</section>
+
+<section class="panel">
+ <h2 class="panel-title">۳. گزارش خطاها</h2>
+ <pre id="log">هنوز پردازشی انجام نشده است.</pre>
+</section>
+
+<section class="panel">
+ <h2 class="panel-title">۴. خروجی JSON</h2>
+
+ <div class="actions" style="margin-top:0;margin-bottom:14px">
+  <button class="primary" id="copyJSON" disabled>📋 کپی کل JSON</button>
+  <button class="secondary" id="copyPlain" disabled>کپی متن ساده سؤالات</button>
+ </div>
+
+ <pre id="preview">[]</pre>
+ <div class="status" id="copyStatus">خروجی پس از تبدیل نمایش داده می‌شود.</div>
+</section>
+
+<footer class="footer">تبدیل‌گر آفلاین سوالات آزمون</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let selectedFile = null;
+let output = [];
+
+function normalizeDigits(value){
+ return String(value)
+  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
+function showFile(){
+ const box=$("fileInfo");
+ if(!selectedFile){
+  box.style.display="none";
+  return;
+ }
+ box.style.display="block";
+ box.textContent="فایل انتخاب‌شده: "+selectedFile.name+
+  " | حجم: "+(selectedFile.size/1024).toFixed(1)+" KB";
+}
+
+$("file").addEventListener("change",e=>{
+ selectedFile=e.target.files[0]||null;
+ showFile();
+});
+
+$("drop").addEventListener("dragover",e=>{
+ e.preventDefault();
+ $("drop").classList.add("drag");
+});
+
+$("drop").addEventListener("dragleave",()=>{
+ $("drop").classList.remove("drag");
+});
+
+$("drop").addEventListener("drop",e=>{
+ e.preventDefault();
+ $("drop").classList.remove("drag");
+ selectedFile=e.dataTransfer.files[0]||null;
+ showFile();
+});
+
+async function copyToClipboard(text){
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+   return true;
+  }
+ }catch(e){}
+
+ try{
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.style.position="fixed";
+  area.style.opacity="0";
+  area.style.left="-9999px";
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  const success=document.execCommand("copy");
+  area.remove();
+  return success;
+ }catch(e){
+  return false;
+ }
+}
+
+$("pasteText").addEventListener("click",async()=>{
+ try{
+  const text=await navigator.clipboard.readText();
+  if(!text){
+   $("copyStatus").textContent="کلیپ‌بورد خالی است.";
+   return;
+  }
+  $("inputText").value=text;
+  $("copyStatus").textContent="متن از کلیپ‌بورد وارد شد.";
+ }catch(e){
+  $("copyStatus").textContent=
+   "اجازه دسترسی داده نشد؛ از Ctrl+V برای چسباندن استفاده کن.";
+  $("inputText").focus();
+ }
+});
+
+$("clearInput").addEventListener("click",()=>{
+ $("inputText").value="";
+ $("inputText").focus();
+});
+
+function parseTXT(raw){
+ const lines=raw
+  .replace(/^\uFEFF/,"")
+  .replace(/\r/g,"")
+  .split("\n");
+
+ let year=null;
+ let section="";
+ let questions=[];
+ let errors=[];
+ let sections=new Set();
+ let years=new Set();
+ let block=[];
+ let blockStart=0;
+
+ function processBlock(){
+  const b=block.map(x=>x.trim()).filter(Boolean);
+  const start=blockStart;
+  block=[];
+
+  if(!b.length)return;
+
+  if(year===null){
+   errors.push("خط "+start+": سال این سؤال مشخص نشده است.");
+   return;
+  }
+
+  if(b.length<6){
+   errors.push("خط "+start+": بلوک سؤال ناقص است: "+b.join(" | "));
+   return;
+  }
+
+  const answerLine=normalizeDigits(b[b.length-1]);
+  const answerMatch=answerLine.match(
+   /^[\s]*(?:پاسخ\s*[:：]?\s*)?([1-4])[\s.،)]*$/
+  );
+
+  if(!answerMatch){
+   errors.push("خط "+start+": پاسخ صحیح ۱ تا ۴ پیدا نشد.");
+   return;
+  }
+
+  const answer=Number(answerMatch[1])-1;
+  const options=b.slice(-5,-1);
+  const question=b.slice(0,-5).join("\n").trim();
+
+  if(options.length!==4 || !question){
+   errors.push("خط "+start+": ساختار سؤال نامعتبر است.");
+   return;
+  }
+
+  questions.push({
+   q:question,
+   o:options,
+   a:answer,
+   y:year,
+   s:section
+  });
+ }
+
+ for(let i=0;i<lines.length;i++){
+  const original=lines[i];
+  const line=original.trim();
+  const normalized=normalizeDigits(line);
+
+  if(!line){
+   processBlock();
+   continue;
+  }
+
+  // تشخیص سال با نشانگر @year
+  const yearMatch=normalized.match(
+   /^@year\s*[:：]?\s*((?:13|14)\d{2})\s*$/i
+  );
+
+  if(yearMatch){
+   processBlock();
+   year=Number(yearMatch[1]);
+   years.add(year);
+   continue;
+  }
+
+  // تشخیص سال با عبارت مستقل سال
+  const plainYear=normalized.match(
+   /^سال\s*[:：]?\s*((?:13|14)\d{2})\s*$/i
+  );
+
+  if(plainYear){
+   processBlock();
+   year=Number(plainYear[1]);
+   years.add(year);
+   continue;
+  }
+
+  // تشخیص عنوان درس
+  const sectionMatch=line.match(/^@section\s+(.+)/i);
+
+  if(sectionMatch){
+   processBlock();
+   section=sectionMatch[1].trim();
+   sections.add(section);
+   continue;
+  }
+
+  if(block.length===0)blockStart=i+1;
+  block.push(original);
+ }
+
+ processBlock();
+
+ return {questions,errors,sections,years};
+}
+
+function updateOutput(result){
+ output=result.questions;
+
+ $("count").textContent=output.length.toLocaleString("fa-IR");
+ $("errors").textContent=result.errors.length.toLocaleString("fa-IR");
+ $("sections").textContent=result.sections.size.toLocaleString("fa-IR");
+ $("years").textContent=result.years.size.toLocaleString("fa-IR");
+
+ const sortedYears=[...result.years].sort((a,b)=>a-b);
+
+ $("yearList").innerHTML=sortedYears.length
+  ?sortedYears.map(y=>'<span class="year-tag">'+y+'</span>').join("")
+  :"";
+
+ $("log").textContent=result.errors.length
+  ?result.errors.join("\n")
+  :"هیچ خطایی شناسایی نشد.";
+
+ $("preview").textContent=JSON.stringify(output.slice(0,10),null,2);
+
+ const enabled=output.length>0;
+ $("download").disabled=!enabled;
+ $("copyJSON").disabled=!enabled;
+ $("copyPlain").disabled=!enabled;
+
+ if(enabled){
+  $("status").innerHTML=
+   '<span class="good">✓ پردازش تمام شد؛ '+
+   output.length.toLocaleString("fa-IR")+
+   ' سؤال استخراج شد.</span>';
+ }else{
+  $("status").innerHTML=
+   '<span class="bad">هیچ سؤالی استخراج نشد. ساختار فایل را بررسی کن.</span>';
+ }
+}
+
+$("convert").addEventListener("click",async()=>{
+ const pasted=$("inputText").value;
+ let raw="";
+
+ if(pasted.trim()){
+  raw=pasted;
+ }else if(selectedFile){
+  raw=await selectedFile.text();
+ }else{
+  alert("فایل انتخاب کن یا متن را Paste کن.");
+  return;
+ }
+
+ $("convert").disabled=true;
+ $("status").textContent="در حال پردازش...";
+
+ try{
+  const result=parseTXT(raw);
+  updateOutput(result);
+ }catch(error){
+  $("status").innerHTML=
+   '<span class="bad">خطا: '+escapeHTML(error.message)+'</span>';
+ }
+
+ $("convert").disabled=false;
+});
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+$("copyJSON").addEventListener("click",async()=>{
+ if(!output.length)return;
+
+ const success=await copyToClipboard(JSON.stringify(output,null,2));
+
+ $("copyStatus").textContent=success
+  ?"✓ کل JSON کپی شد."
+  :"کپی خودکار ممکن نشد؛ خروجی را دستی انتخاب کن.";
+});
+
+$("copyPlain").addEventListener("click",async()=>{
+ if(!output.length)return;
+
+ const text=output.map((item,index)=>{
+  return [
+   `سؤال ${index+1} - سال ${item.y} - ${item.s}`,
+   item.q,
+   ...item.o.map((option,i)=>(i+1)+") "+option),
+   "پاسخ صحیح: "+(item.a+1)
+  ].join("\n");
+ }).join("\n\n--------------------\n\n");
+
+ const success=await copyToClipboard(text);
+
+ $("copyStatus").textContent=success
+  ?"✓ متن ساده سؤالات کپی شد."
+  :"کپی خودکار ممکن نشد.";
+});
+
+$("download").addEventListener("click",()=>{
+ const blob=new Blob(
+  [JSON.stringify(output,null,2)],
+  {type:"application/json;charset=utf-8"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="arshad-converted.json";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+$("reset").addEventListener("click",()=>{
+ selectedFile=null;
+ output=[];
+
+ $("file").value="";
+ $("inputText").value="";
+ $("fileInfo").style.display="none";
+
+ $("count").textContent="۰";
+ $("errors").textContent="۰";
+ $("sections").textContent="۰";
+ $("years").textContent="۰";
+
+ $("yearList").innerHTML="";
+ $("status").textContent="منتظر ورود اطلاعات هستیم.";
+ $("log").textContent="هنوز پردازشی انجام نشده است.";
+ $("preview").textContent="[]";
+ $("copyStatus").textContent="خروجی پس از تبدیل نمایش داده می‌شود.";
+
+ $("download").disabled=true;
+ $("copyJSON").disabled=true;
+ $("copyPlain").disabled=true;
+});
+</script>
+</body>
+</html>
