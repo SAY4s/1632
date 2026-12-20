@@ -1,0 +1,664 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سودوکو</title>
+<meta name="claude:search" content="بازی سودوکو کامل به زبان فارسی با چهار سطح دشواری. پازل‌ها جواب یکتا دارند. شامل یادداشت‌نویسی، واگرد، راهنما، شمارنده اشتباه، زمان‌سنج و صفحه‌کلید. جدول ۹ در ۹ با مربع‌های ۳ در ۳، مشابه بازی‌های Sudoku و پازل‌های عددی روزنامه.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+  /* Layout: one centered column — header, difficulty, stats, board, tools, number pad, rules. Board is a printed-puzzle grid; user entries are "pen blue", givens are "print black". */
+  :root{
+    --bg:#eceff3; --surface:#fafbfc; --ink:#1a2230; --ink-soft:#5d6878;
+    --line:#cfd6df; --line-strong:#1a2230;
+    --accent:#2a55d1; --on-accent:#ffffff;
+    --peer:#e4e9f2; --same:#cbd7f2; --sel:#b3c6f4;
+    --err:#c62f2f; --err-soft:#f7d8d5; --ok:#1d7a4e;
+    --shadow:0 1px 2px rgba(20,30,50,.08), 0 6px 20px rgba(20,30,50,.06);
+    --font:'Vazirmatn',system-ui,'Segoe UI',Tahoma,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10141a; --surface:#181e27; --ink:#e7ebf1; --ink-soft:#97a2b3;
+      --line:#2f3947; --line-strong:#9fb0c7;
+      --accent:#86a8ff; --on-accent:#0c1220;
+      --peer:#212b3b; --same:#2c3d5f; --sel:#3a5283;
+      --err:#ff8a84; --err-soft:#4a2224; --ok:#5fd09a;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10141a; --surface:#181e27; --ink:#e7ebf1; --ink-soft:#97a2b3;
+    --line:#2f3947; --line-strong:#9fb0c7;
+    --accent:#86a8ff; --on-accent:#0c1220;
+    --peer:#212b3b; --same:#2c3d5f; --sel:#3a5283;
+    --err:#ff8a84; --err-soft:#4a2224; --ok:#5fd09a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5;
+    direction:rtl;
+    padding-block:16px 32px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button:disabled{cursor:default}
+
+  .app{max-width:540px;margin-inline:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top h1{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .top-actions{display:flex;gap:8px}
+
+  .btn{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:8px 14px;font-weight:500;line-height:1.3;
+  }
+  .btn.small{padding:6px 12px;font-size:.875rem}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+  .seg button{background:transparent;border:0;border-radius:9px;padding:8px 4px;font-weight:500;font-size:.9375rem;color:var(--ink-soft)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+
+  .stats{display:flex;align-items:center;gap:8px}
+  .stat{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+  .stat .k{font-size:.75rem;color:var(--ink-soft)}
+  .stat .v{font-size:1.0625rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .v.bad{color:var(--err)}
+
+  .board-wrap{position:relative;width:100%}
+  .board{
+    display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);
+    aspect-ratio:1;width:100%;direction:ltr;container-type:inline-size;
+    border:2px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface);
+    box-shadow:var(--shadow);
+  }
+  .cell{
+    position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:5.6cqw;font-weight:500;color:var(--accent);background:var(--surface);
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+    font-variant-numeric:tabular-nums;
+  }
+  .cell.c2,.cell.c5{border-right:2px solid var(--line-strong)}
+  .cell.c8{border-right:0}
+  .cell.r2,.cell.r5{border-bottom:2px solid var(--line-strong)}
+  .cell.r8{border-bottom:0}
+  .cell.given{color:var(--ink);font-weight:700}
+  .cell.hint{color:var(--ok)}
+  .cell.peer{background:var(--peer)}
+  .cell.same{background:var(--same)}
+  .cell.err{color:var(--err)}
+  .cell.err:not(.sel){background:var(--err-soft)}
+  .cell.sel{background:var(--sel);box-shadow:inset 0 0 0 2px var(--accent)}
+  .notes{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%;font-size:2.7cqw;color:var(--ink-soft);font-weight:500;line-height:1}
+  .notes span{display:flex;align-items:center;justify-content:center}
+  .notes span.hl{color:var(--accent);font-weight:800}
+
+  .veil{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:var(--surface);border:2px solid var(--line-strong);border-radius:8px;text-align:center;padding:16px;
+  }
+  .veil p{margin:0;font-weight:700;font-size:1.125rem}
+
+  .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .tool{
+    display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 2px 7px;
+    font-size:.75rem;font-weight:500;color:var(--ink);
+  }
+  .tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tool:disabled{opacity:.4}
+  .tool[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+  .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;direction:ltr}
+  .num{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;
+    height:56px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    color:var(--accent);padding:0;
+  }
+  .num b{font-size:1.5rem;font-weight:700;line-height:1.1}
+  .num small{font-size:.625rem;color:var(--ink-soft);line-height:1;font-variant-numeric:tabular-nums}
+  .num:disabled{opacity:.3}
+
+  .rules{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+  .rules summary{cursor:pointer;padding:10px 0;font-weight:700}
+  .rules h2{font-size:.9375rem;margin:12px 0 4px}
+  .rules ol,.rules ul{margin:0;padding-inline-start:20px;color:var(--ink-soft);font-size:.9375rem}
+  .rules li{margin-block:3px}
+  .rules kbd{font-family:inherit;font-size:.8125rem;background:var(--peer);border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--ink)}
+  .rules .end{height:10px}
+
+  .modal{
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,14,22,.55);
+    padding:16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+  }
+  .modal .card{
+    width:100%;max-width:360px;background:var(--surface);color:var(--ink);border:1px solid var(--line);
+    border-radius:16px;padding:22px 20px 18px;box-shadow:var(--shadow);direction:rtl;
+  }
+  .modal h2{margin:0 0 6px;font-size:1.25rem;font-weight:800}
+  .modal p{margin:0 0 18px;color:var(--ink-soft)}
+  .modal .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .modal .btns .btn{flex:1 1 120px}
+
+  @media (max-width:380px){
+    .top h1{font-size:1.5rem}
+    .tool{font-size:.6875rem}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .cell{transition:background-color .12s}
+  }
+</style>
+
+<main class="app">
+  <header class="top">
+    <h1>سودوکو</h1>
+    <div class="top-actions">
+      <button class="btn small" id="digitsBtn" type="button" aria-label="تغییر نوع ارقام"></button>
+      <button class="btn small primary" id="newBtn" type="button">بازی جدید</button>
+    </div>
+  </header>
+
+  <div class="seg" id="seg" role="group" aria-label="سطح دشواری">
+    <button type="button" data-d="easy" aria-pressed="false">آسان</button>
+    <button type="button" data-d="medium" aria-pressed="false">متوسط</button>
+    <button type="button" data-d="hard" aria-pressed="false">سخت</button>
+    <button type="button" data-d="expert" aria-pressed="false">خبره</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="k">زمان</span><span class="v" id="tTime">۰۰:۰۰</span></div>
+    <div class="stat"><span class="k">اشتباه</span><span class="v" id="tMis">۰</span></div>
+    <div class="stat"><span class="k">راهنما</span><span class="v" id="tHint">۰</span></div>
+    <button class="btn small" id="pauseBtn" type="button">مکث</button>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board" id="board" role="grid" aria-label="جدول سودوکو"></div>
+    <div class="veil" id="veil" hidden>
+      <p id="veilMsg"></p>
+      <button class="btn primary" id="veilBtn" type="button" hidden>ادامه</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button class="tool" id="undoBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>واگرد</span>
+    </button>
+    <button class="tool" id="redoBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>از نو</span>
+    </button>
+    <button class="tool" id="eraseBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>پاک‌کن</span>
+    </button>
+    <button class="tool" id="notesBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg><span>یادداشت</span>
+    </button>
+    <button class="tool" id="hintBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>راهنما</span>
+    </button>
+  </div>
+
+  <div class="pad" id="pad"></div>
+
+  <details class="rules">
+    <summary>قوانین و راهنمای بازی</summary>
+    <h2>قوانین</h2>
+    <ol>
+      <li>جدول ۹ در ۹ را با ارقام ۱ تا ۹ پر کنید.</li>
+      <li>در هر ردیف، هر رقم فقط یک بار می‌آید.</li>
+      <li>در هر ستون، هر رقم فقط یک بار می‌آید.</li>
+      <li>در هر مربع ۳ در ۳ (با خط ضخیم مشخص شده)، هر رقم فقط یک بار می‌آید.</li>
+      <li>ارقام پررنگ اولیه ثابت‌اند و تغییر نمی‌کنند. هر پازل دقیقاً یک جواب دارد.</li>
+    </ol>
+    <h2>امکانات بازی</h2>
+    <ul>
+      <li>با انتخاب یک خانه، ردیف، ستون و مربع آن و همه خانه‌های هم‌رقم روشن می‌شوند.</li>
+      <li>رقم اشتباه با رنگ قرمز نشان داده می‌شود و یک اشتباه به حساب می‌آید. با سه اشتباه بازی تمام می‌شود.</li>
+      <li>رقم درست قفل می‌شود. فقط ارقام اشتباه را می‌توان پاک کرد.</li>
+      <li>در حالت یادداشت، چند رقم احتمالی را کوچک در یک خانه بنویسید. با گذاشتن رقم درست، یادداشت‌های هم‌ردیف، هم‌ستون و هم‌مربع پاک می‌شود.</li>
+      <li>دکمه راهنما رقم درست یک خانه را پر می‌کند و در شمارنده راهنما ثبت می‌شود.</li>
+      <li>زیر هر رقم در نوار پایین، تعداد باقی‌مانده آن رقم نوشته شده است.</li>
+    </ul>
+    <h2>میانبرهای صفحه‌کلید</h2>
+    <ul>
+      <li><kbd>۱</kbd> تا <kbd>۹</kbd> گذاشتن رقم، <kbd>Backspace</kbd> یا <kbd>Delete</kbd> پاک کردن</li>
+      <li>کلیدهای جهت‌نما برای حرکت بین خانه‌ها</li>
+      <li><kbd>N</kbd> حالت یادداشت، <kbd>H</kbd> راهنما، <kbd>P</kbd> مکث</li>
+      <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> واگرد، <kbd>Ctrl</kbd> + <kbd>Y</kbd> از نو</li>
+    </ul>
+    <div class="end"></div>
+  </details>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="card">
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <div class="btns" id="mBtns"></div>
+  </div>
+</div>
+
+<script id="logic">
+/* ---------- منطق خالص بازی: بدون وابستگی به DOM ---------- */
+const R = [], C = [], B = [], PEERS = [], POP = new Uint8Array(512);
+for (let i = 0; i < 81; i++) { R[i] = (i / 9) | 0; C[i] = i % 9; B[i] = ((R[i] / 3) | 0) * 3 + ((C[i] / 3) | 0); }
+for (let i = 0; i < 81; i++) {
+  PEERS[i] = [];
+  for (let j = 0; j < 81; j++) if (j !== i && (R[j] === R[i] || C[j] === C[i] || B[j] === B[i])) PEERS[i].push(j);
+}
+for (let m = 1; m < 512; m++) POP[m] = POP[m >> 1] + (m & 1);
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function masks(g) {
+  const rows = new Array(9).fill(0), cols = new Array(9).fill(0), boxes = new Array(9).fill(0);
+  for (let i = 0; i < 81; i++) if (g[i]) { const bit = 1 << (g[i] - 1); rows[R[i]] |= bit; cols[C[i]] |= bit; boxes[B[i]] |= bit; }
+  return { rows, cols, boxes };
+}
+
+/* پر کردن تصادفی جدول با جست‌وجوی عقب‌گرد (کمترین گزینه اول) */
+function solveRandom(g) {
+  const { rows, cols, boxes } = masks(g);
+  function rec() {
+    let best = -1, bm = 0, bn = 10;
+    for (let i = 0; i < 81; i++) if (!g[i]) {
+      const m = ~(rows[R[i]] | cols[C[i]] | boxes[B[i]]) & 511, n = POP[m];
+      if (n < bn) { bn = n; bm = m; best = i; if (n < 2) break; }
+    }
+    if (best < 0) return true;
+    if (!bn) return false;
+    const vals = [];
+    for (let v = 1; v <= 9; v++) if (bm & (1 << (v - 1))) vals.push(v);
+    shuffle(vals);
+    const r = R[best], c = C[best], b = B[best];
+    for (const v of vals) {
+      const bit = 1 << (v - 1);
+      g[best] = v; rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+      if (rec()) return true;
+      rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit; g[best] = 0;
+    }
+    return false;
+  }
+  return rec();
+}
+
+/* شمارش جواب‌ها تا سقف limit */
+function countSolutions(src, limit) {
+  const g = src.slice();
+  const { rows, cols, boxes } = masks(g);
+  let count = 0;
+  function rec() {
+    let best = -1, bm = 0, bn = 10;
+    for (let i = 0; i < 81; i++) if (!g[i]) {
+      const m = ~(rows[R[i]] | cols[C[i]] | boxes[B[i]]) & 511, n = POP[m];
+      if (n < bn) { bn = n; bm = m; best = i; if (n < 2) break; }
+    }
+    if (best < 0) { count++; return count >= limit; }
+    if (!bn) return false;
+    const r = R[best], c = C[best], b = B[best];
+    let m = bm;
+    while (m) {
+      const bit = m & -m; m ^= bit;
+      g[best] = 32 - Math.clz32(bit);
+      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+      const stop = rec();
+      rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit; g[best] = 0;
+      if (stop) return true;
+    }
+    return false;
+  }
+  rec();
+  return count;
+}
+
+/* ساخت پازل: جدول کامل، سپس حذف خانه‌ها تا جواب یکتا بماند */
+function makePuzzle(targetClues) {
+  const sol = new Array(81).fill(0);
+  for (let b = 0; b < 9; b += 4) {
+    const vals = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    const r0 = Math.floor(b / 3) * 3, c0 = (b % 3) * 3;
+    let k = 0;
+    for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) sol[(r0 + dr) * 9 + c0 + dc] = vals[k++];
+  }
+  solveRandom(sol);
+  const p = sol.slice();
+  let clues = 81;
+  for (const i of shuffle([...Array(81).keys()])) {
+    if (clues <= targetClues) break;
+    const v = p[i];
+    p[i] = 0;
+    if (countSolutions(p, 2) === 1) clues--; else p[i] = v;
+  }
+  return { puzzle: p, solution: sol };
+}
+</script>
+
+<script id="ui">
+(function () {
+  const CLUES = { easy: 40, medium: 34, hard: 29, expert: 25 };
+  const MAX_MISTAKES = 3;
+  const KEY = 'sudoku-fa-v1', KEY_DIGITS = 'sudoku-fa-digits';
+  const FA = '۰۱۲۳۴۵۶۷۸۹';
+
+  const $ = id => document.getElementById(id);
+  const board = $('board'), veil = $('veil'), veilMsg = $('veilMsg'), veilBtn = $('veilBtn');
+  const modal = $('modal'), mTitle = $('mTitle'), mText = $('mText'), mBtns = $('mBtns');
+
+  let S = null;                 // وضعیت بازی (ذخیره می‌شود)
+  let undoStack = [], redoStack = [];
+  let selected = -1, notesMode = false, paused = false, busy = false, usePersian = true;
+  const cells = [], baseCls = [];
+
+  try { document.documentElement.lang = 'fa'; document.documentElement.dir = 'rtl'; } catch (e) {}
+  try { const d = localStorage.getItem(KEY_DIGITS); if (d !== null) usePersian = d === '1'; } catch (e) {}
+
+  function fmt(x) { const s = String(x); return usePersian ? s.replace(/\d/g, d => FA[d]) : s; }
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return fmt((m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s);
+  }
+
+  /* ---------- ساخت جدول و نوار ارقام ---------- */
+  for (let i = 0; i < 81; i++) {
+    const el = document.createElement('div');
+    baseCls[i] = 'cell r' + R[i] + ' c' + C[i];
+    el.className = baseCls[i];
+    el.dataset.i = i;
+    el.setAttribute('role', 'gridcell');
+    board.appendChild(el);
+    cells.push(el);
+  }
+  const padBtns = [];
+  for (let d = 1; d <= 9; d++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'num'; b.dataset.d = d;
+    b.innerHTML = '<b></b><small></small>';
+    $('pad').appendChild(b);
+    padBtns.push(b);
+  }
+
+  /* ---------- ذخیره و بازیابی ---------- */
+  function save() {
+    try { if (S && !S.over) localStorage.setItem(KEY, JSON.stringify(S)); else localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && !s.over && ['puzzle', 'solution', 'grid', 'notes', 'hinted'].every(k => Array.isArray(s[k]) && s[k].length === 81) && CLUES[s.diff]) return s;
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------- نمایش ---------- */
+  function render() {
+    if (!S) return;
+    const sv = selected >= 0 ? S.grid[selected] : 0;
+    for (let i = 0; i < 81; i++) {
+      const el = cells[i], v = S.grid[i];
+      let cls = baseCls[i];
+      if (S.puzzle[i]) cls += ' given';
+      else if (S.hinted[i]) cls += ' hint';
+      if (v && v !== S.solution[i]) cls += ' err';
+      if (i === selected) cls += ' sel';
+      else if (selected >= 0 && (R[i] === R[selected] || C[i] === C[selected] || B[i] === B[selected])) cls += ' peer';
+      if (sv && v === sv && i !== selected) cls += ' same';
+      el.className = cls;
+      if (v) {
+        el.textContent = fmt(v);
+        el.setAttribute('aria-label', 'ردیف ' + fmt(R[i] + 1) + '، ستون ' + fmt(C[i] + 1) + '، رقم ' + fmt(v));
+      } else if (S.notes[i]) {
+        let h = '<div class="notes">';
+        for (let d = 1; d <= 9; d++) {
+          const on = S.notes[i] & (1 << (d - 1));
+          h += '<span' + (on && d === sv ? ' class="hl"' : '') + '>' + (on ? fmt(d) : '') + '</span>';
+        }
+        el.innerHTML = h + '</div>';
+        el.setAttribute('aria-label', 'ردیف ' + fmt(R[i] + 1) + '، ستون ' + fmt(C[i] + 1) + '، یادداشت');
+      } else {
+        el.textContent = '';
+        el.setAttribute('aria-label', 'ردیف ' + fmt(R[i] + 1) + '، ستون ' + fmt(C[i] + 1) + '، خالی');
+      }
+    }
+    const done = new Array(10).fill(0);
+    for (let i = 0; i < 81; i++) if (S.grid[i] && S.grid[i] === S.solution[i]) done[S.grid[i]]++;
+    padBtns.forEach((b, k) => {
+      const d = k + 1, left = 9 - done[d];
+      b.querySelector('b').textContent = fmt(d);
+      b.querySelector('small').textContent = fmt(left);
+      b.disabled = left <= 0;
+      b.setAttribute('aria-label', 'رقم ' + fmt(d) + '، ' + fmt(left) + ' باقی‌مانده');
+    });
+    document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === S.diff)));
+    $('undoBtn').disabled = !undoStack.length;
+    $('redoBtn').disabled = !redoStack.length;
+    $('notesBtn').setAttribute('aria-pressed', String(notesMode));
+    $('digitsBtn').textContent = usePersian ? '123' : '۱۲۳';
+    $('pauseBtn').textContent = paused ? 'ادامه' : 'مکث';
+    updStats();
+  }
+  function updStats() {
+    if (!S) return;
+    $('tTime').textContent = fmtTime(S.seconds);
+    const mis = $('tMis');
+    mis.textContent = S.noLimit ? fmt(S.mistakes) : fmt(S.mistakes) + ' / ' + fmt(MAX_MISTAKES);
+    mis.classList.toggle('bad', S.mistakes > 0);
+    $('tHint').textContent = fmt(S.hints);
+  }
+  function setVeil(msg, btnLabel, fn) {
+    if (!msg) { veil.hidden = true; return; }
+    veilMsg.textContent = msg;
+    veilBtn.hidden = !btnLabel;
+    if (btnLabel) { veilBtn.textContent = btnLabel; veilBtn.onclick = fn; }
+    veil.hidden = false;
+  }
+
+  /* ---------- پنجره پیام ---------- */
+  function showModal(title, text, buttons) {
+    mTitle.textContent = title; mText.textContent = text; mBtns.innerHTML = '';
+    buttons.forEach(b => {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'btn' + (b.primary ? ' primary' : ''); x.textContent = b.label;
+      x.onclick = () => { modal.hidden = true; if (b.fn) b.fn(); };
+      mBtns.appendChild(x);
+    });
+    modal.hidden = false;
+    const first = mBtns.querySelector('.primary') || mBtns.firstChild;
+    if (first) first.focus();
+  }
+
+  /* ---------- بازی ---------- */
+  function newGame(diff) {
+    busy = true; paused = false;
+    setVeil('در حال ساخت پازل…');
+    setTimeout(() => {
+      const { puzzle, solution } = makePuzzle(CLUES[diff]);
+      S = {
+        diff, puzzle, solution, grid: puzzle.slice(), notes: new Array(81).fill(0), hinted: new Array(81).fill(0),
+        seconds: 0, mistakes: 0, hints: 0, noLimit: false, over: false
+      };
+      undoStack = []; redoStack = [];
+      selected = puzzle.findIndex(v => v === 0);
+      busy = false; setVeil(null);
+      render(); save();
+    }, 40);
+  }
+  function hasProgress() {
+    return S && !S.over && S.grid.some((v, i) => v !== S.puzzle[i] || S.notes[i]);
+  }
+  function requestNew(diff) {
+    if (busy) return;
+    if (hasProgress()) {
+      showModal('شروع بازی جدید؟', 'پیشرفت بازی فعلی از بین می‌رود.', [
+        { label: 'ادامه همین بازی' },
+        { label: 'بازی جدید', primary: true, fn: () => newGame(diff) }
+      ]);
+    } else newGame(diff);
+  }
+  const live = () => S && !S.over && !paused && !busy;
+
+  function snapshot() {
+    undoStack.push({ g: S.grid.slice(), n: S.notes.slice(), h: S.hinted.slice() });
+    if (undoStack.length > 300) undoStack.shift();
+    redoStack = [];
+  }
+  function restore(snap) { S.grid = snap.g; S.notes = snap.n; S.hinted = snap.h; }
+  function undo() {
+    if (!live() || !undoStack.length) return;
+    redoStack.push({ g: S.grid.slice(), n: S.notes.slice(), h: S.hinted.slice() });
+    restore(undoStack.pop()); render(); save();
+  }
+  function redo() {
+    if (!live() || !redoStack.length) return;
+    undoStack.push({ g: S.grid.slice(), n: S.notes.slice(), h: S.hinted.slice() });
+    restore(redoStack.pop()); render(); save();
+  }
+  function clearPeerNotes(i, v) {
+    const bit = ~(1 << (v - 1));
+    for (const p of PEERS[i]) S.notes[p] &= bit;
+  }
+  function afterChange() {
+    render(); save();
+    if (S.grid.every((v, i) => v === S.solution[i])) return win();
+    if (!S.noLimit && S.mistakes >= MAX_MISTAKES) lose();
+  }
+  function input(v) {
+    if (!live() || selected < 0) return;
+    const i = selected;
+    if (S.puzzle[i] || S.grid[i] === S.solution[i]) return;
+    if (notesMode) {
+      if (S.grid[i]) return;
+      snapshot(); S.notes[i] ^= 1 << (v - 1);
+    } else {
+      if (S.grid[i] === v) return erase();
+      snapshot();
+      S.grid[i] = v; S.notes[i] = 0; S.hinted[i] = 0;
+      if (v !== S.solution[i]) S.mistakes++; else clearPeerNotes(i, v);
+    }
+    afterChange();
+  }
+  function erase() {
+    if (!live() || selected < 0) return;
+    const i = selected;
+    if (S.puzzle[i] || S.grid[i] === S.solution[i] || (!S.grid[i] && !S.notes[i])) return;
+    snapshot(); S.grid[i] = 0; S.notes[i] = 0;
+    render(); save();
+  }
+  function hint() {
+    if (!live()) return;
+    let i = selected;
+    if (i < 0 || S.grid[i] === S.solution[i]) {
+      const cand = [];
+      for (let k = 0; k < 81; k++) if (S.grid[k] !== S.solution[k]) cand.push(k);
+      if (!cand.length) return;
+      i = cand[Math.floor(Math.random() * cand.length)];
+    }
+    snapshot();
+    S.grid[i] = S.solution[i]; S.notes[i] = 0; S.hinted[i] = 1; S.hints++;
+    clearPeerNotes(i, S.solution[i]);
+    selected = i;
+    afterChange();
+  }
+  function win() {
+    S.over = true; save();
+    showModal('آفرین، پازل حل شد!',
+      'زمان: ' + fmtTime(S.seconds) + ' · اشتباه: ' + fmt(S.mistakes) + ' · راهنما: ' + fmt(S.hints), [
+      { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
+    ]);
+  }
+  function lose() {
+    showModal('سه اشتباه!', 'بازی تمام شد. می‌توانید یک بازی جدید شروع کنید یا بدون محدودیت اشتباه ادامه دهید.', [
+      { label: 'ادامه بازی', fn: () => { S.noLimit = true; render(); save(); } },
+      { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
+    ]);
+  }
+  function setPause(p) {
+    if (!S || S.over || busy) return;
+    paused = p;
+    if (p) setVeil('بازی متوقف شد', 'ادامه', () => setPause(false)); else setVeil(null);
+    render();
+  }
+  function move(dr, dc) {
+    if (!live()) return;
+    if (selected < 0) selected = 40;
+    else {
+      const r = Math.min(8, Math.max(0, R[selected] + dr)), c = Math.min(8, Math.max(0, C[selected] + dc));
+      selected = r * 9 + c;
+    }
+    render();
+  }
+
+  /* ---------- رویدادها ---------- */
+  board.addEventListener('click', e => {
+    const el = e.target.closest('.cell');
+    if (!el || !live()) return;
+    selected = +el.dataset.i; render();
+  });
+  padBtns.forEach(b => b.addEventListener('click', () => input(+b.dataset.d)));
+  $('undoBtn').onclick = undo;
+  $('redoBtn').onclick = redo;
+  $('eraseBtn').onclick = erase;
+  $('hintBtn').onclick = hint;
+  $('notesBtn').onclick = () => { notesMode = !notesMode; render(); };
+  $('pauseBtn').onclick = () => setPause(!paused);
+  $('newBtn').onclick = () => requestNew(S ? S.diff : 'medium');
+  $('digitsBtn').onclick = () => {
+    usePersian = !usePersian;
+    try { localStorage.setItem(KEY_DIGITS, usePersian ? '1' : '0'); } catch (e) {}
+    render();
+  };
+  document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click', () => requestNew(b.dataset.d)));
+
+  document.addEventListener('keydown', e => {
+    if (!modal.hidden || e.altKey || e.metaKey) return;
+    const k = e.key, code = e.code || '';
+    if ((e.ctrlKey) && code === 'KeyZ') { e.preventDefault(); return e.shiftKey ? redo() : undo(); }
+    if ((e.ctrlKey) && code === 'KeyY') { e.preventDefault(); return redo(); }
+    if (e.ctrlKey) return;
+    const m = /^(?:Digit|Numpad)([1-9])$/.exec(code);
+    if (m) { e.preventDefault(); return input(+m[1]); }
+    if (k === 'ArrowLeft') { e.preventDefault(); return move(0, -1); }
+    if (k === 'ArrowRight') { e.preventDefault(); return move(0, 1); }
+    if (k === 'ArrowUp') { e.preventDefault(); return move(-1, 0); }
+    if (k === 'ArrowDown') { e.preventDefault(); return move(1, 0); }
+    if (k === 'Backspace' || k === 'Delete' || code === 'Digit0' || code === 'Numpad0') { e.preventDefault(); return erase(); }
+    if (code === 'KeyN') { notesMode = !notesMode; return render(); }
+    if (code === 'KeyH') return hint();
+    if (code === 'KeyP') return setPause(!paused);
+  });
+
+  setInterval(() => {
+    if (S && live() && document.visibilityState === 'visible') {
+      S.seconds++; updStats();
+      if (S.seconds % 5 === 0) save();
+    }
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && live()) { save(); setPause(true); }
+  });
+
+  /* ---------- شروع ---------- */
+  const saved = load();
+  if (saved) {
+    S = saved;
+    selected = S.puzzle.findIndex((v, i) => S.grid[i] === 0);
+    if (selected < 0) selected = 40;
+    render();
+  } else {
+    $('digitsBtn').textContent = usePersian ? '123' : '۱۲۳';
+    newGame('medium');
+  }
+})();
+</script>
+
+</body></html>
