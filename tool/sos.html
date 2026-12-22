@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>کاباره گیرت</title>
-<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. پنج بازی دارد: سودوکو، مین‌روب به سبک ویندوز ۷، مار، بونس (توپ قرمز گوشی‌های نوکیا) و دایناسور (مثل بازی آفلاین کروم). هر بازی چند حالت دارد، مثلاً مار با موانع، شتابان، دو سیب و زمان‌دار، سودوکو زمان‌دار، مین‌روب سه‌جانه. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
+<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. شش بازی دارد: سودوکو، مین‌روب به سبک ویندوز ۷، مار، بونس (توپ قرمز گوشی‌های نوکیا)، دایناسور (مثل بازی آفلاین کروم) و رعد (مسابقه ماشین شبه‌سه‌بعدی مثل Raging Thunder و OutRun با سه مسیر و سه حالت). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -434,6 +434,15 @@
   .seg.mode{margin-bottom:0}
   .seg.mode button{font-size:.75rem;padding:0.5rem 0.125rem}
   .mode-note{margin:-0.25rem 0 0;text-align:center;color:var(--ink-soft);font-size:.8125rem;line-height:1.5;min-height:2.4em}
+
+  /* ---------- رعد و منوی هفت‌تایی ---------- */
+  .rcanvas{aspect-ratio:4/3}
+  .menu .cart.small{grid-column:1/-1;flex-direction:row;gap:1rem;padding:0.875rem 1rem 1rem}
+  .menu .cart.small svg{width:2.75rem;height:2.75rem}
+  .menu .cart.small span{text-align:start}
+  #rFrame{touch-action:none}
+  .tpad .tpad-move .cbtn{min-width:4rem}
+  .tpad .tpad-move .cbtn.jump{min-width:5.5rem}
 </style>
 
 <main class="app">
@@ -452,7 +461,7 @@
       <h1>کاباره گیرت</h1>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ تا ۶ هم کار می‌کنند.</p>
+    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ تا ۷ هم کار می‌کنند.</p>
     <div class="menu" id="menu">
       <button class="cart" id="cartSudoku" data-game="sudoku" type="button" style="--c:#e6322b;--ce:#8d1712;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.7 1v14M10.3 1v14M1 5.7h14M1 10.3h14" stroke="currentColor" stroke-width="1"/><rect x="2.3" y="2.3" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="11.7" y="11.7" width="2" height="2" fill="currentColor"/></svg>
@@ -473,6 +482,10 @@
       <button class="cart" id="cartDino" data-game="dino" type="button" style="--c:#8a2a8e;--ce:#4a1450;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="8" y="2" width="6" height="4" fill="currentColor"/><rect x="9" y="3" width="1" height="1" fill="#8a2a8e"/><rect x="4" y="6" width="8" height="5" fill="currentColor"/><rect x="2" y="7" width="2" height="3" fill="currentColor"/><rect x="5" y="11" width="2" height="3" fill="currentColor"/><rect x="9" y="11" width="2" height="3" fill="currentColor"/><rect x="1" y="14" width="14" height="1" fill="currentColor"/></svg>
         <span><b>دایناسور</b><small>بدوید و از مانع‌ها بپرید</small></span>
+      </button>
+      <button class="cart" id="cartRace" data-game="race" type="button" style="--c:#ffc20e;--ce:#a37400;--cc:#1a1000">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2h2l3 12H4z" fill="#3a3a46"/><rect x="7.5" y="3" width="1" height="2" fill="#ffc20e"/><rect x="7.5" y="7" width="1" height="2" fill="#ffc20e"/><rect x="7.5" y="11" width="1" height="2" fill="#ffc20e"/><rect x="2" y="11" width="3" height="4" fill="#e6322b"/><rect x="2" y="12" width="3" height="1" fill="#ffffff"/></svg>
+        <span><b>رعد</b><small>مسابقه ماشین سه‌بعدی</small></span>
       </button>
       <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -866,6 +879,19 @@
       <span class="shint">تغییر سرعت، بازی دایناسور را از نو شروع می‌کند.</span>
     </section>
 
+    <section class="sgroup">
+      <h2>رعد</h2>
+      <div class="srow">
+        <span class="slabel">تعداد دور مسابقه</span>
+        <div class="seg opt" data-set="race.laps" style="--n:3">
+          <button type="button" data-v="2">۲</button>
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+        </div>
+      </div>
+      <span class="shint">مسیر و حالت بازی را بالای خود بازی عوض کنید. تغییر دور، مسابقه را از نو شروع می‌کند.</span>
+    </section>
+
     <button class="btn" id="setReset" type="button">بازنشانی همه تنظیمات</button>
   </section>
   <section class="view" id="bounceView" hidden>
@@ -982,6 +1008,77 @@
         <li>در هوا خم شدن، دایناسور را سریع‌تر پایین می‌آورد.</li>
         <li>لمس: روی صفحه بزنید یا از دکمه‌های زیر آن استفاده کنید.</li>
         <li><kbd>P</kbd> مکث و ادامه. با عوض کردن برگه بازی خودکار متوقف می‌شود.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="raceView" hidden>
+    <header class="top">
+      <h1>رعد</h1>
+      <div class="top-actions"><button class="btn small primary" id="rNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <div class="seg opt mode" data-set="race.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="race" data-note="مسابقه با پنج راننده. دور را تمام کنید و رتبه بگیرید. تعداد دور در تنظیمات است.">مسابقه</button>
+      <button type="button" data-v="checkpoint" data-note="با رسیدن به هر ایستگاه زمان اضافه می‌گیرید. تا وقتی وقت دارید برانید.">ایستگاه‌ها</button>
+      <button type="button" data-v="traffic" data-note="نود ثانیه در جاده شلوغ. هر سبقت ۱۰۰ امتیاز دارد.">ترافیک</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+    <div class="seg opt" data-set="race.track" style="--n:3" role="group" aria-label="مسیر">
+      <button type="button" data-v="coast">ساحل</button>
+      <button type="button" data-v="mountain">کوهستان</button>
+      <button type="button" data-v="night">شب</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="k">سرعت km/h</span><span class="v" id="rS1" dir="ltr">0</span></div>
+      <div class="stat"><span class="k" id="rK2">موقعیت</span><span class="v" id="rS2" dir="ltr">6/6</span></div>
+      <div class="stat"><span class="k" id="rK3">دور</span><span class="v" id="rS3" dir="ltr">1/3</span></div>
+      <div class="stat"><span class="k">نیترو</span><span class="v" id="rS4" dir="ltr">100%</span></div>
+      <button class="btn small" id="rPause" type="button">شروع</button>
+    </div>
+
+    <div class="board-wrap" id="rFrame">
+      <canvas class="gcanvas rcanvas" id="rCanvas" width="320" height="240" aria-label="صفحه بازی رعد"></canvas>
+      <div class="veil" id="rVeil" hidden>
+        <p id="rVeilMsg"></p>
+        <button class="btn primary" id="rVeilBtn" type="button">شروع</button>
+      </div>
+    </div>
+
+    <div class="tpad">
+      <div class="tpad-move">
+        <button class="cbtn" id="rLeft" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <button class="cbtn" id="rRight" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="tpad-move">
+        <button class="cbtn" id="rBrake" type="button" aria-label="ترمز"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span>ترمز</span></button>
+        <button class="cbtn jump" id="rNitro" type="button" aria-label="نیترو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>نیترو</span></button>
+      </div>
+    </div>
+
+    <details class="rules">
+      <summary>قوانین و راهنمای رعد</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>ماشین خودکار گاز می‌دهد. شما فقط فرمان می‌دهید، در پیچ‌ها ترمز می‌کنید و از نیترو استفاده می‌کنید.</li>
+        <li>در حالت «مسابقه» با پنج راننده رقابت می‌کنید. هر چه زودتر دورها را تمام کنید رتبه بهتری می‌گیرید.</li>
+        <li>در حالت «ایستگاه‌ها» با رسیدن به هر ایستگاه چند ثانیه اضافه می‌شود. وقتی زمان تمام شد، بازی هم تمام می‌شود.</li>
+        <li>در حالت «ترافیک» نود ثانیه وقت دارید و هر سبقت از ماشین‌های جاده ۱۰۰ امتیاز می‌دهد.</li>
+      </ol>
+      <h2>نکته‌ها</h2>
+      <ul>
+        <li>بیرون از جاده سرعت به‌شدت کم می‌شود. در پیچ‌های تند کمی ترمز کنید تا ماشین بیرون نرود.</li>
+        <li>برخورد با ماشین دیگر سرعت شما را می‌گیرد.</li>
+        <li>نیترو با نگه داشتن دکمه کار می‌کند و خودش دوباره پر می‌شود.</li>
+      </ul>
+      <h2>کنترل</h2>
+      <ul>
+        <li>صفحه‌کلید: <kbd>←</kbd> <kbd>→</kbd> یا <kbd>A</kbd> <kbd>D</kbd> فرمان، <kbd>↓</kbd> یا <kbd>S</kbd> ترمز، <kbd>↑</kbd> یا <kbd>W</kbd> یا <kbd>Space</kbd> نیترو</li>
+        <li><kbd>P</kbd> مکث و ادامه</li>
+        <li>لمس: دکمه‌های زیر صفحه را نگه دارید.</li>
+        <li>وقتی از صفحه بازی بیرون بروید یا برگه را عوض کنید، بازی خودکار متوقف می‌شود.</li>
       </ul>
       <div class="end"></div>
     </details>
@@ -1141,7 +1238,8 @@ const SET = (function () {
     'mine.marks': false, 'mine.safeFirst': true, 'mine.longPress': 380,
     'snake.level': 'mid', 'snake.wrap': false, 'snake.cells': 20, 'snake.dpad': true,
     'bounce.lives': 3, 'dino.speed': 'normal',
-    'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic'
+    'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
+    'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3
   };
   const OPTS = {
     skin: ['atari', 'neon', 'gameboy', 'light'], uiScale: [0.9, 1, 1.15, 1.3], boardW: [1, 0.88, 0.76],
@@ -1150,7 +1248,8 @@ const SET = (function () {
     'bounce.lives': [3, 5, 9], 'dino.speed': ['slow', 'normal', 'fast'],
     'sudoku.mode': ['classic', 'timed', 'strict'], 'mine.mode': ['classic', 'lives', 'timed'],
     'snake.mode': ['classic', 'walls', 'rush', 'twin', 'timed'], 'bounce.mode': ['classic', 'practice', 'timed'],
-    'dino.mode': ['classic', 'cactus', 'birds', 'night']
+    'dino.mode': ['classic', 'cactus', 'birds', 'night'],
+    'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5]
   };
   let cur = Object.assign({}, DEF);
   try {
@@ -3033,6 +3132,401 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
 })();
 </script>
 
+<script id="racecore">
+/* ---------- رعد: منطق مسابقه ماشین (شبه‌سه‌بعدی، بدون وابستگی به صفحه) ---------- */
+const RACE_CORE = (function () {
+  const SEG = 200, ROADW = 2000, CAMH = 1000, DEPTH = 1 / Math.tan(50 * Math.PI / 180);
+  const STEP = 1 / 60, MAXV = SEG / STEP, ACC = MAXV / 5, BRAKE = -MAXV, OFFDEC = -MAXV / 2, OFFLIM = MAXV / 4, CENT = 0.3;
+  const CP_LEN = 450;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const io = (a, b, p) => a + (b - a) * (0.5 - Math.cos(p * Math.PI) / 2);
+  const eIn = (a, b, p) => a + (b - a) * p * p;
+
+  /* هر مسیر: [ورود، ادامه، خروج، انحنا، شیب] به تعداد قطعه‌ها */
+  const DEFS = {
+    coast: [[0, 50, 0, 0, 0], [25, 25, 25, 2, 0], [30, 50, 30, 0, 12], [25, 30, 25, -3, 0], [20, 30, 20, 0, -8], [35, 25, 35, 4, 6],
+      [25, 20, 25, -4, 0], [30, 60, 30, 0, 0], [25, 25, 25, -2, 10], [30, 40, 30, 3, -10], [20, 15, 20, -5, 0], [30, 60, 30, 0, 0],
+      [25, 30, 25, 3, 0], [25, 25, 25, -3, -6], [40, 40, 40, 0, 10], [30, 30, 30, 5, 0], [25, 25, 25, -2, 0], [40, 80, 40, 0, -14],
+      [30, 25, 30, 4, 0], [25, 30, 25, -4, 6], [30, 50, 30, 0, -6]],
+    mountain: [[0, 40, 0, 0, 0], [30, 30, 30, 3, 14], [25, 25, 25, -4, 8], [20, 20, 20, 5, -6], [30, 40, 30, -3, 16], [25, 30, 25, 4, -12],
+      [20, 15, 20, -5, 0], [35, 30, 35, 0, -16], [25, 25, 25, 4, 10], [20, 20, 20, -4, 0], [30, 45, 30, 2, 18], [25, 25, 25, -5, -14],
+      [20, 25, 20, 4, 0], [30, 30, 30, -3, 12], [20, 20, 20, 5, -10], [35, 40, 35, 0, 0], [25, 30, 25, -4, 8], [25, 25, 25, 3, -8],
+      [30, 60, 30, 0, -10], [20, 20, 20, -5, 0], [25, 25, 25, 4, 0], [30, 40, 30, 0, 8]],
+    night: [[0, 60, 0, 0, 0], [30, 100, 30, 0, 0], [20, 15, 20, 5, 0], [30, 90, 30, 0, 8], [25, 25, 25, -5, 0], [20, 20, 20, 4, 0],
+      [30, 110, 30, 0, -8], [20, 15, 20, -5, 0], [20, 15, 20, 5, 0], [30, 100, 30, 0, 6], [25, 30, 25, -4, 0], [25, 30, 25, 3, -6],
+      [40, 120, 40, 0, 0], [20, 18, 20, 5, 0], [30, 60, 30, 0, 0], [25, 25, 25, -3, 0], [30, 80, 30, 0, 4]]
+  };
+
+  function build(name) {
+    const segs = []; let y = 0;
+    const add = (curve, y2) => { segs.push({ i: segs.length, curve, y1: y, y2 }); y = y2; };
+    const road = (en, ho, le, curve, hill) => {
+      const y0 = y, y1 = y0 + hill * SEG, tot = en + ho + le;
+      for (let n = 0; n < en; n++) add(eIn(0, curve, n / en), io(y0, y1, (n + 1) / tot));
+      for (let n = 0; n < ho; n++) add(curve, io(y0, y1, (en + n + 1) / tot));
+      for (let n = 0; n < le; n++) add(io(curve, 0, n / le), io(y0, y1, (en + ho + n + 1) / tot));
+    };
+    DEFS[name].forEach(d => road(d[0], d[1], d[2], d[3], d[4]));
+    road(40, 0, 40, 0, -y / SEG);       // برگشت به ارتفاع صفر تا دور بدون پرش بسته شود
+    return segs;
+  }
+
+  const TRACKS = {};
+  Object.keys(DEFS).forEach(k => { TRACKS[k] = build(k); });
+
+  const COLORS = ['#e6322b', '#2d7dff', '#2fbf5a', '#ffc20e', '#ff7a1a', '#b48cff', '#38e0d0', '#f4ead2'];
+
+  function create(opts) {
+    const rng = opts.rng || Math.random, segs = TRACKS[opts.track] || TRACKS.coast, N = segs.length, mode = opts.mode || 'race';
+    const w = { segs, N, len: N * SEG, mode, laps: opts.laps || 3, rng, t: 0, z: 0, x: 0, speed: 0, nitro: 1, nitroOn: false, nitroLock: false,
+      crash: 0, lap: 1, dist: 0, over: false, finished: false, rank: 0, overtakes: 0, score: 0, ev: [], cars: [],
+      timeLeft: mode === 'checkpoint' ? 50 : mode === 'traffic' ? 90 : 0, cpAt: mode === 'checkpoint' ? CP_LEN * SEG : Infinity, cpN: 0, steerV: 0 };
+    const nTraffic = mode === 'race' ? 8 : mode === 'traffic' ? 46 : 22, nRacers = mode === 'race' ? 5 : 0;
+    for (let i = 0; i < nTraffic; i++) {
+      w.cars.push({ kind: 'traffic', z: SEG * (70 + rng() * (N - 80)), x: (rng() * 1.5 - 0.75), speed: MAXV * (0.2 + 0.25 * rng()), color: COLORS[(rng() * COLORS.length) | 0], rel: 1, ahead: true });
+    }
+    const lanes = [-0.6, 0.6, -0.2, 0.2, 0];
+    for (let i = 0; i < nRacers; i++) {
+      w.cars.push({ kind: 'racer', z: SEG * (5 + i * 3), x: lanes[i], lane: lanes[i], speed: 0, skill: 0.86 + 0.02 * i + rng() * 0.03, color: COLORS[i % COLORS.length], lap: 1, dist: SEG * (5 + i * 3), finishT: -1 });
+    }
+    return w;
+  }
+
+  const segAt = (w, z) => w.segs[Math.floor(z / SEG) % w.N];
+  const wrapRel = (w, dz) => { const L = w.len; dz = ((dz % L) + L) % L; return dz > L / 2 ? dz - L : dz; };
+  function posList(w) {
+    const arr = [{ me: true, dist: w.dist }];
+    w.cars.forEach(c => { if (c.kind === 'racer') arr.push({ me: false, dist: c.dist, fin: c.finishT }); });
+    arr.sort((a, b) => b.dist - a.dist);
+    return arr;
+  }
+  const position = w => posList(w).findIndex(o => o.me) + 1;
+
+  function stepCars(w, dt) {
+    const cars = w.cars;
+    for (const c of cars) {
+      const seg = segAt(w, c.z);
+      let target;
+      if (c.kind === 'racer') {
+        const gap = (c.dist - w.dist) / SEG;
+        const sk = c.skill * (gap < -30 ? 1.06 : gap > 45 ? 0.95 : 1);
+        target = MAXV * sk * (1 - Math.min(0.35, Math.abs(seg.curve) * 0.045));
+        c.speed += clamp(target - c.speed, -MAXV * 0.5 * dt, ACC * dt * 0.9);
+      }
+      /* فرار از ماشین جلویی */
+      let steer = 0;
+      const pref = c.kind === 'racer' ? c.lane : c.x;
+      for (const o of cars) {
+        if (o === c) continue;
+        const dz = wrapRel(w, o.z - c.z);
+        if (dz > 0 && dz < SEG * 30 && o.speed < c.speed + 400 && Math.abs(o.x - c.x) < 0.5) steer = (c.x >= o.x ? 1 : -1) * 0.7;
+      }
+      const dzp = wrapRel(w, w.z - c.z);
+      if (c.kind === 'racer' && dzp > 0 && dzp < SEG * 25 && w.speed < c.speed + 400 && Math.abs(w.x - c.x) < 0.5) steer = (c.x >= w.x ? 1 : -1) * 0.7;
+      if (!steer && c.kind === 'racer') steer = clamp(c.lane - c.x, -0.4, 0.4);
+      c.x = clamp(c.x + steer * dt, -0.85, 0.85);
+      c.z += c.speed * dt;
+      if (c.z >= w.len) { c.z -= w.len; if (c.kind === 'racer') c.lap++; }
+      if (c.kind === 'racer') {
+        c.dist += c.speed * dt;
+        if (c.finishT < 0 && c.dist >= w.laps * w.len && w.mode === 'race') c.finishT = w.t;
+      }
+    }
+  }
+
+  function step(w, dt, inp) {
+    if (w.over) return;
+    w.t += dt;
+    const seg = segAt(w, w.z), sp = w.speed / MAXV;
+    const dx = dt * 2 * sp;
+    /* نیترو */
+    if (inp.nitro && !w.nitroLock && w.nitro > 0) {
+      if (!w.nitroOn) w.ev.push('nitro');
+      w.nitroOn = true; w.nitro = Math.max(0, w.nitro - 0.4 * dt);
+      if (w.nitro === 0) { w.nitroOn = false; w.nitroLock = true; }
+    } else { w.nitroOn = false; w.nitro = Math.min(1, w.nitro + 0.1 * dt); if (w.nitroLock && w.nitro > 0.3) w.nitroLock = false; }
+    const maxV = w.nitroOn ? MAXV * 1.3 : MAXV;
+    w.crash = Math.max(0, w.crash - dt);
+    w.steerV = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    w.x += w.steerV * dx * 1.25;
+    w.x -= dx * sp * seg.curve * CENT;
+    w.speed += (w.nitroOn ? ACC * 2 : ACC) * dt;
+    if (inp.brake) w.speed += BRAKE * dt;
+    if ((w.x < -1 || w.x > 1) && w.speed > OFFLIM) w.speed += OFFDEC * dt;
+    if (w.speed > MAXV && !w.nitroOn) w.speed += BRAKE * 0.25 * dt;
+    w.x = clamp(w.x, -2.2, 2.2);
+    w.speed = clamp(w.speed, 0, maxV);
+    const adv = w.speed * dt;
+    w.z += adv; w.dist += adv;
+    if (w.z >= w.len) {
+      w.z -= w.len; w.lap++;
+      if (w.mode === 'race' && w.lap > w.laps) { w.lap = w.laps; w.finished = true; w.over = true; w.rank = 1 + w.cars.filter(c => c.kind === 'racer' && c.finishT >= 0).length; w.ev.push('finish'); }
+      else w.ev.push('lap');
+    }
+    stepCars(w, dt);
+    /* برخورد و سبقت */
+    for (const c of w.cars) {
+      const rel = wrapRel(w, c.z - w.z);
+      if (rel > -SEG * 0.6 && rel < SEG * 1.4 && Math.abs(c.x - w.x) < 0.38 && w.crash === 0 && w.speed > c.speed) {
+        w.speed = Math.max(c.speed * 0.5, 0); w.crash = 0.6; w.ev.push('crash');
+        if (w.x >= c.x) w.x = Math.min(2.2, w.x + 0.15); else w.x = Math.max(-2.2, w.x - 0.15);
+      }
+      if (c.kind === 'traffic') {
+        const ahead = rel > 0;
+        if (c.ahead && !ahead && Math.abs(rel) < SEG * 4) { w.overtakes++; w.ev.push('overtake'); }
+        c.ahead = ahead;
+      }
+    }
+    if (w.mode !== 'race') {
+      w.timeLeft -= dt;
+      if (w.dist >= w.cpAt) { w.cpN++; w.timeLeft += Math.max(5, 15 - w.cpN * 0.8); w.cpAt += CP_LEN * SEG; w.ev.push('checkpoint'); }
+      if (w.timeLeft <= 0) { w.timeLeft = 0; w.over = true; w.ev.push('timeup'); }
+    }
+    w.score = Math.floor(w.dist / 400) + w.overtakes * (w.mode === 'traffic' ? 100 : 50);
+  }
+
+  return { SEG, ROADW, CAMH, DEPTH, MAXV, STEP, TRACKS, DEFS, create, step, position, segAt, wrapRel };
+})();
+if (typeof module !== 'undefined') module.exports = RACE_CORE;
+</script>
+
+<script id="raceui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const R = RACE_CORE, W = 320, H = 240, DRAW = 130, KEY = 'race-fa-v1';
+  let cfg = { best: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.best && typeof s.best === 'object') cfg.best = s.best; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('race.mode'), trackName = () => SET.get('race.track');
+
+  const canvas = $('rCanvas'), g = canvas.getContext('2d'), view = $('raceView');
+  let w = null, phase = 'ready', raf = 0, last = 0, acc = 0, countT = 0, lastCount = 4, bgOff = 0, tick = 0, flashT = 0, flashMsg = '';
+  const keys = { left: false, right: false, brake: false, nitro: false }, touch = { left: false, right: false, brake: false, nitro: false };
+  const inp = () => ({ left: keys.left || touch.left, right: keys.right || touch.right, brake: keys.brake || touch.brake, nitro: keys.nitro || touch.nitro });
+
+  const PAL = {
+    coast: { top: '#2f7fe0', bot: '#bfe6ff', h1: '#4a86d0', h2: '#2f9e5a', grass: ['#12a312', '#0a9210'], rumble: ['#ffffff', '#d02020'], road: ['#6d6d72', '#66666e'], lane: '#e8e8e8', sun: '#fff2a8', stars: false },
+    mountain: { top: '#6a2f78', bot: '#ffb868', h1: '#7a3a62', h2: '#3c2050', grass: ['#b27a3a', '#a46e32'], rumble: ['#ffffff', '#c04010'], road: ['#5e5c64', '#5a5862'], lane: '#f0e0c0', sun: '#ffe48a', stars: false },
+    night: { top: '#01010c', bot: '#161a4c', h1: '#0e1236', h2: '#080a24', grass: ['#063a2a', '#053222'], rumble: ['#b8b8ff', '#6040a0'], road: ['#2c2c36', '#282832'], lane: '#ffd030', sun: '#dde4ff', stars: true }
+  };
+  let stars = []; for (let i = 0; i < 40; i++) stars.push([(i * 97) % W, (i * 53) % 110]);
+  const shadeCache = {};
+  function shade(hex, k) {
+    const key = hex + k; if (shadeCache[key]) return shadeCache[key];
+    const n = parseInt(hex.slice(1), 16), r = ((n >> 16) & 255) * k | 0, gg = ((n >> 8) & 255) * k | 0, b = (n & 255) * k | 0;
+    return (shadeCache[key] = 'rgb(' + r + ',' + gg + ',' + b + ')');
+  }
+
+  function poly(c, x1, y1, x2, y2, x3, y3, x4, y4) {
+    g.fillStyle = c; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.lineTo(x4, y4); g.closePath(); g.fill();
+  }
+  function hills(P, off) {
+    g.fillStyle = P.h1; g.beginPath(); g.moveTo(0, H / 2 + 6);
+    for (let x = 0; x <= W; x += 8) g.lineTo(x, H / 2 - 22 - 16 * Math.sin((x + off * 0.5) / 38) - 9 * Math.sin((x + off * 0.5) / 15 + 1));
+    g.lineTo(W, H / 2 + 6); g.closePath(); g.fill();
+    g.fillStyle = P.h2; g.beginPath(); g.moveTo(0, H / 2 + 6);
+    for (let x = 0; x <= W; x += 8) g.lineTo(x, H / 2 - 8 - 9 * Math.sin((x + off) / 24 + 2) - 5 * Math.sin((x + off) / 9));
+    g.lineTo(W, H / 2 + 6); g.closePath(); g.fill();
+  }
+  function drawCar(cx, by, wd, color, o) {
+    o = o || {};
+    if (wd < 3) { g.fillStyle = color; g.fillRect(Math.round(cx - wd / 2), Math.round(by - wd * 0.6), Math.max(1, Math.round(wd)), Math.max(1, Math.round(wd * 0.6))); return; }
+    const h = wd * 0.62, X = Math.round(cx - wd / 2), Y = by;
+    const rc = (x, y, ww, hh, c) => { g.fillStyle = c; g.fillRect(Math.round(X + x * wd), Math.round(Y - y * h), Math.max(1, Math.round(ww * wd)), Math.max(1, Math.round(hh * h))); };
+    rc(-0.02, 0.07, 1.04, 0.12, 'rgba(0,0,0,.35)');
+    rc(0.0, 0.34, 0.17, 0.34, '#111'); rc(0.83, 0.34, 0.17, 0.34, '#111');
+    rc(0.04, 0.66, 0.92, 0.4, color); rc(0.04, 0.3, 0.92, 0.12, shade(color, 0.6));
+    rc(0.16, 1.0, 0.68, 0.38, shade(color, 0.85)); rc(0.22, 0.96, 0.56, 0.28, '#1c2238'); rc(0.22, 0.96, 0.56, 0.06, '#3a4670');
+    const tl = o.brake ? '#ff6050' : '#d01818';
+    rc(0.07, 0.58, 0.2, 0.12, tl); rc(0.73, 0.58, 0.2, 0.12, tl); rc(0.3, 0.42, 0.4, 0.08, '#222');
+    if (o.player) { rc(0.0, 1.06, 1.0, 0.07, shade(color, 0.5)); rc(0.46, 0.66, 0.08, 0.4, '#f4ead2'); }
+    if (o.flame) { rc(0.2, 0.06, 0.14, 0.26, '#ffb000'); rc(0.66, 0.06, 0.14, 0.26, '#ffb000'); rc(0.24, 0.0, 0.06, 0.12, '#fff'); rc(0.7, 0.0, 0.06, 0.12, '#fff'); }
+  }
+
+  function render() {
+    const P = PAL[trackName()] || PAL.coast;
+    const sg = g.createLinearGradient(0, 0, 0, H / 2); sg.addColorStop(0, P.top); sg.addColorStop(1, P.bot);
+    g.fillStyle = sg; g.fillRect(0, 0, W, H / 2 + 4);
+    if (P.stars) { g.fillStyle = '#fff'; stars.forEach(s => g.fillRect(s[0], s[1], 1, 1)); }
+    g.fillStyle = P.sun; g.beginPath(); g.arc(250 - bgOff * 0.1 % W, 62, 14, 0, Math.PI * 2); g.fill();
+    hills(P, bgOff);
+    g.fillStyle = P.grass[0]; g.fillRect(0, H / 2 + 4, W, H / 2);
+
+    const base = R.segAt(w, w.z), pct = (w.z % R.SEG) / R.SEG, N = w.N;
+    const playerY = base.y1 + (base.y2 - base.y1) * pct;
+    let dx = -(base.curve * pct), x = 0, maxY = H;
+    const scr = new Array(DRAW);
+    const camY = playerY + R.CAMH;
+    for (let n = 0; n < DRAW; n++) {
+      const idx = base.i + n, s = w.segs[idx % N], zOff = idx >= N ? w.len : 0;
+      const tz1 = s.i * R.SEG + zOff - w.z, tz2 = tz1 + R.SEG;
+      const cx1 = w.x * R.ROADW - x, cx2 = w.x * R.ROADW - x - dx;
+      x += dx; dx += s.curve;
+      if (tz1 <= R.DEPTH) continue;
+      const sc1 = R.DEPTH / tz1, sc2 = R.DEPTH / tz2;
+      const x1 = Math.round(W / 2 + sc1 * (-cx1) * W / 2), y1 = Math.round(H / 2 - sc1 * (s.y1 - camY) * H / 2), w1 = Math.round(sc1 * R.ROADW * W / 2);
+      const x2 = Math.round(W / 2 + sc2 * (-cx2) * W / 2), y2 = Math.round(H / 2 - sc2 * (s.y2 - camY) * H / 2), w2 = Math.round(sc2 * R.ROADW * W / 2);
+      if (y2 >= y1 || y2 >= maxY) continue;
+      const k = Math.floor(s.i / 3) % 2, fog = Math.min(1, n / DRAW);
+      scr[n] = { x1, y1, w1, x2, y2, w2, sc: sc1, clip: maxY };
+      g.fillStyle = P.grass[k]; g.fillRect(0, y2, W, y1 - y2);
+      const r1 = w1 / 6, r2 = w2 / 6;
+      poly(P.rumble[k], x1 - w1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 - r2, y2);
+      poly(P.rumble[k], x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2);
+      poly(P.road[k], x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2);
+      if (k === 0) {
+        const l1 = w1 / 16, l2 = w2 / 16, lw1 = w1 * 2 / 3, lw2 = w2 * 2 / 3;
+        for (let lane = 1; lane < 3; lane++) {
+          const a1 = x1 - w1 + lw1 * lane, a2 = x2 - w2 + lw2 * lane;
+          poly(P.lane, a1 - l1 / 2, y1, a1 + l1 / 2, y1, a2 + l2 / 2, y2, a2 - l2 / 2, y2);
+        }
+      }
+      if (fog > 0.55) { g.fillStyle = 'rgba(' + (trackName() === 'night' ? '4,6,30' : trackName() === 'mountain' ? '255,176,104' : '191,230,255') + ',' + ((fog - 0.55) * 0.9).toFixed(2) + ')'; g.fillRect(0, y2, W, y1 - y2); }
+      maxY = y2;
+    }
+    /* ماشین‌ها از دور به نزدیک */
+    const bucket = {};
+    w.cars.forEach(c => {
+      const n = ((Math.floor(c.z / R.SEG) - base.i) % N + N) % N;
+      if (n < DRAW && scr[n]) (bucket[n] = bucket[n] || []).push(c);
+    });
+    for (let n = DRAW - 1; n >= 0; n--) {
+      const list = bucket[n]; if (!list) continue;
+      const q = scr[n];
+      list.forEach(c => {
+        const p = (c.z % R.SEG) / R.SEG;
+        const ww = q.w1 + (q.w2 - q.w1) * p, cx = q.x1 + (q.x2 - q.x1) * p + ww * c.x, cy = q.y1 + (q.y2 - q.y1) * p;
+        const cw = ww * 0.36;
+        if (q.clip < cy) { g.save(); g.beginPath(); g.rect(0, 0, W, q.clip); g.clip(); drawCar(cx, cy, cw, c.color, {}); g.restore(); } else drawCar(cx, cy, cw, c.color, {});
+      });
+    }
+    /* ماشین بازیکن */
+    if (!(w.crash > 0 && Math.floor(tick / 3) % 2)) {
+      const bob = w.speed > 0 ? ((tick >> 1) & 1) : 0, shake = w.crash > 0 ? ((tick & 1) ? 2 : -2) : 0;
+      drawCar(W / 2 + w.steerV * 3 + shake, H - 12 + bob, 62, '#e6322b', { player: true, flame: w.nitroOn, brake: keys.brake || touch.brake });
+    }
+    if (w.nitroOn) { g.fillStyle = 'rgba(255,200,80,.14)'; g.fillRect(0, 0, W, H); }
+    /* نوشته‌ها */
+    g.textAlign = 'center'; g.font = "bold 22px 'Press Start 2P','Courier New',monospace";
+    const shadowText = (t, y) => { g.fillStyle = '#000'; g.fillText(t, W / 2 + 2, y + 2); g.fillStyle = '#ffc20e'; g.fillText(t, W / 2, y); };
+    if (phase === 'count') { const c = Math.ceil(3.2 - countT); shadowText(c > 0 && c <= 3 ? String(c) : 'GO!', 100); }
+    else if (flashT > 0 && flashMsg) { g.font = "bold 13px 'Press Start 2P','Courier New',monospace"; shadowText(flashMsg, 80); }
+  }
+
+  function veil(msg, label, fn) {
+    const v = $('rVeil');
+    if (!msg) { v.hidden = true; return; }
+    $('rVeilMsg').textContent = msg;
+    const b = $('rVeilBtn'); b.textContent = label; b.onclick = fn;
+    v.hidden = false;
+  }
+  const fmtT = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function hud() {
+    const race = w.mode === 'race';
+    $('rS1').textContent = Math.round(w.speed / R.MAXV * 260);
+    $('rK2').textContent = race ? 'موقعیت' : 'امتیاز';
+    $('rS2').textContent = race ? R.position(w) + '/6' : w.score;
+    $('rK3').textContent = race ? 'دور' : 'زمان';
+    $('rS3').textContent = race ? w.lap + '/' + w.laps : Math.ceil(w.timeLeft);
+    $('rS4').textContent = Math.round(w.nitro * 100) + '%';
+    $('rPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+
+  function newGame() {
+    cancelAnimationFrame(raf);
+    w = R.create({ track: trackName(), mode: mode(), laps: SET.get('race.laps') });
+    phase = 'ready'; flashT = 0; acc = 0; bgOff = 0;
+    render(); hud();
+    veil('آماده‌اید؟ ماشین خودکار گاز می‌دهد. فرمان بدهید و در پیچ‌ها ترمز کنید.', 'شروع', start);
+  }
+  function start() {
+    if (phase === 'ready') { phase = 'count'; countT = 0; lastCount = 4; }
+    else if (phase === 'pause') phase = w.t === 0 && countT < 3.2 ? 'count' : 'run';
+    else return;
+    veil(null); last = 0; hud();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function pause() { if (phase !== 'run' && phase !== 'count') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
+  function toggle() { if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run' || phase === 'count') pause(); else if (phase === 'over') newGame(); }
+  function finish() {
+    phase = 'over'; cancelAnimationFrame(raf);
+    const key = w.mode + '-' + trackName() + (w.mode === 'race' ? '-' + w.laps : '');
+    let msg, rec = false;
+    if (w.mode === 'race') {
+      msg = 'رتبه ' + w.rank + ' از ۶ · زمان ' + fmtT(w.t);
+      if (w.rank === 1 && (!cfg.best[key] || w.t < cfg.best[key])) { cfg.best[key] = w.t; rec = true; }
+      fx(w.rank <= 3 ? 'win' : 'bad');
+    } else {
+      msg = 'زمان تمام شد. امتیاز: ' + w.score;
+      if (w.score > (cfg.best[key] || 0)) { cfg.best[key] = w.score; rec = true; }
+      fx('win');
+    }
+    if (rec) save();
+    render(); hud();
+    veil(msg + (rec ? ' · رکورد جدید' : ''), 'بازی دوباره', newGame);
+  }
+
+  function loop(ts) {
+    if (phase !== 'run' && phase !== 'count') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
+    tick++;
+    if (phase === 'count') {
+      countT += dt;
+      const c = Math.ceil(3.2 - countT);
+      if (c !== lastCount) { lastCount = c; if (c > 0 && c <= 3) fx('click', 500 + (3 - c) * 150); else if (c <= 0) fx('coin'); }
+      if (countT >= 3.6) { phase = 'run'; hud(); }
+      render(); raf = requestAnimationFrame(loop); return;
+    }
+    acc += dt;
+    const i = inp();
+    while (acc >= R.STEP && !w.over) { acc -= R.STEP; R.step(w, R.STEP, i); }
+    bgOff += -R.segAt(w, w.z).curve * (w.speed / R.MAXV) * 60 * dt * 0.35;
+    flashT = Math.max(0, flashT - dt);
+    w.ev.splice(0).forEach(e => {
+      if (e === 'crash') fx('bad');
+      else if (e === 'nitro') fx('spring');
+      else if (e === 'overtake') fx('click', 1300);
+      else if (e === 'checkpoint') { fx('ring'); flashMsg = 'CHECKPOINT!'; flashT = 1.4; }
+      else if (e === 'lap') { fx('coin'); flashMsg = 'LAP ' + w.lap + '/' + w.laps; flashT = 1.4; }
+    });
+    if (w.over) { render(); return finish(); }
+    render();
+    if (tick % 4 === 0) hud();
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- ورودی ---------- */
+  const MAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowDown: 'brake', KeyS: 'brake', ArrowUp: 'nitro', KeyW: 'nitro', Space: 'nitro' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = MAP[e.code];
+    if (d) {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+      keys[d] = true;
+      if (phase === 'ready' || phase === 'pause') start();
+      return;
+    }
+    if (e.code === 'KeyP') { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('keyup', e => { const d = MAP[e.code]; if (d) keys[d] = false; });
+  window.addEventListener('blur', () => { for (const k in keys) keys[k] = touch[k] = false; });
+  [['rLeft', 'left'], ['rRight', 'right'], ['rBrake', 'brake'], ['rNitro', 'nitro']].forEach(([id, k]) => {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); touch[k] = true; b.classList.add('on'); if (phase === 'ready') start(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { touch[k] = false; b.classList.remove('on'); }));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  $('rNew').onclick = newGame;
+  $('rPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  SET.on(k => { if (k === 'race.mode' || k === 'race.track' || k === 'race.laps') newGame(); });
+  window.RACE = { enter() { if (!w) newGame(); }, _state: () => ({ w, phase }) };
+})();
+</script>
+
 <script id="modes">
 (function () {
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.seg.mode[data-set]'));
@@ -3053,7 +3547,7 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -3074,6 +3568,7 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
     if (n === 'snake') window.SNAKE.enter();
     if (n === 'bounce') window.BOUNCE.enter();
     if (n === 'dino') window.DINO.enter();
+    if (n === 'race') window.RACE.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -3122,7 +3617,7 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
   $('setBack').addEventListener('click', () => { if (!busy) show(prev && prev !== 'settings' ? prev : 'menu'); });
   document.addEventListener('keydown', e => {
     if (views.menu.hidden || busy || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'settings', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'settings' }[e.code];
+    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'race', Digit7: 'settings', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'race', Numpad7: 'settings' }[e.code];
     if (k) choose(k);
   });
   show('menu');
