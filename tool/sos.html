@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>سالن بازی</title>
-<meta name="claude:search" content="سالن بازی ریترو به سبک آتاری با منوی انتخاب: سه دکمه بزرگ برای سودوکو، مین‌روب به سبک ویندوز ۷ و مار. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. دکمه‌های برجسته، قاب چوبی، فونت پیکسلی، صدای ۸ بیتی و موسیقی پس‌زمینه دارد. مشابه Sudoku، Minesweeper و Snake.">
+<title>کاباره گیرت</title>
+<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. پنج بازی دارد: سودوکو، مین‌روب به سبک ویندوز ۷، مار، بونس (توپ قرمز گوشی‌های نوکیا) و دایناسور (مثل بازی آفلاین کروم). هر بازی چند حالت دارد، مثلاً مار با موانع، شتابان، دو سیب و زمان‌دار، سودوکو زمان‌دار، مین‌روب سه‌جانه. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -12,7 +12,7 @@
     --red:#e6322b; --red-edge:#6d0f0b; --orange:#ff7a1a; --yellow:#ffc20e; --purple:#8a2a8e;
     --peer:#161d2b; --same:#3a2f10; --sel:#4a3200;
     --err:#ff5a4d; --err-soft:#4a1613; --ok:#3ddc7a;
-    --wood:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.22)),repeating-linear-gradient(92deg,#6b4024 0 2px,#5b351c 2px 4px,#74492a 4px 7px,#613a1f 7px 8px,#6f4326 8px 12px);
+    --wood:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.22)),repeating-linear-gradient(92deg,#6b4024 0 0.125rem,#5b351c 0.125rem 0.25rem,#74492a 0.25rem 0.4375rem,#613a1f 0.4375rem 0.5rem,#6f4326 0.5rem 0.75rem);
     --stripes:linear-gradient(#ffc20e 0 25%,#ff7a1a 25% 50%,#e6322b 50% 75%,#8a2a8e 75% 100%);
     --pixel:'Press Start 2P','Courier New',ui-monospace,monospace;
     --term:'VT323','Courier New',ui-monospace,monospace;
@@ -27,11 +27,11 @@
   [hidden]{display:none!important}
   body{
     background-color:var(--bg);
-    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-    background-size:24px 24px;
-    color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5;
+    background-image:linear-gradient(var(--grid) 0.0625rem,transparent 0.0625rem),linear-gradient(90deg,var(--grid) 0.0625rem,transparent 0.0625rem);
+    background-size:1.5rem 1.5rem;
+    color:var(--ink); font-family:var(--font); font-size:1rem; line-height:1.5;
     direction:rtl;
-    padding-block:18px 40px;
+    padding-block:1.125rem 2.5rem;
     padding-left:max(16px, env(safe-area-inset-left, 0px));
     padding-right:max(16px, env(safe-area-inset-right, 0px));
     -webkit-tap-highlight-color:transparent;
@@ -39,91 +39,91 @@
   /* CRT: faint scanlines and darkened corners over everything */
   body::after{
     content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.5));
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,var(--scan)) 0 0.0625rem,transparent 0.0625rem 0.1875rem),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,var(--vig)));
   }
   button{font:inherit;color:inherit;cursor:pointer}
-  button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  button:focus-visible,input:focus-visible,summary:focus-visible{outline:0.1875rem solid var(--yellow);outline-offset:0.1875rem}
   button:disabled{cursor:default}
 
-  .app{max-width:540px;margin-inline:auto;display:flex;flex-direction:column;gap:16px;min-width:0}
-  .view{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .app{max-width:33.75rem;margin-inline:auto;display:flex;flex-direction:column;gap:1rem;min-width:0}
+  .view{display:flex;flex-direction:column;gap:1rem;min-width:0}
 
   /* ---- title ---- */
-  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:0.75rem}
   .top h1{
     margin:0;font-family:var(--display);font-weight:400;font-size:2.9rem;line-height:1.4;color:var(--yellow);
-    text-shadow:2px 2px 0 var(--orange),4px 4px 0 var(--red),6px 6px 0 var(--purple);
+    text-shadow:0.125rem 0.125rem 0 var(--orange),0.25rem 0.25rem 0 var(--red),0.375rem 0.375rem 0 var(--purple);
   }
-  .top-actions{display:flex;gap:10px;padding-bottom:8px}
-  .orn{height:14px;background:var(--stripes);margin-top:-6px;border:2px solid #000;box-shadow:0 3px 0 #000}
+  .top-actions{display:flex;gap:0.625rem;padding-bottom:0.5rem}
+  .orn{height:0.875rem;background:var(--stripes);margin-top:-0.375rem;border:0.125rem solid #000;box-shadow:0 0.1875rem 0 #000}
   .orn i,.orn svg{display:none}
 
   /* ---- chunky keys ---- */
   .btn{
-    background:var(--key);color:var(--ink);border:2px solid #000;border-radius:6px;
-    padding:9px 16px;font-weight:700;line-height:1.3;
-    box-shadow:0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,.18);
+    background:var(--key);color:var(--ink);border:0.125rem solid #000;border-radius:0.375rem;
+    padding:0.5625rem 1rem;font-weight:700;line-height:1.3;
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);
   }
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000, inset 0 2px 0 rgba(255,255,255,.1)}
-  .btn.small{padding:6px 14px;font-size:.875rem}
-  .btn.primary{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red-edge), inset 0 2px 0 rgba(255,255,255,.3)}
-  .btn.primary:active{box-shadow:0 1px 0 var(--red-edge), inset 0 2px 0 rgba(255,255,255,.2)}
-  .btn[aria-pressed="true"]{background:var(--yellow);color:var(--on-accent);transform:translateY(3px);box-shadow:0 2px 0 #000, inset 0 2px 0 rgba(255,255,255,.35)}
+  .btn:active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.1)}
+  .btn.small{padding:0.375rem 0.875rem;font-size:.875rem}
+  .btn.primary{background:var(--red);color:#fff;box-shadow:0 0.3125rem 0 var(--red-edge), inset 0 0.125rem 0 rgba(255,255,255,.3)}
+  .btn.primary:active{box-shadow:0 0.0625rem 0 var(--red-edge), inset 0 0.125rem 0 rgba(255,255,255,.2)}
+  .btn[aria-pressed="true"]{background:var(--yellow);color:var(--on-accent);transform:translateY(0.1875rem);box-shadow:0 0.125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.35)}
 
   /* ---- console switch panels ---- */
   .tabs,.seg{
-    display:grid;gap:10px;padding:10px;border:3px solid #000;border-radius:8px;box-shadow:0 5px 0 #000;
+    display:grid;gap:0.625rem;padding:0.625rem;border:0.1875rem solid #000;border-radius:0.5rem;box-shadow:0 0.3125rem 0 #000;
   }
   .tabs{grid-template-columns:1fr 1fr;background:var(--wood)}
   .seg{grid-template-columns:repeat(4,1fr);background:var(--panel)}
   .tabs button,.seg button{
-    background:#15151b;color:var(--ink);border:2px solid #000;border-radius:5px;padding:9px 4px;font-weight:700;font-size:.9375rem;
-    box-shadow:0 4px 0 #000, inset 0 2px 0 rgba(255,255,255,.14);
+    background:var(--btnbg);color:var(--ink);border:0.125rem solid #000;border-radius:0.3125rem;padding:0.5625rem 0.25rem;font-weight:700;font-size:.9375rem;
+    box-shadow:0 0.25rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.14);
   }
-  .tabs button:active,.seg button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+  .tabs button:active,.seg button:active{transform:translateY(0.1875rem);box-shadow:0 0.0625rem 0 #000}
   .tabs button[aria-pressed="true"],.seg button[aria-pressed="true"]{
-    background:var(--yellow);color:var(--on-accent);transform:translateY(3px);box-shadow:0 1px 0 #000, inset 0 2px 0 rgba(255,255,255,.4);
+    background:var(--yellow);color:var(--on-accent);transform:translateY(0.1875rem);box-shadow:0 0.0625rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.4);
   }
 
   .audio{
-    display:flex;align-items:center;gap:12px;background:var(--panel);border:3px solid #000;border-radius:8px;
-    padding:8px 10px 12px 14px;box-shadow:0 5px 0 #000;
+    display:flex;align-items:center;gap:0.75rem;background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;
+    padding:0.5rem 0.625rem 0.75rem 0.875rem;box-shadow:0 0.3125rem 0 #000;
   }
-  .audio .btn{display:flex;align-items:center;gap:6px;white-space:nowrap}
-  .audio .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .audio .btn{display:flex;align-items:center;gap:0.375rem;white-space:nowrap}
+  .audio .btn svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .audio .btn.off{color:var(--ink-soft)}
-  .audio input[type=range]{flex:1;min-width:0;accent-color:var(--yellow);height:24px;margin:0;direction:ltr}
+  .audio input[type=range]{flex:1;min-width:0;accent-color:var(--yellow);height:1.5rem;margin:0;direction:ltr}
 
   /* ---- score panel ---- */
   .stats{
-    display:flex;align-items:center;gap:10px;background:var(--panel);border:3px solid #000;border-radius:8px;
-    padding:10px 10px 14px 14px;box-shadow:0 5px 0 #000, inset 0 0 0 2px var(--line);
+    display:flex;align-items:center;gap:0.625rem;background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;
+    padding:0.625rem 0.625rem 0.875rem 0.875rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--line);
   }
-  .stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+  .stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.1875rem;line-height:1.2}
   .stat .k{font-size:.75rem;color:var(--ink-soft)}
   .stat .v{font-family:var(--pixel);font-size:.875rem;color:var(--yellow);font-variant-numeric:tabular-nums}
   .stat .v.bad{color:var(--err)}
 
   /* ---- board in a wood-trimmed set ---- */
   .board-wrap{
-    position:relative;width:100%;padding:12px;border:3px solid #000;border-radius:10px;
-    background:var(--wood);box-shadow:0 7px 0 #000;
+    position:relative;width:calc(100% * var(--board-w,1));margin-inline:auto;padding:0.75rem;border:0.1875rem solid #000;border-radius:0.625rem;
+    background:var(--wood);box-shadow:0 0.4375rem 0 #000;
   }
   .board{
     display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);
     aspect-ratio:1;width:100%;direction:ltr;container-type:inline-size;
-    border:4px solid #000;border-radius:6px;overflow:hidden;background:#0d0d12;
-    box-shadow:0 0 0 2px #2a1a0c;
+    border:0.25rem solid #000;border-radius:0.375rem;overflow:hidden;background:var(--cellbg);
+    box-shadow:0 0 0 0.125rem var(--rim);
   }
   .cell{
     position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
-    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-    font-family:var(--pixel);font-size:4.4cqw;color:var(--pen);background:#0d0d12;
+    border-right:0.0625rem solid var(--line);border-bottom:0.0625rem solid var(--line);
+    font-family:var(--pixel);font-size:4.4cqw;color:var(--pen);background:var(--cellbg);
     cursor:pointer;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums;
   }
-  .cell.c2,.cell.c5{border-right:3px solid var(--line-strong)}
+  .cell.c2,.cell.c5{border-right:0.1875rem solid var(--line-strong)}
   .cell.c8{border-right:0}
-  .cell.r2,.cell.r5{border-bottom:3px solid var(--line-strong)}
+  .cell.r2,.cell.r5{border-bottom:0.1875rem solid var(--line-strong)}
   .cell.r8{border-bottom:0}
   .cell.given{color:var(--ink)}
   .cell.hint{color:var(--ok)}
@@ -131,195 +131,315 @@
   .cell.same{background:var(--same)}
   .cell.err{color:var(--err)}
   .cell.err:not(.sel){background:var(--err-soft)}
-  .cell.hh{background:#10301f}
-  .cell.sel{background:var(--sel);box-shadow:inset 0 0 0 3px var(--yellow)}
-  .cell.ht{box-shadow:inset 0 0 0 3px var(--ok)}
+  .cell.hh{background:var(--hh)}
+  .cell.sel{background:var(--sel);box-shadow:inset 0 0 0 0.1875rem var(--yellow)}
+  .cell.ht{box-shadow:inset 0 0 0 0.1875rem var(--ok)}
   .notes{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%;font-family:var(--term);font-size:3.9cqw;color:var(--ink-soft);line-height:1}
   .notes span{display:flex;align-items:center;justify-content:center}
   .notes span.hl{color:var(--yellow)}
 
   .veil{
-    position:absolute;inset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-    background:#0d0d12;border:4px solid #000;border-radius:6px;text-align:center;padding:16px;box-shadow:0 0 0 2px #2a1a0c;
+    position:absolute;inset:0.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+    background:var(--cellbg);border:0.25rem solid #000;border-radius:0.375rem;text-align:center;padding:1rem;box-shadow:0 0 0 0.125rem var(--rim);
   }
   .veil p{margin:0;font-weight:800;font-size:1.25rem;color:var(--yellow)}
 
   .hintbox{
-    display:flex;flex-direction:column;gap:12px;background:#0f1d16;border:3px solid #000;border-radius:8px;
-    padding:12px 14px 14px;box-shadow:0 5px 0 #000, inset 0 0 0 2px var(--ok);
+    display:flex;flex-direction:column;gap:0.75rem;background:var(--hintbg);border:0.1875rem solid #000;border-radius:0.5rem;
+    padding:0.75rem 0.875rem 0.875rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--ok);
   }
   .hintbox p{margin:0;font-size:.9375rem}
-  .hintbox .row{display:flex;gap:10px}
+  .hintbox .row{display:flex;gap:0.625rem}
 
   /* ---- tools and keypad ---- */
-  .tools{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px}
+  .tools{display:grid;grid-template-columns:repeat(6,1fr);gap:0.5rem 0.375rem}
   .tool{
-    display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
-    background:var(--key);color:var(--yellow);border:2px solid #000;border-radius:6px;padding:10px 2px 8px;
+    display:flex;flex-direction:column;align-items:center;gap:0.25rem;min-width:0;
+    background:var(--key);color:var(--yellow);border:0.125rem solid #000;border-radius:0.375rem;padding:0.625rem 0.125rem 0.5rem;
     font-size:.6875rem;font-weight:700;
-    box-shadow:0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,.18);
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);
   }
   .tool span{color:var(--ink)}
-  .tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .tool:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
-  .tool:disabled{opacity:.4;transform:none;box-shadow:0 5px 0 #000}
-  .tool[aria-pressed="true"]{background:var(--yellow);color:var(--on-accent);transform:translateY(3px);box-shadow:0 2px 0 #000}
+  .tool svg{width:1.375rem;height:1.375rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tool:active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000}
+  .tool:disabled{opacity:.4;transform:none;box-shadow:0 0.3125rem 0 #000}
+  .tool[aria-pressed="true"]{background:var(--yellow);color:var(--on-accent);transform:translateY(0.1875rem);box-shadow:0 0.125rem 0 #000}
   .tool[aria-pressed="true"] span{color:var(--on-accent)}
 
   .pad{
-    display:grid;grid-template-columns:repeat(9,1fr);gap:6px;direction:ltr;
-    background:#0e0e13;border:3px solid #000;border-radius:10px;padding:10px 10px 16px;box-shadow:0 5px 0 #000, inset 0 0 0 2px var(--line);
+    display:grid;grid-template-columns:repeat(9,1fr);gap:0.375rem;direction:ltr;
+    background:var(--padbg);border:0.1875rem solid #000;border-radius:0.625rem;padding:0.625rem 0.625rem 1rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--line);
   }
   .num{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;
-    height:60px;background:var(--key);border:2px solid #000;border-radius:6px;color:var(--ink);padding:0;
-    box-shadow:0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1875rem;min-width:0;
+    height:3.75rem;background:var(--key);border:0.125rem solid #000;border-radius:0.375rem;color:var(--ink);padding:0;
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);
   }
   .num b{font-family:var(--pixel);font-weight:400;font-size:1.05rem;line-height:1}
   .num small{font-family:var(--term);font-size:1rem;color:var(--yellow);line-height:1}
-  .num:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+  .num:not(:disabled):active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000}
   .num:disabled{opacity:.3}
 
   /* ---- rules ---- */
-  .rules{background:var(--panel);border:3px solid #000;border-radius:8px;padding:4px 16px;box-shadow:0 5px 0 #000, inset 0 0 0 2px var(--line)}
-  .rules summary{cursor:pointer;padding:10px 0;font-weight:800;color:var(--yellow)}
-  .rules h2{font-size:.9375rem;margin:12px 0 4px;color:var(--orange)}
-  .rules ol,.rules ul{margin:0;padding-inline-start:20px;color:var(--ink-soft);font-size:.9375rem}
-  .rules li{margin-block:3px}
-  .rules kbd{font-family:var(--term);font-size:1rem;background:#000;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--yellow)}
-  .rules .end{height:10px}
+  .rules{background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;padding:0.25rem 1rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--line)}
+  .rules summary{cursor:pointer;padding:0.625rem 0;font-weight:800;color:var(--yellow)}
+  .rules h2{font-size:.9375rem;margin:0.75rem 0 0.25rem;color:var(--orange)}
+  .rules ol,.rules ul{margin:0;padding-inline-start:1.25rem;color:var(--ink-soft);font-size:.9375rem}
+  .rules li{margin-block:0.1875rem}
+  .rules kbd{font-family:var(--term);font-size:1rem;background:#000;border:0.0625rem solid var(--line);border-radius:0.25rem;padding:0 0.375rem;color:var(--yellow)}
+  .rules .end{height:0.625rem}
 
   /* ---- dialog ---- */
   .modal{
     position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);
-    padding:16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+    padding:1rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px));
   }
   .modal .card{
-    width:100%;max-width:360px;background:var(--panel);color:var(--ink);border:4px solid #000;border-radius:8px;
-    padding:22px 20px 18px;overflow:hidden;direction:rtl;box-shadow:0 0 0 3px var(--yellow), 8px 8px 0 3px #000;
+    width:100%;max-width:22.5rem;background:var(--panel);color:var(--ink);border:0.25rem solid #000;border-radius:0.5rem;
+    padding:1.375rem 1.25rem 1.125rem;overflow:hidden;direction:rtl;box-shadow:0 0 0 0.1875rem var(--yellow), 0.5rem 0.5rem 0 0.1875rem #000;
   }
-  .modal .card::before{content:"";display:block;height:14px;margin:-22px -20px 16px;background:var(--stripes)}
-  .modal h2{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--yellow);text-shadow:2px 2px 0 var(--red)}
-  .modal p{margin:0 0 18px;color:var(--ink-soft)}
-  .modal .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .modal .btns .btn{flex:1 1 120px}
+  .modal .card::before{content:"";display:block;height:0.875rem;margin:-1.375rem -1.25rem 1rem;background:var(--stripes)}
+  .modal h2{margin:0 0 0.375rem;font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--yellow);text-shadow:0.125rem 0.125rem 0 var(--red)}
+  .modal p{margin:0 0 1.125rem;color:var(--ink-soft)}
+  .modal .btns{display:flex;flex-wrap:wrap;gap:0.75rem}
+  .modal .btns .btn{flex:1 1 7.5rem}
 
   /* ---- minesweeper ---- */
-  .mcustom{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-  .mcustom label{display:flex;flex-direction:column;gap:3px;font-size:.75rem;color:var(--ink-soft);flex:1 1 70px;min-width:0}
+  .mcustom{display:flex;flex-wrap:wrap;gap:0.625rem;align-items:flex-end}
+  .mcustom label{display:flex;flex-direction:column;gap:0.1875rem;font-size:.75rem;color:var(--ink-soft);flex:1 1 4.375rem;min-width:0}
   .mcustom input{
-    width:100%;min-width:0;background:#000;color:var(--yellow);border:3px solid var(--line);border-radius:6px;
-    padding:7px 8px;font-family:var(--term);font-size:1.3rem;direction:ltr;text-align:center;
+    width:100%;min-width:0;background:#000;color:var(--yellow);border:0.1875rem solid var(--line);border-radius:0.375rem;
+    padding:0.4375rem 0.5rem;font-family:var(--term);font-size:1.3rem;direction:ltr;text-align:center;
   }
   .mlevel,.mmsg{margin:0;text-align:center}
-  .mlevel{color:var(--ink-soft);font-size:.9375rem;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
+  .mlevel{color:var(--ink-soft);font-size:.9375rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.125rem 0.875rem}
   .mmsg{font-weight:800;min-height:1.5em}
   .mmsg.win{color:var(--ok)}
   .mmsg.lose{color:var(--err)}
 
   .mbar{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;
-    background:var(--panel);border:3px solid #000;border-radius:8px;padding:10px 14px 14px;box-shadow:0 5px 0 #000, inset 0 0 0 2px var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:0.75rem;direction:ltr;
+    background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;padding:0.625rem 0.875rem 0.875rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--line);
   }
   .lcd{
     font-family:var(--term);font-size:2.3rem;line-height:1;letter-spacing:.06em;
-    background:#120303;color:#ff3b30;text-shadow:0 0 8px rgba(255,59,48,.8);padding:4px 10px;border-radius:4px;
-    min-width:3.6ch;text-align:center;box-shadow:inset 0 0 0 2px #000, inset 2px 2px 6px #000;font-variant-numeric:tabular-nums;
+    background:#120303;color:#ff3b30;text-shadow:0 0 0.5rem rgba(255,59,48,.8);padding:0.25rem 0.625rem;border-radius:0.25rem;
+    min-width:3.6ch;text-align:center;box-shadow:inset 0 0 0 0.125rem #000, inset 0.125rem 0.125rem 0.375rem #000;font-variant-numeric:tabular-nums;
   }
   .face{
-    width:50px;height:50px;padding:6px;border:2px solid #000;border-radius:6px;background:var(--key);
-    box-shadow:0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,.18);
+    width:3.125rem;height:3.125rem;padding:0.375rem;border:0.125rem solid #000;border-radius:0.375rem;background:var(--key);
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);
   }
-  .face:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+  .face:active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000}
   .face svg{width:100%;height:100%;display:block}
 
   .mscroll{
     direction:ltr;overflow:auto;max-width:100%;background:var(--open);
-    border:4px solid #000;border-radius:6px;box-shadow:0 0 0 2px #2a1a0c;-webkit-overflow-scrolling:touch;
+    border:0.25rem solid #000;border-radius:0.375rem;box-shadow:0 0 0 0.125rem var(--rim);-webkit-overflow-scrolling:touch;
   }
   .mboard{
-    display:grid;grid-template-columns:repeat(var(--cols,9),var(--ms,32px));
+    display:grid;grid-template-columns:repeat(var(--cols,9),var(--ms,2rem));
     width:max-content;margin-inline:auto;user-select:none;-webkit-user-select:none;
   }
   .t{
-    width:var(--ms,32px);height:var(--ms,32px);display:flex;align-items:center;justify-content:center;
-    background:var(--tile);box-shadow:inset 3px 3px 0 var(--tile-hi), inset -3px -3px 0 var(--tile-lo);
-    font-family:var(--pixel);font-size:calc(var(--ms,32px)*.42);line-height:1;color:var(--ink);
+    width:var(--ms,2rem);height:var(--ms,2rem);display:flex;align-items:center;justify-content:center;
+    background:var(--tile);box-shadow:inset 0.1875rem 0.1875rem 0 var(--tile-hi), inset -0.1875rem -0.1875rem 0 var(--tile-lo);
+    font-family:var(--pixel);font-size:calc(var(--ms,2rem)*.42);line-height:1;color:var(--ink);
     cursor:pointer;-webkit-touch-callout:none;
   }
-  .t.o{background:var(--open);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+  .t.o{background:var(--open);box-shadow:inset 0 0 0 0.0625rem var(--line);cursor:default}
   .t.n1{color:var(--m1)} .t.n2{color:var(--m2)} .t.n3{color:var(--m3)} .t.n4{color:var(--m4)}
   .t.n5{color:var(--m5)} .t.n6{color:var(--m6)} .t.n7{color:var(--m7)} .t.n8{color:var(--m8)}
   .t.q{color:var(--yellow)}
   .t.boom{background:var(--red)}
   .t svg{width:68%;height:68%;display:block}
 
-  .mopts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  .chk{display:flex;align-items:center;gap:8px;font-size:.9375rem}
-  .chk input{accent-color:var(--yellow);width:20px;height:20px;margin:0}
+  .mopts{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between}
+  .chk{display:flex;align-items:center;gap:0.5rem;font-size:.9375rem}
+  .chk input{accent-color:var(--yellow);width:1.25rem;height:1.25rem;margin:0}
 
   @media (max-width:380px){
     .top h1{font-size:2.4rem}
     .tool{font-size:.625rem}
-    .audio .btn{padding:6px 10px}
+    .audio .btn{padding:0.375rem 0.625rem}
     .num b{font-size:.9rem}
   }
   @media (prefers-reduced-motion:no-preference){
     @keyframes pop{0%{transform:scale(.5);opacity:.3}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
     .cell.pop{animation:pop .22s steps(5)}
-    @keyframes cursor{50%{box-shadow:inset 0 0 0 3px transparent}}
+    @keyframes cursor{50%{box-shadow:inset 0 0 0 0.1875rem transparent}}
     .cell.sel{animation:cursor 1s steps(1) infinite}
   }
 
   /* ---------- منوی بازی‌ها ---------- */
   .menu-note{margin:0;text-align:center;color:var(--ink-soft);font-size:.9375rem}
-  .menu{display:flex;flex-direction:column;gap:22px;padding-bottom:14px}
+  .menu{display:flex;flex-direction:column;gap:1.375rem;padding-bottom:0.875rem}
   .cart{
-    display:flex;align-items:center;gap:16px;width:100%;text-align:start;
-    padding:16px 18px 18px;border:3px solid #000;border-radius:12px;
+    display:flex;align-items:center;gap:1rem;width:100%;text-align:start;
+    padding:1rem 1.125rem 1.125rem;border:0.1875rem solid #000;border-radius:0.75rem;
     background:var(--c);color:var(--cc);
-    box-shadow:0 8px 0 var(--ce), 0 11px 0 #000, inset 0 3px 0 rgba(255,255,255,.28);
+    box-shadow:0 0.5rem 0 var(--ce), 0 0.6875rem 0 #000, inset 0 0.1875rem 0 rgba(255,255,255,.28);
   }
-  .cart:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ce), 0 5px 0 #000, inset 0 3px 0 rgba(255,255,255,.2)}
-  .cart svg{width:60px;height:60px;flex:none;shape-rendering:crispEdges}
+  .cart:active{transform:translateY(0.375rem);box-shadow:0 0.125rem 0 var(--ce), 0 0.3125rem 0 #000, inset 0 0.1875rem 0 rgba(255,255,255,.2)}
+  .cart svg{width:3.75rem;height:3.75rem;flex:none;shape-rendering:crispEdges}
   .cart b{display:block;font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.25}
   .cart small{display:block;font-size:.875rem;font-weight:700;opacity:.85}
-  .cart.ghost{box-shadow:0 8px 0 var(--ce), 0 11px 0 #000}
+  .cart.ghost{box-shadow:0 0.5rem 0 var(--ce), 0 0.6875rem 0 #000}
 
   /* ---------- مار ---------- */
   .seg.three{grid-template-columns:repeat(3,1fr)}
   #sFrame{touch-action:none}
   .scanvas{
-    display:block;width:100%;aspect-ratio:1/1;background:#0d0d12;border:4px solid #000;border-radius:6px;
-    box-shadow:0 0 0 2px #2a1a0c;image-rendering:pixelated;touch-action:none;
+    display:block;width:100%;aspect-ratio:1/1;background:var(--cellbg);border:0.25rem solid #000;border-radius:0.375rem;
+    box-shadow:0 0 0 0.125rem var(--rim);image-rendering:pixelated;touch-action:none;
   }
   .dpad{
-    display:grid;grid-template-columns:repeat(3,68px);grid-template-areas:". up ." "left down right";
-    gap:10px;justify-content:center;direction:ltr;padding-bottom:8px;
+    display:grid;grid-template-columns:repeat(3,4.25rem);grid-template-areas:". up ." "left down right";
+    gap:0.625rem;justify-content:center;direction:ltr;padding-bottom:0.5rem;
   }
   .dbtn{
-    height:62px;background:var(--key);color:var(--yellow);border:2px solid #000;border-radius:8px;padding:0;
+    height:3.875rem;background:var(--key);color:var(--yellow);border:0.125rem solid #000;border-radius:0.5rem;padding:0;
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,.18);touch-action:manipulation;
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);touch-action:manipulation;
   }
-  .dbtn svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
-  .dbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+  .dbtn svg{width:1.875rem;height:1.875rem;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
+  .dbtn:active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000}
 
   @media (prefers-reduced-motion:no-preference){
-    @keyframes dropin{0%{transform:translateY(-170px);opacity:0}55%{transform:translateY(10px);opacity:1}75%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+    @keyframes dropin{0%{transform:translateY(-10.62rem);opacity:0}55%{transform:translateY(0.625rem);opacity:1}75%{transform:translateY(-0.375rem)}100%{transform:none;opacity:1}}
     .cart.in{animation:dropin .6s cubic-bezier(.3,.7,.4,1) both}
-    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-1.2deg)}75%{transform:translateX(5px) rotate(1.2deg)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-0.3125rem) rotate(-1.2deg)}75%{transform:translateX(0.3125rem) rotate(1.2deg)}}
     .cart.shake{animation:shake .12s steps(2) 3}
-    @keyframes pick{0%{transform:none}30%{transform:translateY(-16px) scale(1.03)}60%{transform:translateY(0)}100%{transform:none}}
+    @keyframes pick{0%{transform:none}30%{transform:translateY(-1rem) scale(1.03)}60%{transform:translateY(0)}100%{transform:none}}
     .cart.picked{animation:pick .5s ease-out}
-    @keyframes fall{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-20px) rotate(calc(var(--rot,20deg) * -.3))}100%{transform:translateY(var(--dy,1200px)) rotate(var(--rot,20deg))}}
+    @keyframes fall{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-1.25rem) rotate(calc(var(--rot,20deg) * -.3))}100%{transform:translateY(var(--dy,75rem)) rotate(var(--rot,20deg))}}
     .cart.fall{animation:fall 1s cubic-bezier(.55,.05,.95,.6) forwards}
   }
+
+  /* ---------- توکن‌های تازه برای تم‌ها (مقدار پیش‌فرض همان آتاری است) ---------- */
+  :root{
+    --cellbg:#0d0d12; --hh:#10301f; --hintbg:#0f1d16; --padbg:#0e0e13; --btnbg:#15151b; --rim:#2a1a0c;
+    --grid:rgba(255,255,255,.03); --scan:.18; --vig:.5;
+    --sn-bg:#0d0d12; --sn-alt:#11111a; --sn-body:#2fbf5a; --sn-body2:#27a84e; --sn-head:#b6ff7a;
+    --sn-food:#e6322b; --sn-stem:#3ddc7a; --sn-dead:#e6322b; --sn-deadhead:#ff9a8a; --sn-eye:#0d0d12;
+  }
+  :root[data-skin="neon"]{
+    --bg:#0b0618; --panel:#150c2b; --panel2:#1d1138; --key:#2a1a52; --ink:#f3e9ff; --ink-soft:#a99cc9;
+    --line:#33235e; --line-strong:#ff2bd6; --accent:#00e5ff; --on-accent:#001018; --pen:#00e5ff;
+    --gold:#ffe14d; --yellow:#ffe14d; --red:#ff2bd6; --red-edge:#7a0f66; --orange:#ff7a1a; --purple:#7c3aed;
+    --peer:#1a1240; --same:#3a1a55; --sel:#4a1470; --err:#ff4d6d; --err-soft:#4a1230; --ok:#37ff9a;
+    --wood:linear-gradient(135deg,#4a1d96,#1a0838);
+    --stripes:linear-gradient(#00e5ff 0 25%,#ff2bd6 25% 50%,#7c3aed 50% 75%,#ffe14d 75% 100%);
+    --m1:#5ab0ff; --m2:#37ff9a; --m3:#ff5d8f; --m4:#c49bff; --m5:#ffb04d; --m6:#00e5ff; --m7:#f3e9ff; --m8:#a99cc9;
+    --tile:#4a3b86; --tile-hi:#8f7ee0; --tile-lo:#1a1240; --open:#0f0a22;
+    --cellbg:#0c0720; --hh:#0f3a35; --hintbg:#0d2a2a; --padbg:#0e0820; --btnbg:#1a1038; --rim:#3a1a78;
+    --grid:rgba(180,120,255,.06); --scan:.2; --vig:.55;
+    --sn-bg:#0c0720; --sn-alt:#120a2c; --sn-body:#00e5ff; --sn-body2:#00b8d4; --sn-head:#e8fbff;
+    --sn-food:#ff2bd6; --sn-stem:#37ff9a; --sn-dead:#ff4d6d; --sn-deadhead:#ffb3c1; --sn-eye:#0c0720;
+    color-scheme:dark;
+  }
+  :root[data-skin="gameboy"]{
+    --bg:#9bbc0f; --panel:#86a60e; --panel2:#a9c53a; --key:#b4d02b; --ink:#0f380f; --ink-soft:#2f5a1a;
+    --line:#6d8c0b; --line-strong:#0f380f; --accent:#0f380f; --on-accent:#9bbc0f; --pen:#306230;
+    --gold:#0f380f; --yellow:#0f380f; --red:#306230; --red-edge:#0f380f; --orange:#306230; --purple:#0f380f;
+    --peer:#8bac0f; --same:#b9d84a; --sel:#6f8f0a; --err:#8a1c1c; --err-soft:#c9b24a; --ok:#0f380f;
+    --wood:linear-gradient(180deg,#4a7a1a,#1f4a1f);
+    --stripes:linear-gradient(#9bbc0f 0 25%,#8bac0f 25% 50%,#306230 50% 75%,#0f380f 75% 100%);
+    --m1:#0f380f; --m2:#306230; --m3:#8a1c1c; --m4:#1a3a6b; --m5:#7a4a0f; --m6:#0f5a5a; --m7:#000000; --m8:#4d5f1a;
+    --tile:#7ea10c; --tile-hi:#c4dc5a; --tile-lo:#306230; --open:#9bbc0f;
+    --cellbg:#9bbc0f; --hh:#b9d84a; --hintbg:#a9c53a; --padbg:#86a60e; --btnbg:#a9c53a; --rim:#0f380f;
+    --grid:rgba(15,56,15,.08); --scan:.06; --vig:.14;
+    --sn-bg:#9bbc0f; --sn-alt:#8bac0f; --sn-body:#0f380f; --sn-body2:#306230; --sn-head:#071f07;
+    --sn-food:#306230; --sn-stem:#0f380f; --sn-dead:#8a1c1c; --sn-deadhead:#c0392b; --sn-eye:#9bbc0f;
+    color-scheme:light;
+  }
+  :root[data-skin="light"]{
+    --bg:#dfe5ee; --panel:#f6f8fb; --panel2:#e9eef6; --key:#d5dce8; --ink:#1a2230; --ink-soft:#4d5b73;
+    --line:#b7c2d3; --line-strong:#e6322b; --accent:#1f5fff; --on-accent:#ffffff; --pen:#1f5fff;
+    --gold:#b86e00; --yellow:#b86e00; --red:#e6322b; --red-edge:#8d1712; --orange:#e86a10; --purple:#7a3bd1;
+    --peer:#e3eaf5; --same:#ffe9b3; --sel:#bcd0ff; --err:#d62d27; --err-soft:#ffd9d6; --ok:#178a41;
+    --wood:linear-gradient(180deg,#b9c6dc,#8fa2c4);
+    --stripes:linear-gradient(#ffc20e 0 25%,#ff7a1a 25% 50%,#e6322b 50% 75%,#8a2a8e 75% 100%);
+    --m1:#1f4fe0; --m2:#178a41; --m3:#d62d27; --m4:#101c80; --m5:#8a1c1c; --m6:#0b7c7c; --m7:#111111; --m8:#6b7280;
+    --tile:#c9d2e0; --tile-hi:#ffffff; --tile-lo:#7d8aa3; --open:#f4f7fb;
+    --cellbg:#ffffff; --hh:#d6f1de; --hintbg:#e4f5ea; --padbg:#e9eef6; --btnbg:#e9eef6; --rim:#7d8aa3;
+    --grid:rgba(26,34,48,.05); --scan:.04; --vig:.1;
+    --sn-bg:#eef2f8; --sn-alt:#e3e9f3; --sn-body:#1f9d4d; --sn-body2:#178a41; --sn-head:#0b6b2f;
+    --sn-food:#d62d27; --sn-stem:#1f9d4d; --sn-dead:#d62d27; --sn-deadhead:#ff8f86; --sn-eye:#ffffff;
+    color-scheme:light;
+  }
+
+  /* ---------- دکمه تنظیمات در منو ---------- */
+  .cart.small{padding:0.75rem 1rem 0.875rem;gap:0.875rem}
+  .cart.small svg{width:2.5rem;height:2.5rem;shape-rendering:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .cart.small b{font-size:1.5rem}
+  html[data-dpad="off"] .dpad{display:none}
+
+  /* ---------- صفحه تنظیمات ---------- */
+  .sgroup{
+    display:flex;flex-direction:column;gap:1rem;background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;
+    padding:0.875rem 0.875rem 1.125rem;box-shadow:0 0.3125rem 0 #000, inset 0 0 0 0.125rem var(--line);
+  }
+  .sgroup h2{margin:0;font-size:1.125rem;color:var(--orange)}
+  .srow{display:flex;flex-direction:column;gap:0.625rem}
+  .slabel{font-size:.9375rem;font-weight:700}
+  .shint{font-size:.8125rem;color:var(--ink-soft)}
+  .stoggle{display:flex;align-items:center;justify-content:space-between;gap:0.875rem}
+  .stoggle .slabel{flex:1;min-width:0}
+  .seg.opt{grid-template-columns:repeat(var(--n,3),1fr);padding:0.5rem;gap:0.5rem;box-shadow:0 0.25rem 0 #000}
+  .seg.opt button{font-size:.8125rem;padding:0.5rem 0.125rem;display:flex;flex-direction:column;align-items:center;gap:0.375rem;min-width:0}
+  .chips{display:flex;gap:0.1875rem}
+  .chips b{display:block;width:1rem;height:1rem;border:0.125rem solid #000;border-radius:0.1875rem}
+  .srange{width:100%;accent-color:var(--yellow);height:1.75rem;margin:0;direction:ltr}
+  .sw{
+    position:relative;direction:ltr;width:3.75rem;height:2.125rem;flex:none;padding:0;border:0.125rem solid #000;border-radius:0.375rem;
+    background:var(--btnbg);box-shadow:0 0.25rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.14);
+  }
+  .sw::after{
+    content:"";position:absolute;top:0.1875rem;left:0.1875rem;width:1.375rem;height:1.375rem;border:0.125rem solid #000;border-radius:0.25rem;
+    background:var(--key);box-shadow:inset 0 0.125rem 0 rgba(255,255,255,.25);
+  }
+  .sw[aria-checked="true"]{background:var(--yellow)}
+  .sw[aria-checked="true"]::after{left:auto;right:0.1875rem;background:var(--ink)}
+  .sw:active{transform:translateY(0.1875rem);box-shadow:0 0.0625rem 0 #000}
+
+  body{overflow-x:clip}
+
+  /* ---------- منوی دو ستونه ---------- */
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;padding-bottom:0.875rem}
+  .menu .cart{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0.5rem;padding:1rem 0.5rem 1.125rem;min-width:0}
+  .menu .cart svg{width:3.5rem;height:3.5rem}
+  .menu .cart b{font-size:1.75rem}
+  .menu .cart small{font-size:.8125rem}
+
+  /* ---------- بونس و دایناسور ---------- */
+  .gcanvas{display:block;width:100%;background:var(--cellbg);border:0.25rem solid #000;border-radius:0.375rem;box-shadow:0 0 0 0.125rem var(--rim);touch-action:none;image-rendering:pixelated}
+  .bcanvas{aspect-ratio:4/3}
+  .dcanvas{aspect-ratio:3/1;image-rendering:auto}
+  #dFrame,#bFrame{touch-action:none}
+  .tpad{display:flex;align-items:stretch;justify-content:space-between;gap:1rem;direction:ltr;padding-bottom:0.5rem}
+  .tpad.two{justify-content:center}
+  .tpad-move{display:flex;gap:0.75rem}
+  .cbtn{
+    min-width:4.5rem;height:4rem;padding:0 0.75rem;background:var(--key);color:var(--yellow);border:0.125rem solid #000;border-radius:0.5rem;
+    display:flex;align-items:center;justify-content:center;gap:0.5rem;font-weight:800;
+    box-shadow:0 0.3125rem 0 #000, inset 0 0.125rem 0 rgba(255,255,255,.18);touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .cbtn svg{width:1.75rem;height:1.75rem;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+  .cbtn.jump{min-width:7rem;background:var(--red);color:#fff}
+  .tpad.two .cbtn{min-width:8rem}
+  .cbtn.on,.cbtn:active{transform:translateY(0.25rem);box-shadow:0 0.0625rem 0 #000}
+
+  /* ---------- انتخاب حالت بازی ---------- */
+  .seg.mode{margin-bottom:0}
+  .seg.mode button{font-size:.75rem;padding:0.5rem 0.125rem}
+  .mode-note{margin:-0.25rem 0 0;text-align:center;color:var(--ink-soft);font-size:.8125rem;line-height:1.5;min-height:2.4em}
 </style>
 
 <main class="app">
   <div class="audio">
     <button class="btn small" id="homeBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg><span>منو</span></button>
+    <button class="btn small" id="setBtn" type="button" aria-label="تنظیمات" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="btn small" id="musicBtn" type="button" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span id="musicLbl">صدا روشن</span>
@@ -329,10 +449,10 @@
 
   <section class="view" id="menuView">
     <header class="top">
-      <h1>سالن بازی</h1>
+      <h1>کاباره گیرت</h1>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ و ۲ و ۳ هم کار می‌کنند.</p>
+    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ تا ۶ هم کار می‌کنند.</p>
     <div class="menu" id="menu">
       <button class="cart" id="cartSudoku" data-game="sudoku" type="button" style="--c:#e6322b;--ce:#8d1712;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.7 1v14M10.3 1v14M1 5.7h14M1 10.3h14" stroke="currentColor" stroke-width="1"/><rect x="2.3" y="2.3" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="11.7" y="11.7" width="2" height="2" fill="currentColor"/></svg>
@@ -345,6 +465,18 @@
       <button class="cart" id="cartSnake" data-game="snake" type="button" style="--c:#2fbf5a;--ce:#14702f;--cc:#04200e">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="8" height="2" fill="currentColor"/><rect x="3" y="5" width="2" height="2" fill="currentColor"/><rect x="3" y="7" width="8" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="3" y="11" width="8" height="2" fill="currentColor"/><rect x="9" y="11" width="1" height="1" fill="#ffffff"/><rect x="12" y="11" width="2" height="2" fill="#e6322b"/></svg>
         <span><b>مار</b><small>سیب بخورید و بزرگ شوید</small></span>
+      </button>
+      <button class="cart" id="cartBounce" data-game="bounce" type="button" style="--c:#2d7dff;--ce:#123a8f;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="12" width="14" height="3" fill="currentColor"/><rect x="5" y="3" width="6" height="6" fill="#e6322b"/><rect x="4" y="4" width="8" height="4" fill="#e6322b"/><rect x="6" y="4" width="2" height="2" fill="#ffffff"/><rect x="12" y="9" width="2" height="3" fill="#ffc20e"/></svg>
+        <span><b>بونس</b><small>توپ را از مرحله‌ها رد کنید</small></span>
+      </button>
+      <button class="cart" id="cartDino" data-game="dino" type="button" style="--c:#8a2a8e;--ce:#4a1450;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="8" y="2" width="6" height="4" fill="currentColor"/><rect x="9" y="3" width="1" height="1" fill="#8a2a8e"/><rect x="4" y="6" width="8" height="5" fill="currentColor"/><rect x="2" y="7" width="2" height="3" fill="currentColor"/><rect x="5" y="11" width="2" height="3" fill="currentColor"/><rect x="9" y="11" width="2" height="3" fill="currentColor"/><rect x="1" y="14" width="14" height="1" fill="currentColor"/></svg>
+        <span><b>دایناسور</b><small>بدوید و از مانع‌ها بپرید</small></span>
+      </button>
+      <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span><b>تنظیمات</b><small>تم، صدا، اندازه و قوانین بازی‌ها</small></span>
       </button>
     </div>
   </section>
@@ -359,6 +491,13 @@
   </header>
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
 
+
+  <div class="seg opt mode" data-set="sudoku.mode" style="--n:3" role="group" aria-label="حالت بازی">
+    <button type="button" data-v="classic" data-note="بدون محدودیت زمان. سقف اشتباه از تنظیمات خوانده می‌شود.">کلاسیک</button>
+    <button type="button" data-v="timed" data-note="ساعت معکوس: آسان ۱۰ دقیقه تا خبره ۲۵ دقیقه.">زمان‌دار</button>
+    <button type="button" data-v="strict" data-note="فقط یک اشتباه مجاز است و راهنما خاموش است.">بی‌اشتباه</button>
+  </div>
+  <p class="mode-note" aria-live="polite"></p>
 
   <div class="seg" id="seg" role="group" aria-label="سطح دشواری">
     <button type="button" data-d="easy" aria-pressed="false">آسان</button>
@@ -427,7 +566,7 @@
     <ul>
       <li>با انتخاب یک خانه، ردیف، ستون و مربع آن و همه خانه‌های هم‌رقم روشن می‌شوند.</li>
       <li>اگر دو رقم یکسان در یک ردیف، ستون یا مربع باشند، هر دو قرمز می‌شوند.</li>
-      <li>رقم اشتباه با رنگ قرمز نشان داده می‌شود و یک اشتباه به حساب می‌آید. با سه اشتباه بازی تمام می‌شود.</li>
+      <li>رقم اشتباه با رنگ قرمز نشان داده می‌شود و یک اشتباه به حساب می‌آید. با رسیدن به سقف اشتباه بازی تمام می‌شود (سقف را در تنظیمات عوض کنید).</li>
       <li>رقم درست قفل می‌شود. فقط ارقام اشتباه را می‌توان پاک کرد.</li>
       <li>در حالت یادداشت، چند رقم احتمالی را کوچک در یک خانه بنویسید. با گذاشتن رقم درست، یادداشت‌های هم‌ردیف، هم‌ستون و هم‌مربع پاک می‌شود.</li>
       <li>دکمه راهنما اول توضیح می‌دهد کدام خانه را چرا می‌شود پر کرد و خانه و بخش مربوط را سبز می‌کند. با فشار دوباره یا دکمه «پر کن» رقم گذاشته می‌شود. هر راهنما در شمارنده ثبت می‌شود.</li>
@@ -452,6 +591,13 @@
       <div class="top-actions"><button class="btn small primary" id="mNew" type="button">بازی جدید</button></div>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <div class="seg opt mode" data-set="mine.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="مین‌روب معمولی.">کلاسیک</button>
+      <button type="button" data-v="lives" data-note="سه جان دارید. مین‌هایی که روی‌شان بروید پرچم می‌شوند و بازی ادامه دارد.">سه‌جانه</button>
+      <button type="button" data-v="timed" data-note="ساعت معکوس: برای هر مین پنج ثانیه به‌علاوه سی ثانیه.">زمان‌دار</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
 
     <div class="seg" id="mSeg" role="group" aria-label="سطح دشواری">
       <button type="button" data-l="easy" aria-pressed="true">مبتدی</button>
@@ -519,6 +665,15 @@
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
 
+    <div class="seg opt mode" data-set="snake.mode" style="--n:5" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="مار ساده.">کلاسیک</button>
+      <button type="button" data-v="walls" data-note="روی زمین بلوک سنگی هست. به آن‌ها نخورید.">موانع</button>
+      <button type="button" data-v="rush" data-note="با هر سیب خیلی سریع‌تر می‌شوید.">شتابان</button>
+      <button type="button" data-v="twin" data-note="همیشه دو سیب روی زمین هست.">دو سیب</button>
+      <button type="button" data-v="timed" data-note="شصت ثانیه وقت دارید. بیشترین سیب را بخورید.">زمان‌دار</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
     <div class="seg three" id="sSeg" role="group" aria-label="سرعت">
       <button type="button" data-l="slow" aria-pressed="false">آهسته</button>
       <button type="button" data-l="mid" aria-pressed="true">متوسط</button>
@@ -528,7 +683,7 @@
     <div class="stats">
       <div class="stat"><span class="k">امتیاز</span><span class="v" id="sScore">0</span></div>
       <div class="stat"><span class="k">رکورد</span><span class="v" id="sBest">0</span></div>
-      <div class="stat"><span class="k">طول</span><span class="v" id="sLen">3</span></div>
+      <div class="stat"><span class="k" id="sLenK">طول</span><span class="v" id="sLen">3</span></div>
       <button class="btn small" id="sPause" type="button">شروع</button>
     </div>
 
@@ -567,6 +722,266 @@
         <li>لمس: انگشت را روی صفحه بکشید یا از دکمه‌های جهت زیر صفحه استفاده کنید.</li>
         <li>بازی با اولین جهت شروع می‌شود. مار نمی‌تواند مستقیم برگردد.</li>
         <li>وقتی از صفحه بازی بیرون بروید یا برگه را عوض کنید، بازی خودکار متوقف می‌شود.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="settingsView" hidden>
+    <header class="top">
+      <h1>تنظیمات</h1>
+      <div class="top-actions"><button class="btn small primary" id="setBack" type="button">بازگشت</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <section class="sgroup">
+      <h2>ظاهر</h2>
+      <div class="srow">
+        <span class="slabel">تم رنگی</span>
+        <div class="seg opt" data-set="skin" style="--n:2">
+          <button type="button" data-v="atari"><span class="chips"><b style="background:#e6322b"></b><b style="background:#ffc20e"></b><b style="background:#13131a"></b></span>آتاری</button>
+          <button type="button" data-v="neon"><span class="chips"><b style="background:#ff2bd6"></b><b style="background:#00e5ff"></b><b style="background:#150c2b"></b></span>نئون</button>
+          <button type="button" data-v="gameboy"><span class="chips"><b style="background:#0f380f"></b><b style="background:#306230"></b><b style="background:#9bbc0f"></b></span>گیم‌بوی</button>
+          <button type="button" data-v="light"><span class="chips"><b style="background:#1f5fff"></b><b style="background:#d5dce8"></b><b style="background:#eef2f8"></b></span>روشن</button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="slabel">اندازه نوشته و دکمه‌ها</span>
+        <div class="seg opt" data-set="uiScale" style="--n:4">
+          <button type="button" data-v="0.9">کوچک</button>
+          <button type="button" data-v="1">عادی</button>
+          <button type="button" data-v="1.15">بزرگ</button>
+          <button type="button" data-v="1.3">خیلی بزرگ</button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="slabel">اندازه صفحه بازی‌ها</span>
+        <div class="seg opt" data-set="boardW" style="--n:3">
+          <button type="button" data-v="1">پهن</button>
+          <button type="button" data-v="0.88">متوسط</button>
+          <button type="button" data-v="0.76">جمع‌وجور</button>
+        </div>
+        <span class="shint">اندازه جدول سودوکو، مین‌روب و صفحه مار.</span>
+      </div>
+    </section>
+
+    <section class="sgroup">
+      <h2>صدا</h2>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      <div class="srow">
+        <span class="slabel">بلندی موسیقی</span>
+        <input class="srange" type="range" min="0" max="100" data-range="snd.musicVol" aria-label="بلندی موسیقی">
+      </div>
+      <div class="srow">
+        <span class="slabel">سبک موسیقی</span>
+        <div class="seg opt" data-set="snd.style" style="--n:2">
+          <button type="button" data-v="santur">سنتور و گام شور</button>
+          <button type="button" data-v="chip">۸ بیتی</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">افکت‌ها و صدای دکمه‌ها</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌ها و صدای دکمه‌ها"></button></div>
+      <div class="srow">
+        <span class="slabel">بلندی افکت‌ها</span>
+        <input class="srange" type="range" min="0" max="100" data-range="snd.fxVol" aria-label="بلندی افکت‌ها">
+        <span class="shint">بلندی کلی و خاموش کردن همه صداها از نوار بالای صفحه انجام می‌شود.</span>
+      </div>
+    </section>
+
+    <section class="sgroup">
+      <h2>سودوکو</h2>
+      <div class="srow">
+        <span class="slabel">سقف اشتباه</span>
+        <div class="seg opt" data-set="sudoku.maxMistakes" style="--n:4">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="10">۱۰</button>
+          <button type="button" data-v="0">نامحدود</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">ارقام فارسی</span><button class="sw" type="button" role="switch" data-bool="sudoku.persian" aria-checked="false" aria-label="ارقام فارسی"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش ردیف، ستون و مربع خانه انتخابی</span><button class="sw" type="button" role="switch" data-bool="sudoku.hlPeers" aria-checked="true" aria-label="نمایش ردیف، ستون و مربع"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش ارقام هم‌شکل</span><button class="sw" type="button" role="switch" data-bool="sudoku.hlSame" aria-checked="true" aria-label="نمایش ارقام هم‌شکل"></button></div>
+      <div class="stoggle"><span class="slabel">پاک شدن خودکار یادداشت‌ها</span><button class="sw" type="button" role="switch" data-bool="sudoku.autoNotes" aria-checked="true" aria-label="پاک شدن خودکار یادداشت‌ها"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>مین‌روب</h2>
+      <div class="stoggle"><span class="slabel">اولین کلیک امن</span><button class="sw" type="button" role="switch" data-bool="mine.safeFirst" aria-checked="true" aria-label="اولین کلیک امن"></button></div>
+      <div class="stoggle"><span class="slabel">نشان سؤال (؟)</span><button class="sw" type="button" role="switch" data-bool="mine.marks" aria-checked="false" aria-label="نشان سؤال"></button></div>
+      <div class="srow">
+        <span class="slabel">مدت نگه داشتن انگشت برای پرچم</span>
+        <div class="seg opt" data-set="mine.longPress" style="--n:3">
+          <button type="button" data-v="250">کوتاه</button>
+          <button type="button" data-v="380">متوسط</button>
+          <button type="button" data-v="550">بلند</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sgroup">
+      <h2>مار</h2>
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="snake.level" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="mid">متوسط</button>
+          <button type="button" data-v="fast">سریع</button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="slabel">اندازه زمین</span>
+        <div class="seg opt" data-set="snake.cells" style="--n:3">
+          <button type="button" data-v="15">کوچک</button>
+          <button type="button" data-v="20">متوسط</button>
+          <button type="button" data-v="25">بزرگ</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">عبور از دیوار</span><button class="sw" type="button" role="switch" data-bool="snake.wrap" aria-checked="false" aria-label="عبور از دیوار"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش دکمه‌های جهت</span><button class="sw" type="button" role="switch" data-bool="snake.dpad" aria-checked="true" aria-label="نمایش دکمه‌های جهت"></button></div>
+      <span class="shint">تغییر سرعت، اندازه زمین یا دیوار، بازی مار فعلی را از نو شروع می‌کند.</span>
+    </section>
+
+    <section class="sgroup">
+      <h2>بونس</h2>
+      <div class="srow">
+        <span class="slabel">تعداد جان</span>
+        <div class="seg opt" data-set="bounce.lives" style="--n:3">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="9">۹</button>
+        </div>
+      </div>
+      <span class="shint">تغییر تعداد جان، بازی بونس را از مرحله اول شروع می‌کند.</span>
+    </section>
+
+    <section class="sgroup">
+      <h2>دایناسور</h2>
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="dino.speed" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="normal">معمولی</button>
+          <button type="button" data-v="fast">سریع</button>
+        </div>
+      </div>
+      <span class="shint">تغییر سرعت، بازی دایناسور را از نو شروع می‌کند.</span>
+    </section>
+
+    <button class="btn" id="setReset" type="button">بازنشانی همه تنظیمات</button>
+  </section>
+  <section class="view" id="bounceView" hidden>
+    <header class="top">
+      <h1>بونس</h1>
+      <div class="top-actions"><button class="btn small primary" id="bNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <div class="seg opt mode" data-set="bounce.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="تعداد جان محدود است.">کلاسیک</button>
+      <button type="button" data-v="practice" data-note="جان نامحدود برای تمرین.">تمرین</button>
+      <button type="button" data-v="timed" data-note="نود ثانیه وقت. هر حلقه ۳ ثانیه اضافه می‌کند و هر مرگ ۵ ثانیه کم می‌کند.">زمان‌دار</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="bScore">0</span></div>
+      <div class="stat"><span class="k">مرحله</span><span class="v" id="bLevel">1</span></div>
+      <div class="stat"><span class="k">حلقه</span><span class="v" id="bRings">0/0</span></div>
+      <div class="stat"><span class="k" id="bLivesK">جان</span><span class="v" id="bLives">3</span></div>
+      <button class="btn small" id="bPause" type="button">مکث</button>
+    </div>
+
+    <div class="board-wrap" id="bFrame">
+      <canvas class="gcanvas bcanvas" id="bCanvas" aria-label="صفحه بازی بونس"></canvas>
+      <div class="veil" id="bVeil" hidden>
+        <p id="bVeilMsg"></p>
+        <button class="btn primary" id="bVeilBtn" type="button">شروع</button>
+      </div>
+    </div>
+
+    <div class="tpad" role="group" aria-label="کنترل توپ">
+      <div class="tpad-move">
+        <button class="cbtn" id="bLeft" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <button class="cbtn" id="bRight" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="cbtn jump" id="bJump" type="button" aria-label="پرش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>پرش</span></button>
+    </div>
+
+    <details class="rules">
+      <summary>قوانین و راهنمای بونس</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>توپ قرمز همیشه کمی بالا و پایین می‌پرد. آن را به راست و چپ هدایت کنید.</li>
+        <li>همه حلقه‌های زرد مرحله را جمع کنید. بعد از آخرین حلقه، در خروج باز می‌شود.</li>
+        <li>با ورود به در باز، مرحله تمام می‌شود. چهار مرحله دارد و هر حلقه ۱۰۰ و هر مرحله ۵۰۰ امتیاز می‌دهد.</li>
+      </ol>
+      <h2>خطرها و کمک‌ها</h2>
+      <ul>
+        <li>خارها و افتادن در گودال یک جان می‌گیرند. با تمام شدن جان‌ها بازی تمام می‌شود (تعداد جان را در تنظیمات عوض کنید).</li>
+        <li>فنر آبی توپ را خیلی بلند به هوا می‌فرستد.</li>
+        <li>بعد از مردن، توپ از ابتدای مرحله شروع می‌کند و حلقه‌های جمع‌شده می‌مانند.</li>
+      </ul>
+      <h2>کنترل</h2>
+      <ul>
+        <li>صفحه‌کلید: <kbd>←</kbd> <kbd>→</kbd> یا <kbd>A</kbd> <kbd>D</kbd> برای حرکت، <kbd>↑</kbd> یا <kbd>W</kbd> یا <kbd>Space</kbd> برای پرش</li>
+        <li><kbd>P</kbd> مکث و ادامه</li>
+        <li>لمس: دکمه‌های زیر صفحه. پرش را نگه دارید تا توپ هر بار که به زمین می‌خورد دوباره بپرد.</li>
+        <li>وقتی از صفحه بازی بیرون بروید یا برگه را عوض کنید، بازی خودکار متوقف می‌شود.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+
+  <section class="view" id="dinoView" hidden>
+    <header class="top">
+      <h1>دایناسور</h1>
+      <div class="top-actions"><button class="btn small primary" id="dNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <div class="seg opt mode" data-set="dino.mode" style="--n:4" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="دایناسور معمولی.">کلاسیک</button>
+      <button type="button" data-v="cactus" data-note="فقط کاکتوس، بدون پرنده.">کاکتوس</button>
+      <button type="button" data-v="birds" data-note="از همان اول پرنده‌های زیاد.">پرنده‌ها</button>
+      <button type="button" data-v="night" data-note="همیشه شب است.">شب</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="dScore">0</span></div>
+      <div class="stat"><span class="k">رکورد</span><span class="v" id="dBest">0</span></div>
+      <div class="stat"><span class="k">سرعت</span><span class="v" id="dSpeed">1.0×</span></div>
+      <button class="btn small" id="dPause" type="button">شروع</button>
+    </div>
+
+    <div class="board-wrap" id="dFrame">
+      <canvas class="gcanvas dcanvas" id="dCanvas" aria-label="صفحه بازی دایناسور"></canvas>
+      <div class="veil" id="dVeil" hidden>
+        <p id="dVeilMsg"></p>
+        <button class="btn primary" id="dVeilBtn" type="button">شروع</button>
+      </div>
+    </div>
+
+    <div class="tpad two">
+      <button class="cbtn" id="dDuck" type="button" aria-label="خم شدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span>خم شدن</span></button>
+      <button class="cbtn jump" id="dJump" type="button" aria-label="پرش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>پرش</span></button>
+    </div>
+
+    <details class="rules">
+      <summary>قوانین و راهنمای دایناسور</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>دایناسور خودکار می‌دود. از روی کاکتوس‌ها بپرید و زیر پرنده‌ها خم شوید.</li>
+        <li>هر قدم دویدن امتیاز دارد و بازی مدام سریع‌تر می‌شود. با هر ۱۰۰ امتیاز یک صدا می‌شنوید.</li>
+        <li>بعد از ۷۰۰ امتیاز روز و شب عوض می‌شود. پرنده‌ها از ۳۰۰ امتیاز به بعد پیدا می‌شوند.</li>
+        <li>پرنده پایین را بپرید، پرنده وسط را با خم شدن رد کنید و زیر پرنده بالا راحت بدوید.</li>
+        <li>رکورد هر سرعت جداگانه ذخیره می‌شود.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li>صفحه‌کلید: <kbd>Space</kbd> یا <kbd>↑</kbd> یا <kbd>W</kbd> برای پرش و شروع، <kbd>↓</kbd> یا <kbd>S</kbd> برای خم شدن</li>
+        <li>در هوا خم شدن، دایناسور را سریع‌تر پایین می‌آورد.</li>
+        <li>لمس: روی صفحه بزنید یا از دکمه‌های زیر آن استفاده کنید.</li>
+        <li><kbd>P</kbd> مکث و ادامه. با عوض کردن برگه بازی خودکار متوقف می‌شود.</li>
       </ul>
       <div class="end"></div>
     </details>
@@ -715,8 +1130,99 @@ function findHint(val, solution, prefer) {
 }
 </script>
 
+<script id="settings">
+/* ---------- تنظیمات: ذخیره، اعمال ظاهر و اتصال کنترل‌ها ---------- */
+const SET = (function () {
+  const KEY = 'games-fa-settings-v1';
+  const DEF = {
+    skin: 'atari', uiScale: 1, boardW: 1,
+    'snd.music': true, 'snd.fx': true, 'snd.musicVol': 0.8, 'snd.fxVol': 0.8, 'snd.style': 'santur',
+    'sudoku.maxMistakes': 3, 'sudoku.hlPeers': true, 'sudoku.hlSame': true, 'sudoku.autoNotes': true, 'sudoku.persian': false,
+    'mine.marks': false, 'mine.safeFirst': true, 'mine.longPress': 380,
+    'snake.level': 'mid', 'snake.wrap': false, 'snake.cells': 20, 'snake.dpad': true,
+    'bounce.lives': 3, 'dino.speed': 'normal',
+    'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic'
+  };
+  const OPTS = {
+    skin: ['atari', 'neon', 'gameboy', 'light'], uiScale: [0.9, 1, 1.15, 1.3], boardW: [1, 0.88, 0.76],
+    'snd.style': ['santur', 'chip'], 'sudoku.maxMistakes': [0, 3, 5, 10], 'mine.longPress': [250, 380, 550],
+    'snake.level': ['slow', 'mid', 'fast'], 'snake.cells': [15, 20, 25],
+    'bounce.lives': [3, 5, 9], 'dino.speed': ['slow', 'normal', 'fast'],
+    'sudoku.mode': ['classic', 'timed', 'strict'], 'mine.mode': ['classic', 'lives', 'timed'],
+    'snake.mode': ['classic', 'walls', 'rush', 'twin', 'timed'], 'bounce.mode': ['classic', 'practice', 'timed'],
+    'dino.mode': ['classic', 'cactus', 'birds', 'night']
+  };
+  let cur = Object.assign({}, DEF);
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === 'object') for (const k in DEF) {
+      if (!(k in s) || typeof s[k] !== typeof DEF[k]) continue;
+      const ok = OPTS[k] ? OPTS[k].indexOf(s[k]) >= 0 : (typeof s[k] !== 'number' || (s[k] >= 0 && s[k] <= 1));
+      if (ok) cur[k] = s[k];
+    }
+  } catch (e) {}
+
+  const subs = [];
+  const get = k => cur[k];
+  const on = f => { subs.push(f); };
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) {} }
+  function set(k, v) {
+    if (!(k in DEF) || cur[k] === v) return;
+    cur[k] = v; persist();
+    subs.forEach(f => { try { f(k, v); } catch (e) {} });
+  }
+  function reset() { for (const k in DEF) set(k, DEF[k]); }
+
+  /* ظاهر: تم، اندازه رابط، اندازه جدول، دکمه‌های جهت */
+  function applyVisual() {
+    const r = document.documentElement;
+    r.dataset.skin = cur.skin;
+    r.style.fontSize = (16 * cur.uiScale) + 'px';
+    r.style.setProperty('--board-w', String(cur.boardW));
+    r.dataset.dpad = cur['snake.dpad'] ? 'on' : 'off';
+  }
+  applyVisual();
+  on(k => { if (k === 'skin' || k === 'uiScale' || k === 'boardW' || k === 'snake.dpad') applyVisual(); });
+
+  /* کنترل‌های صفحه تنظیمات */
+  const q = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const parse = (k, v) => (typeof DEF[k] === 'number' ? Number(v) : typeof DEF[k] === 'boolean' ? v === 'true' : v);
+  function paint() {
+    q('[data-set]').forEach(box => {
+      const k = box.dataset.set;
+      box.querySelectorAll('button[data-v]').forEach(b => b.setAttribute('aria-pressed', String(String(cur[k]) === b.dataset.v)));
+    });
+    q('[data-bool]').forEach(b => b.setAttribute('aria-checked', String(!!cur[b.dataset.bool])));
+    q('[data-range]').forEach(r => { r.value = Math.round(cur[r.dataset.range] * 100); });
+  }
+  q('[data-set]').forEach(box => {
+    const k = box.dataset.set;
+    box.querySelectorAll('button[data-v]').forEach(b => b.addEventListener('click', () => set(k, parse(k, b.dataset.v))));
+  });
+  q('[data-bool]').forEach(b => b.addEventListener('click', () => set(b.dataset.bool, !cur[b.dataset.bool])));
+  q('[data-range]').forEach(r => {
+    r.addEventListener('input', () => set(r.dataset.range, r.value / 100));
+    r.addEventListener('change', () => { try { SND.fx('click', 700); } catch (e) {} });
+  });
+  const rb = document.getElementById('setReset');
+  let armed = null;
+  rb.addEventListener('click', () => {
+    if (!armed) {
+      rb.textContent = 'مطمئنید؟ دوباره بزنید';
+      armed = setTimeout(() => { rb.textContent = 'بازنشانی همه تنظیمات'; armed = null; }, 3500);
+    } else {
+      clearTimeout(armed); armed = null;
+      rb.textContent = 'بازنشانی همه تنظیمات';
+      reset();
+    }
+  });
+  on(paint); paint();
+  return { get, set, on, reset };
+})();
+</script>
+
 <script id="audio">
-/* ---------- صدا: موسیقی تولیدی (Web Audio) و افکت‌ها، بدون فایل صوتی بیرونی ---------- */
+/* ---------- صدا: موسیقی تولیدی (Web Audio) و افکت‌های ۸ بیتی، بدون فایل صوتی بیرونی ---------- */
 const SND = (function () {
   const KEY = 'sudoku-fa-sound';
   const BASE = 146.83;                                                   // ر (D3)
@@ -730,6 +1236,8 @@ const SND = (function () {
   } catch (e) {}
 
   const btn = document.getElementById('musicBtn'), lbl = document.getElementById('musicLbl'), rng = document.getElementById('vol');
+  const wantMusic = () => on && SET.get('snd.music');
+  const wantFx = () => on && SET.get('snd.fx');
 
   function init() {
     if (ctx) return true;
@@ -738,7 +1246,7 @@ const SND = (function () {
     try { ctx = new AC(); } catch (e) { return false; }
     master = ctx.createGain(); master.gain.value = vol * 0.6; master.connect(ctx.destination);
     musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
-    fxGain = ctx.createGain(); fxGain.gain.value = 0.7; fxGain.connect(master);
+    fxGain = ctx.createGain(); fxGain.gain.value = 0.7 * SET.get('snd.fxVol'); fxGain.connect(master);
     /* پژواک نرم برای حس فضا */
     const dl = ctx.createDelay(1.5); dl.delayTime.value = 0.46;
     const fb = ctx.createGain(); fb.gain.value = 0.4;
@@ -770,11 +1278,21 @@ const SND = (function () {
     if (toEcho) { const s = ctx.createGain(); s.gain.value = 0.55; g.connect(s); s.connect(echoIn); }
     o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7);
   }
+  /* نُت کوتاه برای موسیقی ۸ بیتی */
+  function note(f, t, dur, g, type, echo) {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    a.gain.setValueAtTime(0.0001, t);
+    a.gain.linearRampToValueAtTime(g, t + 0.01);
+    a.gain.setValueAtTime(g, t + dur * 0.6);
+    a.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(a); a.connect(musicGain);
+    if (echo) { const s = ctx.createGain(); s.gain.value = 0.35; a.connect(s); s.connect(echoIn); }
+    o.start(t); o.stop(t + dur + 0.02);
+  }
 
-  /* آهنگ تصادفی ولی آرام، در گام شور؛ هر هشت گام یک صدای بم ر */
-  function schedule() {
-    if (!ctx || !on) return;
-    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
+  /* سبک سنتور: آهنگ تصادفی ولی آرام در گام شور، هر هشت گام یک صدای بم ر */
+  function scheduleSantur() {
     while (nextT < ctx.currentTime + 1.4) {
       const r = Math.random();
       if (step % 8 === 0) pluck(hz(0), nextT, 0.13, musicGain, true);
@@ -790,23 +1308,45 @@ const SND = (function () {
       step++;
     }
   }
-  function startMusic() {
-    if (!init()) return;
-    ctx.resume().catch(() => {});
-    const t = ctx.currentTime;
-    musicGain.gain.cancelScheduledValues(t);
-    musicGain.gain.setTargetAtTime(1, t, 1.2);
-    nextT = t + 0.3;
-    if (!timer) timer = setInterval(schedule, 250);
-  }
-  function stopMusic() {
-    if (timer) { clearInterval(timer); timer = null; }
-    if (ctx) {
-      const t = ctx.currentTime;
-      musicGain.gain.cancelScheduledValues(t);
-      musicGain.gain.setTargetAtTime(0, t, 0.5);
-      setTimeout(() => { if (!on && ctx) ctx.suspend().catch(() => {}); }, 2500);
+  /* سبک ۸ بیتی: بیس مثلثی، آرپژ مربعی و ملودی تصادفی روی همان گام */
+  function scheduleChip() {
+    const roots = [0, 2, 3, 0];
+    while (nextT < ctx.currentTime + 1.2) {
+      const root = roots[(step >> 3) % 4], chord = [root, root + 2, root + 4, root + 7];
+      if (step % 2 === 0) note(hz(root) / 2, nextT, 0.28, 0.1, 'triangle', false);
+      note(hz(chord[step % 4]) * 2, nextT, 0.12, 0.022, 'square', true);
+      if (step % 2 === 1 && Math.random() < 0.55) {
+        const moves = [-2, -1, 0, 1, 2];
+        idx = Math.min(12, Math.max(7, idx + moves[Math.floor(Math.random() * moves.length)]));
+        note(hz(idx) * 2, nextT, 0.16, 0.03, 'square', true);
+      }
+      nextT += 0.17; step++;
     }
+  }
+  function schedule() {
+    if (!ctx || !wantMusic()) return;
+    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
+    if (SET.get('snd.style') === 'chip') scheduleChip(); else scheduleSantur();
+  }
+
+  /* اعمال وضعیت: موسیقی روشن یا خاموش، بلندی‌ها */
+  function apply() {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    if (wantMusic()) {
+      ctx.resume().catch(() => {});
+      musicGain.gain.cancelScheduledValues(t);
+      musicGain.gain.setTargetAtTime(SET.get('snd.musicVol'), t, 0.4);
+      if (!timer) { nextT = t + 0.3; timer = setInterval(schedule, 250); }
+    } else {
+      if (timer) { clearInterval(timer); timer = null; }
+      musicGain.gain.cancelScheduledValues(t);
+      musicGain.gain.setTargetAtTime(0, t, 0.4);
+    }
+    fxGain.gain.setTargetAtTime(0.7 * SET.get('snd.fxVol'), t, 0.05);
+    master.gain.setTargetAtTime(vol * 0.6, t, 0.05);
+    if (on) ctx.resume().catch(() => {});
+    else setTimeout(() => { if (!on && ctx) ctx.suspend().catch(() => {}); }, 1500);
   }
 
   /* افکت‌ها به سبک بازی‌های ۸ بیتی: موج مربعی */
@@ -823,7 +1363,7 @@ const SND = (function () {
     o.start(t); o.stop(t + dur + 0.02);
   }
   function fx(name, pitch) {
-    if (!on || !ctx || ctx.state !== 'running') return;
+    if (!wantFx() || !ctx || ctx.state !== 'running') return;
     const t = ctx.currentTime + 0.005;
     if (name === 'click') {
       const f = pitch || 880;
@@ -837,6 +1377,16 @@ const SND = (function () {
     } else if (name === 'fall') {
       for (let k = 0; k < 14; k++) blip(1047 * Math.pow(2, -k / 12), 1047 * Math.pow(2, -(k + 1) / 12), t + k * 0.065, 0.065, 0.09);
       blip(110, 55, t + 0.95, 0.2, 0.12, 'triangle');
+    } else if (name === 'jump') {
+      blip(280, 640, t, 0.12, 0.09);
+    } else if (name === 'ring') {
+      blip(1175, 1175, t, 0.05, 0.09); blip(1568, 1568, t + 0.05, 0.14, 0.09);
+    } else if (name === 'bounce') {
+      blip(190, 80, t, 0.1, 0.12, 'triangle');
+    } else if (name === 'spring') {
+      blip(260, 1200, t, 0.24, 0.09);
+    } else if (name === 'ding') {
+      blip(1568, 1568, t, 0.06, 0.08); blip(1568, 1568, t + 0.1, 0.1, 0.08);
     } else if (name === 'win') {
       [523, 659, 784, 1047, 784, 1047].forEach((f, k) => blip(f, f, t + k * 0.11, 0.1, 0.09));
     }
@@ -852,19 +1402,23 @@ const SND = (function () {
 
   btn.addEventListener('click', () => {
     on = !on; persist(); paint();
-    if (on) startMusic(); else stopMusic();
+    if (on) init();
+    apply();
   });
-  rng.addEventListener('input', () => {
-    vol = rng.value / 100; persist();
-    if (master) master.gain.setTargetAtTime(vol * 0.6, ctx.currentTime, 0.05);
-  });
+  rng.addEventListener('input', () => { vol = rng.value / 100; persist(); apply(); });
+  SET.on(k => { if (k.indexOf('snd.') === 0) apply(); });
+
   /* مرورگرها پخش صدا را تا اولین لمس یا کلید اجازه نمی‌دهند */
-  function unlock() { if (on && !timer) startMusic(); }
+  function unlock() {
+    if (!on || !init()) return;
+    ctx.resume().catch(() => {});
+    if (wantMusic() && !timer) apply();
+  }
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return;
     if (document.visibilityState === 'hidden') ctx.suspend().catch(() => {});
-    else if (on && timer) ctx.resume().catch(() => {});
+    else if (on) ctx.resume().catch(() => {});
   });
   paint();
   return { fx };
@@ -874,7 +1428,9 @@ const SND = (function () {
 <script id="ui">
 (function () {
   const CLUES = { easy: 40, medium: 34, hard: 29, expert: 25 };
-  const MAX_MISTAKES = 3;
+  const maxMis = () => (S && S.mode === 'strict') ? 1 : SET.get('sudoku.maxMistakes');
+  const LIMIT = { easy: 600, medium: 900, hard: 1200, expert: 1500 };
+  const limitOf = () => (S && S.mode === 'timed') ? (LIMIT[S.diff] || 900) : 0;
   const KEY = 'sudoku-fa-v1', KEY_DIGITS = 'sudoku-fa-digits';
   const FA = '۰۱۲۳۴۵۶۷۸۹';
 
@@ -890,7 +1446,7 @@ const SND = (function () {
   const cells = [], baseCls = [];
 
   try { document.documentElement.lang = 'fa'; document.documentElement.dir = 'rtl'; } catch (e) {}
-  try { const d = localStorage.getItem(KEY_DIGITS); if (d !== null) usePersian = d === '1'; } catch (e) {}
+  usePersian = !!SET.get('sudoku.persian');
 
   function fmt(x) { const s = String(x); return usePersian ? s.replace(/\d/g, d => FA[d]) : s; }
   function fmtTime(sec) {
@@ -944,8 +1500,8 @@ const SND = (function () {
       if (H && i === H.cell) cls += ' ht';
       else if (hset && hset.has(i)) cls += ' hh';
       if (i === selected) cls += ' sel';
-      else if (selected >= 0 && (R[i] === R[selected] || C[i] === C[selected] || B[i] === B[selected])) cls += ' peer';
-      if (sv && v === sv && i !== selected) cls += ' same';
+      else if (selected >= 0 && SET.get('sudoku.hlPeers') && (R[i] === R[selected] || C[i] === C[selected] || B[i] === B[selected])) cls += ' peer';
+      if (sv && SET.get('sudoku.hlSame') && v === sv && i !== selected) cls += ' same';
       el.className = cls;
       if (v) {
         el.textContent = fmt(v);
@@ -984,9 +1540,11 @@ const SND = (function () {
   }
   function updStats() {
     if (!S) return;
-    $('tTime').textContent = fmtTime(S.seconds);
+    const lim = limitOf();
+    $('tTime').textContent = fmtTime(lim ? Math.max(0, lim - S.seconds) : S.seconds);
+    $('tTime').classList.toggle('bad', !!lim && lim - S.seconds <= 60);
     const mis = $('tMis');
-    mis.textContent = S.noLimit ? fmt(S.mistakes) : fmt(S.mistakes) + ' / ' + fmt(MAX_MISTAKES);
+    mis.textContent = (S.noLimit || !maxMis()) ? fmt(S.mistakes) : fmt(S.mistakes) + ' / ' + fmt(maxMis());
     mis.classList.toggle('bad', S.mistakes > 0);
     $('tHint').textContent = fmt(S.hints);
   }
@@ -1020,7 +1578,7 @@ const SND = (function () {
       const { puzzle, solution } = makePuzzle(CLUES[diff]);
       S = {
         diff, puzzle, solution, grid: puzzle.slice(), notes: new Array(81).fill(0), hinted: new Array(81).fill(0),
-        seconds: 0, mistakes: 0, hints: 0, noLimit: false, over: false
+        seconds: 0, mistakes: 0, hints: 0, noLimit: false, over: false, mode: SET.get('sudoku.mode')
       };
       undoStack = []; redoStack = []; H = null; popIdx = -1;
       selected = puzzle.findIndex(v => v === 0);
@@ -1059,13 +1617,14 @@ const SND = (function () {
     H = null; restore(redoStack.pop()); render(); save();
   }
   function clearPeerNotes(i, v) {
+    if (!SET.get('sudoku.autoNotes')) return;
     const bit = ~(1 << (v - 1));
     for (const p of PEERS[i]) S.notes[p] &= bit;
   }
   function afterChange() {
     render(); save();
     if (S.grid.every((v, i) => v === S.solution[i])) return win();
-    if (!S.noLimit && S.mistakes >= MAX_MISTAKES) lose();
+    if (!S.noLimit && maxMis() && S.mistakes >= maxMis()) lose();
   }
   function input(v) {
     if (!live() || selected < 0) return;
@@ -1110,6 +1669,7 @@ const SND = (function () {
   /* فشار اول: توضیح و نشان دادن خانه. فشار دوم (یا «پر کن»): گذاشتن رقم. */
   function hint() {
     if (!live()) return;
+    if (S.mode === 'strict') return showModal('راهنما خاموش است', 'در حالت «بی‌اشتباه» راهنما وجود ندارد.', [{ label: 'باشه', primary: true }]);
     if (H) return applyHint();
     const val = S.grid.map((v, i) => (v && v === S.solution[i] ? v : 0));
     const h = findHint(val, S.solution, selected);
@@ -1144,8 +1704,14 @@ const SND = (function () {
       { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
     ]);
   }
+  function timeUp() {
+    S.over = true; save(); SND.fx('bad'); render();
+    showModal('زمان تمام شد!', 'ساعت معکوس به صفر رسید. می‌توانید یک بازی جدید شروع کنید.', [
+      { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
+    ]);
+  }
   function lose() {
-    showModal('سه اشتباه!', 'بازی تمام شد. می‌توانید یک بازی جدید شروع کنید یا بدون محدودیت اشتباه ادامه دهید.', [
+    showModal(fmt(maxMis()) + ' اشتباه!', 'بازی تمام شد. می‌توانید یک بازی جدید شروع کنید یا بدون محدودیت اشتباه ادامه دهید.', [
       { label: 'ادامه بازی', fn: () => { S.noLimit = true; render(); save(); } },
       { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
     ]);
@@ -1184,11 +1750,8 @@ const SND = (function () {
   $('notesBtn').onclick = () => { notesMode = !notesMode; render(); };
   $('pauseBtn').onclick = () => setPause(!paused);
   $('newBtn').onclick = () => requestNew(S ? S.diff : 'medium');
-  $('digitsBtn').onclick = () => {
-    usePersian = !usePersian;
-    try { localStorage.setItem(KEY_DIGITS, usePersian ? '1' : '0'); } catch (e) {}
-    render();
-  };
+  $('digitsBtn').onclick = () => { SET.set('sudoku.persian', !usePersian); };
+  SET.on(k => { if (k.indexOf('sudoku.') === 0) { usePersian = !!SET.get('sudoku.persian'); if (S) render(); } });
   document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click', () => requestNew(b.dataset.d)));
 
   document.addEventListener('keydown', e => {
@@ -1214,11 +1777,23 @@ const SND = (function () {
   setInterval(() => {
     if (S && live() && document.visibilityState === 'visible' && !$('sudokuView').hidden) {
       S.seconds++; updStats();
+      if (limitOf() && S.seconds >= limitOf()) timeUp();
       if (S.seconds % 5 === 0) save();
     }
   }, 1000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && live()) { save(); setPause(true); }
+  });
+
+  let reverting = false;
+  SET.on(k => {
+    if (k !== 'sudoku.mode' || !S || reverting || busy) return;
+    if (hasProgress()) {
+      showModal('تغییر حالت بازی؟', 'برای تغییر حالت، بازی جدیدی شروع می‌شود و پیشرفت فعلی از بین می‌رود.', [
+        { label: 'ادامه همین بازی', fn: () => { reverting = true; SET.set('sudoku.mode', S.mode || 'classic'); reverting = false; } },
+        { label: 'بازی جدید', primary: true, fn: () => newGame(S.diff) }
+      ]);
+    } else newGame(S.diff);
   });
 
   /* ---------- شروع ---------- */
@@ -1250,8 +1825,8 @@ const MS = (function () {
   }
   /* چیدن مین‌ها بعد از اولین کلیک: خانه اول (و اگر جا باشد همسایه‌هایش) بدون مین می‌ماند */
   function place(r, c, m, safe) {
-    const n = r * c, forbid = new Set([safe]);
-    if (m <= n - 9) nb(safe, r, c).forEach(j => forbid.add(j));
+    const n = r * c, forbid = new Set(safe >= 0 ? [safe] : []);
+    if (safe >= 0 && m <= n - 9) nb(safe, r, c).forEach(j => forbid.add(j));
     const cand = [];
     for (let i = 0; i < n; i++) if (!forbid.has(i)) cand.push(i);
     for (let k = 0; k < m; k++) {
@@ -1324,7 +1899,7 @@ const MS = (function () {
   function updLcd() {
     if (!G) return;
     $('mCnt').textContent = fmt3(G.m - G.flags);
-    $('mTime').textContent = fmt3(G.sec);
+    $('mTime').textContent = fmt3(G.limit ? Math.max(0, G.limit - G.sec) : G.sec);
   }
   function msg(text, cls) { const el = $('mMsg'); el.textContent = text; el.className = 'mmsg' + (cls ? ' ' + cls : ''); }
   function info() {
@@ -1393,8 +1968,8 @@ const MS = (function () {
     const { r, c, m } = dims(), n = r * c;
     const nbs = [];
     for (let i = 0; i < n; i++) nbs.push(MS.nb(i, r, c));
-    G = { r, c, m, n, nbs, mines: null, count: null, st: new Uint8Array(n), started: false, over: false, won: false, sec: 0, flags: 0, opened: 0, boom: -1 };
-    build(); fit(); render(); face('ok'); msg('', ''); info(); updLcd();
+    G = { r, c, m, n, nbs, mines: null, count: null, st: new Uint8Array(n), started: false, over: false, won: false, sec: 0, flags: 0, opened: 0, boom: -1, mode: SET.get('mine.mode'), lives: 3, boomed: new Set(), limit: SET.get('mine.mode') === 'timed' ? Math.min(999, m * 5 + 30) : 0 };
+    build(); fit(); render(); face('ok'); msg(G.mode === 'lives' ? 'سه جان دارید.' : (G.limit ? 'زمان: ' + fa(G.limit) + ' ثانیه' : ''), ''); info(); updLcd();
   }
 
   /* ---------- قوانین بازی ---------- */
@@ -1406,6 +1981,22 @@ const MS = (function () {
       g.st[j] = 1; g.opened++;
       if (g.count[j] === 0) for (const k of g.nbs[j]) if (g.st[k] === 0 || g.st[k] === 3) stack.push(k);
     }
+  }
+  function boomMine(i) {
+    G.lives--; G.boomed.add(i);
+    if (G.st[i] !== 2) { G.st[i] = 2; G.flags++; }
+    msg('روی مین رفتید! جان‌های مانده: ' + fa(Math.max(0, G.lives)), 'lose');
+    try { SND.fx('bad'); } catch (e) {}
+  }
+  function hitMine(i) {
+    if (G.mode !== 'lives') return lose(i);
+    boomMine(i);
+    if (G.lives <= 0) lose(i);
+  }
+  function timeUp() {
+    G.over = true; face('lose'); msg('زمان تمام شد.', 'lose');
+    try { SND.fx('bad'); } catch (e) {}
+    refresh();
   }
   function lose(i) {
     G.over = true; G.boom = i;
@@ -1419,7 +2010,7 @@ const MS = (function () {
     for (let i = 0; i < g.n; i++) if (g.mines[i]) g.st[i] = 2;
     g.flags = g.m;
     let rec = false;
-    if (cfg.level !== 'custom') {
+    if (cfg.level !== 'custom' && g.mode === 'classic') {
       const prev = cfg.best[cfg.level];
       if (!prev || g.sec < prev) { cfg.best[cfg.level] = g.sec; rec = true; save(); info(); }
     }
@@ -1433,11 +2024,11 @@ const MS = (function () {
     const s = g.st[i];
     if (s === 1 || s === 2) return;
     if (!g.started) {
-      g.mines = MS.place(g.r, g.c, g.m, i);
+      g.mines = MS.place(g.r, g.c, g.m, SET.get('mine.safeFirst') ? i : -1);
       g.count = MS.counts(g.mines, g.r, g.c);
       g.started = true;
     }
-    if (g.mines[i]) return lose(i);
+    if (g.mines[i]) return hitMine(i);
     openFrom(i); checkWin();
   }
   /* کلیک روی عدد بازشده: اگر پرچم‌های اطراف به اندازه عدد باشند، بقیه همسایه‌ها باز می‌شوند */
@@ -1449,17 +2040,17 @@ const MS = (function () {
     if (f !== g.count[i]) return;
     let hit = -1;
     for (const k of g.nbs[i]) if (g.st[k] === 0 || g.st[k] === 3) {
-      if (g.mines[k]) { if (hit < 0) hit = k; } else openFrom(k);
+      if (g.mines[k]) { if (G.mode === 'lives') { boomMine(k); if (G.lives <= 0 && hit < 0) hit = k; } else if (hit < 0) hit = k; } else openFrom(k);
     }
     if (hit >= 0) return lose(hit);
     checkWin();
   }
   function flag(i) {
     const g = G;
-    if (g.over || g.st[i] === 1) return;
+    if (g.over || g.st[i] === 1 || g.boomed.has(i)) return;
     const s = g.st[i];
     if (s === 0) { g.st[i] = 2; g.flags++; }
-    else if (s === 2) { g.flags--; g.st[i] = cfg.marks ? 3 : 0; }
+    else if (s === 2) { g.flags--; g.st[i] = SET.get('mine.marks') ? 3 : 0; }
     else g.st[i] = 0;
   }
 
@@ -1483,7 +2074,7 @@ const MS = (function () {
           try { if (navigator.vibrate) navigator.vibrate(15); } catch (x) {}
           refresh();
         }
-      }, 380);
+      }, SET.get('mine.longPress'));
     }
   });
   function end(e, cancel) {
@@ -1519,12 +2110,14 @@ const MS = (function () {
   $('mNew').onclick = newGame;
   $('mFace').onclick = newGame;
   $('mFlagMode').onclick = () => { flagMode = !flagMode; $('mFlagMode').setAttribute('aria-pressed', String(flagMode)); };
-  $('mMarks').checked = !!cfg.marks;
-  $('mMarks').onchange = () => { cfg.marks = $('mMarks').checked; save(); };
+  $('mMarks').checked = !!SET.get('mine.marks');
+  $('mMarks').onchange = () => { SET.set('mine.marks', $('mMarks').checked); };
+  SET.on(k => { if (k === 'mine.marks') $('mMarks').checked = !!SET.get(k); if (k === 'mine.mode') newGame(); });
 
   setInterval(() => {
     if (G && G.started && !G.over && !$('mineView').hidden && document.visibilityState === 'visible') {
       G.sec = Math.min(999, G.sec + 1); updLcd();
+      if (G.limit && G.sec >= G.limit) timeUp();
     }
   }, 1000);
   window.addEventListener('resize', fit);
@@ -1540,7 +2133,7 @@ const MS = (function () {
 (function () {
   document.addEventListener('pointerdown', e => {
     const t = e.target.closest ? e.target.closest('button, .cell, .t, input[type=checkbox]') : null;
-    if (!t || t.disabled || t.id === 'musicBtn' || t.classList.contains('cart')) return;
+    if (!t || t.disabled || t.id === 'musicBtn' || t.classList.contains('cart') || t.classList.contains('cbtn')) return;
     let pitch = 880;
     if (t.classList.contains('num')) pitch = 300 + (+t.dataset.d || 1) * 80;   // هر رقم یک نُت
     else if (t.classList.contains('t')) pitch = 520;
@@ -1551,12 +2144,15 @@ const MS = (function () {
 </script>
 
 <script id="snakecore">
-/* ---------- مار: منطق خالص ---------- */
+/* ---------- مار: منطق خالص (با موانع و چند سیب) ---------- */
 const SNAKE_CORE = (function () {
   function placeFood(st, rnd) {
     const n = st.cols * st.rows, occ = new Set(st.snake.map(p => p.y * st.cols + p.x));
-    let k = Math.floor(rnd() * (n - occ.size));
-    if (n - occ.size <= 0) return null;
+    st.walls.forEach(w => occ.add(w));
+    (st.foods || []).forEach(f => occ.add(f.y * st.cols + f.x));
+    const free = n - occ.size;
+    if (free <= 0) return null;
+    let k = Math.floor(rnd() * free);
     for (let i = 0; i < n; i++) {
       if (occ.has(i)) continue;
       if (k === 0) return { x: i % st.cols, y: (i / st.cols) | 0 };
@@ -1564,14 +2160,40 @@ const SNAKE_CORE = (function () {
     }
     return null;
   }
-  function newState(cols, rows, wrap, rnd) {
+  /* تکه‌های یک یا دو خانه‌ای که به هم و به منطقه شروع نمی‌چسبند، پس زمین هرگز دو تکه نمی‌شود */
+  function genWalls(st, count, rnd) {
+    const cols = st.cols, rows = st.rows, cx = cols >> 1, cy = rows >> 1;
+    const forb = new Set();
+    for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 3; x <= cx + 6; x++) forb.add(y * cols + x);
+    let placed = 0;
+    for (let tries = 0; tries < 600 && placed < count; tries++) {
+      const x = Math.floor(rnd() * cols), y = Math.floor(rnd() * rows), r = rnd();
+      const cells = [[x, y]];
+      if (r < 0.34) cells.push([x + 1, y]); else if (r < 0.68) cells.push([x, y + 1]);
+      let ok = true;
+      for (const [px, py] of cells) {
+        if (px < 0 || py < 0 || px >= cols || py >= rows || forb.has(py * cols + px)) { ok = false; break; }
+        for (let dy = -1; dy <= 1 && ok; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const qx = px + dx, qy = py + dy;
+          if (qx >= 0 && qy >= 0 && qx < cols && qy < rows && st.walls.has(qy * cols + qx)) { ok = false; break; }
+        }
+        if (!ok) break;
+      }
+      if (!ok) continue;
+      cells.forEach(([px, py]) => st.walls.add(py * cols + px));
+      placed++;
+    }
+  }
+  function newState(cols, rows, wrap, rnd, opts) {
+    opts = opts || {};
     const cx = cols >> 1, cy = rows >> 1;
     const st = {
-      cols, rows, wrap,
+      cols, rows, wrap, walls: new Set(), foods: [],
       snake: [{ x: cx, y: cy }, { x: cx - 1, y: cy }, { x: cx - 2, y: cy }],
-      dir: { x: 1, y: 0 }, queue: [], food: null, score: 0, eaten: 0, over: false, won: false
+      dir: { x: 1, y: 0 }, queue: [], score: 0, eaten: 0, over: false, won: false
     };
-    st.food = placeFood(st, rnd);
+    if (opts.walls) genWalls(st, opts.walls, rnd);
+    for (let i = 0; i < (opts.foods || 1); i++) { const f = placeFood(st, rnd); if (f) st.foods.push(f); }
     return st;
   }
   /* صف جهت‌ها: برگشت مستقیم و تکرار جهت فعلی پذیرفته نمی‌شود، حداکثر دو جهت در صف */
@@ -1590,40 +2212,52 @@ const SNAKE_CORE = (function () {
     let nx = h.x + st.dir.x, ny = h.y + st.dir.y;
     if (st.wrap) { nx = (nx + st.cols) % st.cols; ny = (ny + st.rows) % st.rows; }
     else if (nx < 0 || ny < 0 || nx >= st.cols || ny >= st.rows) { st.over = true; return; }
-    const eating = !!st.food && nx === st.food.x && ny === st.food.y;
+    if (st.walls.has(ny * st.cols + nx)) { st.over = true; return; }
+    const fi = st.foods.findIndex(f => f.x === nx && f.y === ny), eating = fi >= 0;
     /* دم کنار می‌رود، مگر اینکه مار بزرگ شود */
     const body = eating ? st.snake : st.snake.slice(0, -1);
     if (body.some(p => p.x === nx && p.y === ny)) { st.over = true; return; }
     st.snake.unshift({ x: nx, y: ny });
     if (eating) {
       st.score += 10; st.eaten++;
-      st.food = placeFood(st, rnd);
-      if (!st.food) { st.over = true; st.won = true; }
+      st.foods.splice(fi, 1);
+      const f = placeFood(st, rnd);
+      if (f) st.foods.push(f);
+      if (!st.foods.length) { st.over = true; st.won = true; }
     } else st.snake.pop();
   }
   return { newState, placeFood, turn, step };
 })();
+if (typeof module !== 'undefined') module.exports = SNAKE_CORE;
 </script>
 
 <script id="snakeui">
 (function () {
   const $ = id => document.getElementById(id);
-  const COLS = 20, ROWS = 20;
+  let COLS = SET.get('snake.cells'), ROWS = COLS;
   const BASE = { slow: 170, mid: 120, fast: 85 };
   const KEY = 'snake-fa-v1';
   const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
-  const C = { bg: '#0d0d12', alt: '#11111a', body: '#2fbf5a', bodyAlt: '#27a84e', head: '#b6ff7a', food: '#e6322b', stem: '#3ddc7a', dead: '#e6322b', deadHead: '#ff9a8a', eye: '#0d0d12' };
+  let PAL = null, left = 60, timeUp = false;
+  const mode = () => SET.get('snake.mode');
+  function pal() {
+    if (!PAL) {
+      const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+      PAL = { bg: v('--sn-bg'), alt: v('--sn-alt'), body: v('--sn-body'), bodyAlt: v('--sn-body2'), head: v('--sn-head'), food: v('--sn-food'),
+              stem: v('--sn-stem'), dead: v('--sn-dead'), deadHead: v('--sn-deadhead'), eye: v('--sn-eye'), wall: v('--ink-soft') };
+    }
+    return PAL;
+  }
 
   let cfg = { level: 'mid', wrap: false, best: {} };
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') cfg = Object.assign(cfg, s); } catch (e) {}
-  if (!BASE[cfg.level]) cfg.level = 'mid';
   if (!cfg.best || typeof cfg.best !== 'object') cfg.best = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
   const fx = n => { try { SND.fx(n); } catch (e) {} };
 
   const canvas = $('sCanvas'), g = canvas.getContext('2d'), frame = $('sFrame');
   let st = null, phase = 'ready', timer = null, cell = 16;
-  const bestKey = () => cfg.level + (cfg.wrap ? 'w' : 's');
+  const bestKey = () => SET.get('snake.level') + (SET.get('snake.wrap') ? 'w' : 's') + (mode() === 'classic' ? '' : '-' + mode());
   const best = () => cfg.best[bestKey()] || 0;
 
   function veil(msg, label, fn) {
@@ -1637,7 +2271,9 @@ const SNAKE_CORE = (function () {
   function hud() {
     $('sScore').textContent = st.score;
     $('sBest').textContent = Math.max(best(), st.score);
-    $('sLen').textContent = st.snake.length;
+    const timed = mode() === 'timed';
+    $('sLenK').textContent = timed ? 'زمان' : 'طول';
+    $('sLen').textContent = timed ? Math.ceil(left) : st.snake.length;
     $('sPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
   }
 
@@ -1651,12 +2287,17 @@ const SNAKE_CORE = (function () {
     if (st) draw();
   }
   function draw() {
-    const c = cell, dead = st.over && !st.won;
+    const C = pal(), c = cell, dead = st.over && !st.won && !timeUp;
     g.fillStyle = C.bg; g.fillRect(0, 0, canvas.width, canvas.height);
     g.fillStyle = C.alt;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if ((x + y) & 1) g.fillRect(x * c, y * c, c, c);
-    if (st.food) {
-      const f = st.food;
+    g.fillStyle = C.wall;
+    st.walls.forEach(w => { const wx = w % COLS, wy = (w / COLS) | 0; g.fillRect(wx * c + 1, wy * c + 1, c - 2, c - 2); });
+    g.fillStyle = C.bg;
+    st.walls.forEach(w => { const wx = w % COLS, wy = (w / COLS) | 0; g.fillRect(wx * c + 3, wy * c + 3, c - 6, c - 6); });
+    g.fillStyle = C.wall;
+    st.walls.forEach(w => { const wx = w % COLS, wy = (w / COLS) | 0; g.fillRect(wx * c + 5, wy * c + 5, Math.max(1, c - 10), Math.max(1, c - 10)); });
+    for (const f of st.foods) {
       g.fillStyle = C.food; g.fillRect(f.x * c + 2, f.y * c + Math.round(c * 0.3), c - 4, Math.round(c * 0.62));
       g.fillStyle = C.stem; g.fillRect(f.x * c + Math.floor(c / 2) - 1, f.y * c + Math.round(c * 0.08), 2, Math.round(c * 0.26));
       g.fillStyle = '#ffffff'; g.fillRect(f.x * c + 3, f.y * c + Math.round(c * 0.38), 2, 2);
@@ -1675,13 +2316,14 @@ const SNAKE_CORE = (function () {
   }
 
   /* ---------- جریان بازی ---------- */
-  const delay = () => Math.max(55, BASE[cfg.level] - Math.floor(st.eaten / 4) * 4);
+  const delay = () => Math.max(mode() === 'rush' ? 38 : 55, BASE[SET.get('snake.level')] - (mode() === 'rush' ? st.eaten * 7 : Math.floor(st.eaten / 4) * 4));
   function schedule() { clearTimeout(timer); timer = setTimeout(tick, delay()); }
   function tick() {
     if (phase !== 'run') return;
     if ($('snakeView').hidden || document.visibilityState !== 'visible') { pause(); return; }
     const before = st.score;
     SNAKE_CORE.step(st, Math.random);
+    if (mode() === 'timed' && !st.over) { left -= delay() / 1000; if (left <= 0) { left = 0; st.over = true; timeUp = true; } }
     if (st.over) return finish();
     if (st.score > before) fx('ok');
     draw(); hud(); schedule();
@@ -1692,11 +2334,13 @@ const SNAKE_CORE = (function () {
     if (st.score > best()) { cfg.best[bestKey()] = st.score; rec = true; save(); }
     draw(); hud();
     fx(st.won ? 'win' : 'bad');
-    veil(st.won ? 'عالی بود! کل صفحه را پر کردید.' : 'بازی تمام شد. امتیاز: ' + st.score + (rec ? ' · رکورد جدید' : ''), 'بازی دوباره', newGame);
+    veil(st.won ? 'عالی بود! کل صفحه را پر کردید.' : (timeUp ? 'زمان تمام شد. امتیاز: ' : 'بازی تمام شد. امتیاز: ') + st.score + (rec ? ' · رکورد جدید' : ''), 'بازی دوباره', newGame);
   }
   function newGame() {
     clearTimeout(timer);
-    st = SNAKE_CORE.newState(COLS, ROWS, cfg.wrap, Math.random);
+    COLS = ROWS = SET.get('snake.cells');
+    left = 60; timeUp = false;
+    st = SNAKE_CORE.newState(COLS, ROWS, SET.get('snake.wrap'), Math.random, { walls: mode() === 'walls' ? Math.round(COLS * COLS / 45) : 0, foods: mode() === 'twin' ? 2 : 1 });
     phase = 'ready';
     resize(); draw(); hud();
     veil('آماده‌اید؟ با جهت‌نما یا کشیدن انگشت شروع کنید.', 'شروع', start);
@@ -1744,10 +2388,16 @@ const SNAKE_CORE = (function () {
   });
 
   /* ---------- کنترل‌ها ---------- */
-  function paintSeg() { document.querySelectorAll('#sSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === cfg.level))); }
-  document.querySelectorAll('#sSeg button').forEach(b => b.addEventListener('click', () => { cfg.level = b.dataset.l; save(); paintSeg(); newGame(); }));
-  $('sWrap').checked = !!cfg.wrap;
-  $('sWrap').onchange = () => { cfg.wrap = $('sWrap').checked; save(); newGame(); };
+  function paintSeg() {
+    document.querySelectorAll('#sSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === SET.get('snake.level'))));
+    $('sWrap').checked = !!SET.get('snake.wrap');
+  }
+  document.querySelectorAll('#sSeg button').forEach(b => b.addEventListener('click', () => SET.set('snake.level', b.dataset.l)));
+  $('sWrap').onchange = () => SET.set('snake.wrap', $('sWrap').checked);
+  SET.on(k => {
+    if (k === 'snake.level' || k === 'snake.wrap' || k === 'snake.cells' || k === 'snake.mode') { paintSeg(); newGame(); }
+    if (k === 'skin') { PAL = null; if (st && !$('snakeView').hidden) draw(); }
+  });
   $('sNew').onclick = newGame;
   $('sPause').onclick = toggle;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
@@ -1757,26 +2407,673 @@ const SNAKE_CORE = (function () {
 })();
 </script>
 
-<script id="games">
-/* ---------- منوی بازی‌ها: انتخاب یک بازی، افتادن دکمه‌های دیگر ---------- */
+<script id="bouncecore">
+/* ---------- بونس: منطق و فیزیک (بدون وابستگی به صفحه) ---------- */
+const BOUNCE_CORE = (function () {
+  const H = 9, R = 0.4, G = 34, JUMP = 14.5, ACC = 30, FRIC = 16, VMAX = 5.2, FALL = 20, MINHOP = 6.4, SPRING = 19.5, STEP = 1 / 120;
+
+  /* ساخت مرحله از چند دستور ساده؛ خروجی ۹ سطر متن است */
+  function mk(W, ops) {
+    const g = [];
+    for (let y = 0; y < H; y++) g.push(new Array(W).fill('.'));
+    const put = (x, y, c) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = c; };
+    const api = {
+      ground(a, b, top) { for (let x = a; x <= b; x++) for (let y = top === undefined ? 7 : top; y < H; y++) put(x, y, '#'); },
+      block(a, b, y) { for (let x = a; x <= b; x++) put(x, y, '#'); },
+      ring(x, y) { put(x, y, 'o'); },
+      spike(x, y) { put(x, y, '^'); },
+      spring(x, y) { put(x, y, '='); },
+      start(x, y) { put(x, y, 'S'); },
+      exit(x, y) { put(x, y, 'E'); }
+    };
+    ops(api);
+    for (let y = 0; y < H; y++) { put(0, y, '#'); put(W - 1, y, '#'); }
+    return g.map(r => r.join(''));
+  }
+
+  const LEVELS = [
+    { name: 'گرم کردن', rows: mk(40, a => {
+      a.ground(0, 7); a.ground(11, 16); a.ground(17, 22, 6); a.ground(25, 30, 6); a.ground(31, 35, 5); a.ground(36, 39);
+      a.start(2, 6); a.ring(10, 5); a.ring(19, 3); a.ring(27, 4); a.ring(33, 3);
+      a.spike(14, 6); a.spike(28, 5); a.exit(38, 6);
+    }) },
+    { name: 'فنرها', rows: mk(52, a => {
+      a.ground(0, 6); a.ground(10, 16); a.spring(13, 6); a.block(17, 20, 3); a.ground(23, 30);
+      a.spike(26, 6); a.spike(27, 6); a.spike(28, 6); a.ground(34, 38, 6); a.block(40, 41, 6); a.block(44, 45, 5); a.ground(47, 51);
+      a.start(2, 6); a.ring(18, 2); a.ring(27, 3); a.ring(32, 5); a.ring(42, 4); a.ring(45, 3); a.exit(50, 6);
+    }) },
+    { name: 'تپه‌های خاردار', rows: mk(60, a => {
+      a.ground(0, 6); a.ground(8, 12, 6); a.ground(13, 17, 5); a.ground(18, 22, 4 + 1); a.ground(23, 28, 7);
+      a.ground(31, 36, 6); a.ground(39, 44, 6); a.ground(45, 52, 7); a.ground(54, 59);
+      a.start(2, 6); a.spike(10, 5); a.spike(15, 4); a.spike(25, 6); a.spike(26, 6); a.spike(34, 5);
+      a.spike(41, 5); a.spike(42, 5); a.spike(48, 6); a.spike(50, 6);
+      a.ring(11, 3); a.ring(20, 2); a.ring(29, 5); a.ring(37, 4); a.ring(46, 5); a.ring(52, 4); a.exit(57, 6);
+    }) },
+    { name: 'برج فنری', rows: mk(70, a => {
+      a.ground(0, 8); a.spring(6, 6); a.block(10, 13, 3); a.spring(18, 2); a.ground(16, 20, 3); a.block(23, 24, 2);
+      a.block(27, 31, 4); a.ground(34, 40, 6); a.spike(37, 5); a.spring(35, 5); a.block(43, 44, 4); a.block(47, 48, 3);
+      a.block(51, 56, 5); a.ground(59, 69);
+      a.start(2, 6); a.ring(11, 1); a.ring(18, 1); a.ring(29, 3); a.ring(38, 3); a.ring(48, 2); a.ring(54, 4); a.exit(66, 6);
+    }) }
+  ];
+
+  const solid = (st, x, y) => {
+    if (x < 0 || x >= st.W) return true;
+    if (y < 0 || y >= H) return false;
+    return st.rows[y][x] === '#';
+  };
+
+  function load(level) {
+    const rows = LEVELS[level].rows, W = rows[0].length;
+    const st = { level, rows, W, H, x: 1.5, y: 6.6, vx: 0, vy: 0, tsg: 1, got: new Set(), total: 0, left: 0, status: 'run', event: null, t: 0, acc: 0 };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = rows[y][x];
+      if (c === 'S') { st.sx = x + 0.5; st.sy = y + 1 - R; }
+      if (c === 'o') st.total++;
+    }
+    st.left = st.total;
+    respawn(st);
+    return st;
+  }
+  function respawn(st) { st.x = st.sx; st.y = st.sy; st.vx = 0; st.vy = 0; st.tsg = 1; st.status = 'run'; }
+
+  function sub(st, inp, dt) {
+    st.t += dt;
+    const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    if (dir) st.vx += dir * ACC * dt;
+    else { const d = FRIC * dt; st.vx = Math.abs(st.vx) <= d ? 0 : st.vx - Math.sign(st.vx) * d; }
+    if (st.vx > VMAX) st.vx = VMAX; else if (st.vx < -VMAX) st.vx = -VMAX;
+    st.vy = Math.min(FALL, st.vy + G * dt);
+    st.tsg += dt;
+
+    /* حرکت افقی */
+    st.x += st.vx * dt;
+    let hit = false;
+    for (let ty = Math.floor(st.y - R + 1e-6); ty <= Math.floor(st.y + R - 1e-6); ty++) {
+      for (let tx = Math.floor(st.x - R); tx <= Math.floor(st.x + R); tx++) {
+        if (!solid(st, tx, ty)) continue;
+        if (st.x + R > tx + 1e-6 && st.x - R < tx + 1 - 1e-6) {
+          if (st.vx > 0) st.x = Math.min(st.x, tx - R); else if (st.vx < 0) st.x = Math.max(st.x, tx + 1 + R);
+          hit = true;
+        }
+      }
+    }
+    if (hit) st.vx = 0;
+
+    /* حرکت عمودی */
+    const vy0 = st.vy;
+    st.y += st.vy * dt;
+    let floor = false, ceil = false;
+    for (let ty = Math.floor(st.y - R); ty <= Math.floor(st.y + R); ty++) {
+      for (let tx = Math.floor(st.x - R + 1e-6); tx <= Math.floor(st.x + R - 1e-6); tx++) {
+        if (!solid(st, tx, ty)) continue;
+        if (st.y + R > ty + 1e-6 && st.y - R < ty + 1 - 1e-6) {
+          if (st.vy > 0) { st.y = Math.min(st.y, ty - R); floor = true; }
+          else if (st.vy < 0) { st.y = Math.max(st.y, ty + 1 + R); ceil = true; }
+        }
+      }
+    }
+    if (ceil) st.vy = 0;
+    if (floor) {
+      st.tsg = 0;
+      const out = Math.max(MINHOP, vy0 * 0.58);
+      st.vy = -out;
+      if (vy0 > 9) st.event = 'bounce';
+    }
+    if (inp.jump && st.tsg < 0.09) { st.vy = -JUMP; st.tsg = 1; st.event = 'jump'; }
+
+    /* خانه‌های ویژه */
+    const x0 = Math.floor(st.x - 1), x1 = Math.floor(st.x + 1), y0 = Math.floor(st.y - 1), y1 = Math.floor(st.y + 1);
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      if (tx < 0 || tx >= st.W || ty < 0 || ty >= H) continue;
+      const c = st.rows[ty][tx], key = ty * st.W + tx;
+      if (c === 'o' && !st.got.has(key)) {
+        const dx = st.x - (tx + 0.5), dy = st.y - (ty + 0.5);
+        if (dx * dx + dy * dy < (R + 0.28) * (R + 0.28)) { st.got.add(key); st.left--; st.event = 'ring'; }
+      } else if (c === '=') {
+        if (Math.abs(st.x - (tx + 0.5)) < 0.6 && st.y + R > ty + 0.55 && st.y - R < ty + 1 && st.vy > -4) { st.vy = -SPRING; st.tsg = 1; st.event = 'spring'; }
+      } else if (c === '^') {
+        const cx = Math.max(tx + 0.15, Math.min(st.x, tx + 0.85)), cy = Math.max(ty + 0.5, Math.min(st.y, ty + 1));
+        const dx = st.x - cx, dy = st.y - cy;
+        if (dx * dx + dy * dy < (R * 0.8) * (R * 0.8)) { st.status = 'dead'; st.event = 'dead'; }
+      } else if (c === 'E' && st.left === 0) {
+        if (Math.abs(st.x - (tx + 0.5)) < 0.6 && Math.abs(st.y - (ty + 0.5)) < 0.7) { st.status = 'won'; st.event = 'won'; }
+      }
+    }
+    if (st.y - R > H + 0.5) { st.status = 'dead'; st.event = 'dead'; }
+  }
+
+  /* پیش‌بردن بازی به اندازه زمان واقعی؛ رویداد آخر برمی‌گردد */
+  function advance(st, inp, dt) {
+    st.acc += Math.min(dt, 0.05);
+    const evs = [];
+    while (st.acc >= STEP && st.status === 'run') {
+      st.acc -= STEP; st.event = null;
+      sub(st, inp, STEP);
+      if (st.event) evs.push(st.event);
+    }
+    return evs;
+  }
+
+  /* یک گام ثابت برای ربات آزمون: ۸ زیرگام */
+  function macro(st, inp) { st.event = null; for (let i = 0; i < 8 && st.status === 'run'; i++) sub(st, inp, STEP); }
+  function clone(st) { const c = Object.assign({}, st); c.got = new Set(st.got); return c; }
+
+  return { LEVELS, H, R, STEP, load, respawn, advance, macro, clone };
+})();
+if (typeof module !== 'undefined') module.exports = BOUNCE_CORE;
+</script>
+
+<script id="bounceui">
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView') };
+  const VW = 12, VH = 9, KEY = 'bounce-fa-v1';
+  const B = BOUNCE_CORE;
+  let cfg = { best: 0 };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.best === 'number') cfg.best = s.best; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+
+  const mode = () => SET.get('bounce.mode');
+  const canvas = $('bCanvas'), g = canvas.getContext('2d'), view = $('bounceView');
+  let st = null, level = 0, score = 0, lives = 3, phase = 'ready', raf = 0, last = 0, cam = 0, tile = 32, dyingT = 0, PAL = null, timeLeft = 90, shownSec = -1;
+  const keys = { left: false, right: false, jump: false }, touch = { left: false, right: false, jump: false };
+  const inp = () => ({ left: keys.left || touch.left, right: keys.right || touch.right, jump: keys.jump || touch.jump });
+
+  function pal() {
+    if (PAL) return PAL;
+    const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    PAL = { bg: v('--cellbg'), ink: v('--ink'), soft: v('--ink-soft'), line: v('--line'), ball: v('--red'), ballEdge: v('--red-edge'),
+      brick: v('--orange'), brickEdge: v('--red-edge'), ring: v('--yellow'), ok: v('--ok'), pen: v('--pen') };
+    return PAL;
+  }
+
+  function veil(msg, label, fn) {
+    const v = $('bVeil');
+    if (!msg) { v.hidden = true; return; }
+    $('bVeilMsg').textContent = msg;
+    const b = $('bVeilBtn'); b.textContent = label; b.onclick = fn;
+    v.hidden = false;
+  }
+  function hud() {
+    $('bScore').textContent = score;
+    $('bLevel').textContent = (level + 1) + '/' + B.LEVELS.length;
+    $('bRings').textContent = st ? (st.total - st.left) + '/' + st.total : '0/0';
+    const timed = mode() === 'timed';
+    $('bLivesK').textContent = timed ? 'زمان' : 'جان';
+    $('bLives').textContent = timed ? Math.max(0, Math.ceil(timeLeft)) : (mode() === 'practice' ? '∞' : lives);
+    $('bPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+
+  function resize() {
+    const w = canvas.clientWidth;
+    if (!w) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    tile = Math.max(8, Math.floor(w * dpr / VW));
+    canvas.width = tile * VW; canvas.height = tile * VH;
+    if (st) draw();
+  }
+
+  function brick(x, y, c, row, col) {
+    const t = tile, P = pal();
+    g.fillStyle = P.brick; g.fillRect(x, y, t, t);
+    g.fillStyle = P.brickEdge;
+    const m = Math.max(1, Math.round(t / 16));
+    g.fillRect(x, y, t, m); g.fillRect(x, y + Math.floor(t / 2), t, m);
+    const o = (row & 1) ? 0 : Math.floor(t / 2);
+    g.fillRect(x + o, y, m, Math.floor(t / 2));
+    g.fillRect(x + (o ? 0 : Math.floor(t / 2)), y + Math.floor(t / 2), m, Math.ceil(t / 2));
+  }
+
+  function draw() {
+    const P = pal(), t = tile, ox = Math.round(-cam * t);
+    g.fillStyle = P.bg; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.globalAlpha = 0.35; g.fillStyle = P.line;
+    const px = Math.round(-cam * t * 0.5) % (t * 2);
+    for (let i = -1; i <= VW / 2 + 1; i++) for (let j = 0; j < VH / 2; j++) g.fillRect(px + i * t * 2 + t * 0.9, j * t * 2 + t * 0.9, Math.max(2, t * 0.1), Math.max(2, t * 0.1));
+    g.globalAlpha = 1;
+    const x0 = Math.max(0, Math.floor(cam)), x1 = Math.min(st.W - 1, Math.ceil(cam + VW));
+    for (let y = 0; y < B.H; y++) for (let x = x0; x <= x1; x++) {
+      const c = st.rows[y][x];
+      if (c === '.' || c === 'S') continue;
+      const X = ox + x * t, Y = y * t;
+      if (c === '#') brick(X, Y, c, y, x);
+      else if (c === '^') {
+        g.fillStyle = P.ink; g.beginPath();
+        g.moveTo(X + t * 0.1, Y + t); g.lineTo(X + t * 0.5, Y + t * 0.42); g.lineTo(X + t * 0.9, Y + t); g.closePath(); g.fill();
+      } else if (c === 'o') {
+        if (st.got.has(y * st.W + x)) continue;
+        g.strokeStyle = P.ring; g.lineWidth = Math.max(2, t * 0.12);
+        g.beginPath(); g.ellipse(X + t / 2, Y + t / 2, t * 0.2, t * 0.34, 0, 0, Math.PI * 2); g.stroke();
+      } else if (c === '=') {
+        g.fillStyle = P.pen; g.fillRect(X + t * 0.15, Y + t * 0.85, t * 0.7, t * 0.15);
+        for (let k = 0; k < 3; k++) g.fillRect(X + t * 0.22, Y + t * (0.45 + k * 0.14), t * 0.56, Math.max(2, t * 0.07));
+        g.fillRect(X + t * 0.1, Y + t * 0.35, t * 0.8, t * 0.1);
+      } else if (c === 'E') {
+        const open = st.left === 0, blink = open && (Math.floor(st.t * 4) & 1);
+        g.fillStyle = open ? (blink ? P.ink : P.ok) : P.line; g.fillRect(X + t * 0.15, Y + t * 0.05, t * 0.7, t * 0.95);
+        g.fillStyle = P.bg; g.fillRect(X + t * 0.28, Y + t * 0.2, t * 0.44, t * 0.8);
+        if (!open) { g.fillStyle = P.soft; g.fillRect(X + t * 0.4, Y + t * 0.55, t * 0.2, t * 0.2); }
+      }
+    }
+    const bx = ox + st.x * t, by = st.y * t, r = B.R * t;
+    g.fillStyle = '#000'; g.beginPath(); g.arc(bx, by, r + Math.max(1, t / 14), 0, Math.PI * 2); g.fill();
+    g.fillStyle = st.status === 'dead' ? P.soft : P.ball; g.beginPath(); g.arc(bx, by, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.arc(bx - r * 0.32, by - r * 0.35, r * 0.28, 0, Math.PI * 2); g.fill();
+  }
+
+  /* ---------- جریان بازی ---------- */
+  function follow(dt, snap) {
+    const target = Math.max(0, Math.min(st.W - VW, st.x - VW / 2));
+    cam = snap ? target : cam + (target - cam) * Math.min(1, dt * 7);
+  }
+  function loadLevel(msg) {
+    st = B.load(level); phase = 'ready'; follow(0, true);
+    resize(); draw(); hud();
+    veil(msg || ('مرحله ' + (level + 1) + ': ' + B.LEVELS[level].name), 'شروع', start);
+  }
+  function newGame() {
+    cancelAnimationFrame(raf);
+    level = 0; score = 0; lives = SET.get('bounce.lives'); timeLeft = 90; shownSec = -1;
+    loadLevel('همه حلقه‌ها را بردارید و از در خروج بروید. با دکمه‌های جهت‌نما شروع کنید.');
+  }
+  function start() {
+    if (phase !== 'ready' && phase !== 'pause') return;
+    phase = 'run'; veil(null); last = 0; hud();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function pause() {
+    if (phase !== 'run') return;
+    phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start);
+  }
+  function toggle() {
+    if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run') pause(); else if (phase === 'over') newGame();
+  }
+  function finish(won) {
+    phase = 'over'; cancelAnimationFrame(raf);
+    let rec = false;
+    if (mode() === 'classic' && score > cfg.best) { cfg.best = score; rec = true; save(); }
+    hud(); fx(won ? 'win' : 'bad');
+    veil((won ? 'همه مرحله‌ها تمام شد! امتیاز: ' : (mode() === 'timed' && timeLeft <= 0 ? 'زمان تمام شد. امتیاز: ' : 'بازی تمام شد. امتیاز: ')) + score + (rec ? ' · رکورد جدید' : ''), 'بازی دوباره', newGame);
+  }
+  function loop(ts) {
+    if (phase !== 'run') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = last ? (ts - last) / 1000 : 0; last = ts;
+    if (dyingT > 0) {
+      dyingT -= dt;
+      if (dyingT <= 0) { dyingT = 0; B.respawn(st); follow(0, true); hud(); }
+    } else {
+      const evs = B.advance(st, inp(), dt);
+      if (mode() === 'timed') { timeLeft -= dt; if (Math.ceil(timeLeft) !== shownSec) { shownSec = Math.ceil(timeLeft); hud(); } }
+      let ring = false;
+      for (const e of evs) {
+        if (e === 'ring') { score += 100; ring = true; }
+        else if (e === 'jump') fx('jump');
+        else if (e === 'bounce') fx('bounce');
+        else if (e === 'spring') fx('spring');
+      }
+      if (ring) { if (mode() === 'timed') timeLeft += 3 * evs.filter(e => e === 'ring').length; fx('ring'); hud(); }
+      if (mode() === 'timed' && timeLeft <= 0) { timeLeft = 0; draw(); hud(); return finish(false); }
+      if (st.status === 'dead') {
+        fx('bad');
+        if (mode() === 'classic') lives--; else if (mode() === 'timed') timeLeft -= 5;
+        hud();
+        if ((mode() === 'classic' && lives <= 0) || (mode() === 'timed' && timeLeft <= 0)) { timeLeft = Math.max(0, timeLeft); draw(); return finish(false); }
+        dyingT = 0.7;
+      } else if (st.status === 'won') {
+        score += 500; hud();
+        if (level + 1 >= B.LEVELS.length) { draw(); return finish(true); }
+        phase = 'between'; cancelAnimationFrame(raf); draw(); fx('win');
+        level++;
+        veil('مرحله تمام شد! +۵۰۰ امتیاز', 'مرحله بعد', () => loadLevel());
+        return;
+      }
+      follow(dt, false);
+    }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- ورودی ---------- */
+  function wake() { if (phase === 'ready') start(); else if (phase === 'pause') start(); }
+  const MAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = MAP[e.code];
+    if (d) {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.blur && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+      keys[d] = true;
+      if (phase === 'ready') start();
+      return;
+    }
+    if (e.code === 'KeyP') { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('keyup', e => { const d = MAP[e.code]; if (d) keys[d] = false; });
+  window.addEventListener('blur', () => { keys.left = keys.right = keys.jump = false; touch.left = touch.right = touch.jump = false; });
+  [['bLeft', 'left'], ['bRight', 'right'], ['bJump', 'jump']].forEach(([id, k]) => {
+    const b = $(id);
+    const on = e => { e.preventDefault(); touch[k] = true; b.classList.add('on'); if (phase === 'ready') start(); };
+    const off = () => { touch[k] = false; b.classList.remove('on'); };
+    b.addEventListener('pointerdown', on);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, off));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
+  $('bNew').onclick = newGame;
+  $('bPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('resize', resize);
+  SET.on(k => {
+    if (k === 'bounce.lives' || k === 'bounce.mode') newGame();
+    if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); }
+  });
+  window.BOUNCE = { enter() { if (!st) newGame(); else resize(); }, _state: () => ({ st, level, score, lives, phase }) };
+})();
+</script>
+
+<script id="dinocore">
+/* ---------- دایناسور آفلاین: منطق (بدون وابستگی به صفحه) ---------- */
+const DINO_CORE = (function () {
+  const W = 600, DX = 25, G = 2160, V0 = 600, DROP = 3;
+  const BASE = 360, ACCEL = 3.6, MAXV = 780;
+  const MULT = { slow: 0.8, normal: 1, fast: 1.25 };
+  const STAND = { w: 44, h: 47 }, DUCK = { w: 59, h: 26 };
+  const KINDS = {
+    cs: { w: 17, h: 35 }, cl: { w: 25, h: 50 },
+    bl: { w: 42, h: 28, bottom: 6 }, bm: { w: 42, h: 28, bottom: 30 }, bh: { w: 42, h: 28, bottom: 62 }
+  };
+
+  function newState(rng, level, mode) {
+    const m = MULT[level] || 1;
+    return { m, t: 0, dist: 0, speed: BASE * m, score: 0, y: 0, vy: 0, duck: false, air: false,
+      obs: [], gap: 560 * m + 80, over: false, rng, lastKind: '', mode: mode || 'classic' };
+  }
+  const score = st => Math.floor(st.dist * 0.025);
+
+  function spawn(st) {
+    const r = st.rng, sc = score(st);
+    let kind, n = 1;
+    const birds = st.mode === 'cactus' ? false : st.mode === 'birds' ? r() < 0.55 : (sc >= 300 && r() < 0.32);
+    if (birds) kind = ['bl', 'bm', 'bh'][Math.floor(r() * 3)];
+    else {
+      kind = r() < 0.5 ? 'cs' : 'cl';
+      n = 1 + Math.floor(r() * (sc >= 500 ? 3 : sc >= 150 ? 2 : 1));
+      if (kind === 'cl' && n === 3) n = 2;
+    }
+    const k = KINDS[kind], w = k.w * n;
+    const o = { kind, n, x: W + 20, w, h: k.h, bottom: k.bottom || 0, flap: 0 };
+    st.obs.push(o);
+    st.gap = w + st.speed * (0.62 + r() * 0.55) + 60 * st.m;
+    st.lastKind = kind;
+  }
+
+  function box(st) {
+    const h = st.duck && !st.air ? DUCK : STAND;
+    return h === DUCK
+      ? [{ x: DX + 5, y: st.y, w: 52, h: 22 }]
+      : [{ x: DX + 12, y: st.y, w: 28, h: 34 }, { x: DX + 22, y: st.y + 28, w: 20, h: 17 }];
+  }
+  function hits(st) {
+    for (const b of box(st)) for (const o of st.obs) {
+      const ox = o.x + 3, ow = o.w - 6, oy = o.bottom + 2, oh = o.h - 4;
+      if (b.x < ox + ow && b.x + b.w > ox && b.y < oy + oh && b.y + b.h > oy) return true;
+    }
+    return false;
+  }
+
+  function step(st, dt, inp) {
+    if (st.over) return;
+    st.t += dt;
+    st.duck = !!inp.duck;
+    if (inp.jump && !st.air && !st.duck) { st.vy = V0; st.air = true; st.event = 'jump'; }
+    if (st.air) {
+      st.vy -= G * (inp.duck ? DROP : 1) * dt;
+      st.y += st.vy * dt;
+      if (st.y <= 0) { st.y = 0; st.vy = 0; st.air = false; }
+    }
+    st.speed = Math.min(MAXV * st.m, st.speed + ACCEL * st.m * dt);
+    const dx = st.speed * dt;
+    st.dist += dx;
+    for (const o of st.obs) { o.x -= dx; o.flap += dt; }
+    while (st.obs.length && st.obs[0].x + st.obs[0].w < -10) st.obs.shift();
+    st.gap -= dx;
+    if (st.gap <= 0 && (st.obs.length === 0 || st.obs[st.obs.length - 1].x < W - 40)) spawn(st);
+    const before = st.score; st.score = score(st);
+    if (Math.floor(st.score / 100) > Math.floor(before / 100)) st.event = 'ding';
+    if (hits(st)) { st.over = true; st.event = 'hit'; }
+  }
+
+  return { W, DX, STAND, DUCK, KINDS, newState, step, score, MULT };
+})();
+if (typeof module !== 'undefined') module.exports = DINO_CORE;
+</script>
+
+<script id="dinoui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const D = DINO_CORE, KEY = 'dino-fa-v1', LW = 600, LH = 200, GY = 170, STEP = 1 / 120;
+  let cfg = { best: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.best && typeof s.best === 'object') cfg.best = s.best; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const lvl = () => SET.get('dino.speed');
+  const bestKey = () => lvl() + (SET.get('dino.mode') === 'classic' ? '' : '-' + SET.get('dino.mode'));
+  const best = () => cfg.best[bestKey()] || 0;
+
+  const canvas = $('dCanvas'), g = canvas.getContext('2d'), view = $('dinoView'), frame = $('dFrame');
+  $('dSpeed').dir = 'ltr';
+  let st = null, phase = 'ready', raf = 0, last = 0, acc = 0, sc = 1, overAt = 0, flash = 0, clouds = [], stars = [];
+  const held = { jump: false, duck: false }, touch = { jump: false, duck: false };
+  const inp = () => ({ jump: held.jump || touch.jump, duck: held.duck || touch.duck });
+
+  const DINO = [
+    '..........##########', '.........############', '.........###.########', '.........############', '.........############',
+    '.........########...', '.........#######.....', '#........#######.....', '#.......########.....', '##.....#########..#..',
+    '###...###########.##.', '####.############.#..', '.##################..', '..################...', '...###############...',
+    '....#############....', '.....###########.....'
+  ];
+  const LEGS = [
+    ['......####..###.....', '......###...##.......', '......##....##.......', '......#.....#........', '......##....##.......'],
+    ['......####..###.....', '......###...##.......', '......##....###......', '......##............. ', '......###............']
+  ];
+  const DUCKS = [
+    '#...................########', '##.................##########', '###...............###.########', '####.............##########.##',
+    '.###############.#########....', '..##############.#######......', '...#############..#####.......'
+  ];
+  const DLEGS = [['....###...##.....', '....##....#......'], ['....##...###.....', '.........##......']];
+
+  function resize() {
+    const w = canvas.clientWidth;
+    if (!w) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(canvas.width * LH / LW);
+    sc = canvas.width / LW;
+    if (st) draw();
+  }
+  const R = (x, y, w, h) => g.fillRect(Math.round(x * sc), Math.round(y * sc), Math.max(1, Math.round(w * sc)), Math.max(1, Math.round(h * sc)));
+  function bitmap(rows, x, y, k) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r]; for (let c = 0; c < row.length; c++) if (row[c] === '#') R(x + c * k, y + r * k, k, k); }
+  }
+  function cactus(o) {
+    const uw = D.KINDS[o.kind].w, top = GY - o.h;
+    for (let i = 0; i < o.n; i++) {
+      const x = o.x + i * uw;
+      R(x + uw * 0.36, top, uw * 0.28, o.h);
+      R(x + uw * 0.36 + 1, top - 2, uw * 0.28 - 2, 2);
+      R(x, top + o.h * 0.38, uw * 0.4, 4); R(x, top + o.h * 0.2, 4, o.h * 0.18 + 4);
+      R(x + uw * 0.6, top + o.h * 0.5, uw * 0.4, 4); R(x + uw - 4, top + o.h * 0.3, 4, o.h * 0.2 + 4);
+    }
+  }
+  function bird(o) {
+    const x = o.x, y = GY - o.bottom - o.h, up = Math.floor(o.flap * 8) % 2 === 0;
+    R(x + 8, y + 10, 26, 9); R(x + 30, y + 8, 10, 8); R(x + 40, y + 10, 6, 3); R(x, y + 12, 10, 4);
+    if (up) { R(x + 14, y, 6, 11); R(x + 10, y + 3, 6, 6); } else { R(x + 14, y + 19, 6, 9); R(x + 10, y + 19, 6, 6); }
+  }
+  function cloud(c) { R(c.x, c.y + 6, 44, 8); R(c.x + 8, c.y, 18, 8); R(c.x + 22, c.y + 3, 14, 6); }
+
+  function draw() {
+    const score = st.score, night = SET.get('dino.mode') === 'night' || (score >= 700 && Math.floor(score / 700) % 2 === 1);
+    const bg = night ? '#1b1d21' : '#f7f7f7', fg = night ? '#d7d7d7' : '#535353', dim = night ? '#4a4d52' : '#c8c8c8';
+    g.fillStyle = bg; g.fillRect(0, 0, canvas.width, canvas.height);
+    if (night) { g.fillStyle = dim; stars.forEach(s => R(s.x, s.y, 2, 2)); g.fillStyle = fg; R(520, 24, 10, 20); R(526, 28, 8, 12); g.fillStyle = bg; R(528, 28, 4, 12); }
+    g.fillStyle = dim; clouds.forEach(cloud);
+    g.fillStyle = fg;
+    R(0, GY + 1, LW, 2);
+    const off = st.dist % 640;
+    for (let k = 0; k < 40; k++) { const x = k * 37 - (off % 37) - (k > 0 ? 0 : 0); if (x < LW) R(x, GY + 6 + (k * 7) % 9, 3 + (k * 5) % 9, 2); }
+    st.obs.forEach(o => (o.kind[0] === 'b' ? bird(o) : cactus(o)));
+    const dy = GY - st.y, run = Math.floor(st.t * 10) % 2, started = phase !== 'ready';
+    if (st.duck && !st.air) { const top = GY - 26; bitmap(DUCKS, D.DX, top, 2); bitmap(DLEGS[started ? run : 0], D.DX + 8, top + 14, 2); }
+    else {
+      const top = dy - 47;
+      bitmap(DINO, D.DX, top, 2);
+      bitmap(LEGS[st.air || !started ? 0 : run], D.DX, top + 34, 2);
+    }
+    g.fillStyle = bg;
+    if (!(st.duck && !st.air)) R(D.DX + 26, dy - 47 + 4, 2, 2); else R(D.DX + 52, GY - 26 + 4, 2, 2);
+    g.fillStyle = fg;
+    g.font = Math.round(18 * sc) + "px 'VT323','Courier New',monospace"; g.textAlign = 'right';
+    const pad = (n) => String(n).padStart(5, '0');
+    if (best()) { g.fillStyle = dim; g.fillText('HI ' + pad(Math.max(best(), 0)), (LW - 90) * sc, 22 * sc); }
+    g.fillStyle = fg;
+    if (!(flash > 0 && Math.floor(flash * 8) % 2 === 0)) g.fillText(pad(score), (LW - 12) * sc, 22 * sc);
+  }
+
+  function veil(msg, label, fn) {
+    const v = $('dVeil');
+    if (!msg) { v.hidden = true; return; }
+    $('dVeilMsg').textContent = msg;
+    const b = $('dVeilBtn'); b.textContent = label; b.onclick = fn;
+    v.hidden = false;
+  }
+  function hud() {
+    $('dScore').textContent = st.score;
+    $('dBest').textContent = Math.max(best(), st.score);
+    $('dSpeed').textContent = (st.speed / (360 * st.m)).toFixed(1) + '×';
+    $('dPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+
+  function newGame() {
+    cancelAnimationFrame(raf);
+    st = D.newState(Math.random, lvl(), SET.get('dino.mode')); phase = 'ready'; flash = 0; acc = 0;
+    clouds = [{ x: 90, y: 40 }, { x: 300, y: 25 }, { x: 480, y: 55 }];
+    stars = []; for (let i = 0; i < 18; i++) stars.push({ x: Math.random() * LW, y: 10 + Math.random() * 100 });
+    resize(); draw(); hud();
+    veil('برای شروع بپرید: Space، فلش بالا یا لمس صفحه', 'شروع', () => { start(); held.jump = true; setTimeout(() => { held.jump = false; }, 60); });
+  }
+  function start() {
+    if (phase !== 'ready' && phase !== 'pause') return;
+    phase = 'run'; veil(null); last = 0; hud();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function pause() { if (phase !== 'run') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
+  function toggle() {
+    if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run') pause(); else if (phase === 'over') newGame();
+  }
+  function finish() {
+    phase = 'over'; cancelAnimationFrame(raf); overAt = performance.now();
+    let rec = false;
+    if (st.score > best()) { cfg.best[bestKey()] = st.score; rec = true; save(); }
+    draw(); hud(); fx('bad');
+    veil('بازی تمام شد. امتیاز: ' + st.score + (rec ? ' · رکورد جدید' : ''), 'بازی دوباره', newGame);
+  }
+  function loop(ts) {
+    if (phase !== 'run') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
+    acc += dt;
+    const i = inp();
+    while (acc >= STEP && !st.over) {
+      acc -= STEP; st.event = null;
+      D.step(st, STEP, i);
+      if (st.event === 'jump') fx('jump'); else if (st.event === 'ding') { fx('ding'); flash = 0.8; }
+    }
+    flash = Math.max(0, flash - dt);
+    clouds.forEach(c => { c.x -= st.speed * 0.12 * dt; if (c.x < -50) { c.x = LW + 20; c.y = 20 + Math.random() * 50; } });
+    if (st.over) { draw(); return finish(); }
+    draw(); hud();
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- ورودی ---------- */
+  function press() {
+    if (phase === 'over') { if (performance.now() - overAt > 500) newGame(); return; }
+    if (phase === 'ready' || phase === 'pause') start();
+  }
+  const MAP = { ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', ArrowDown: 'duck', KeyS: 'duck' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = MAP[e.code];
+    if (d) {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+      held[d] = true; if (d === 'jump') press(); else if (phase === 'ready') start();
+      return;
+    }
+    if (e.code === 'KeyP') { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('keyup', e => { const d = MAP[e.code]; if (d) held[d] = false; });
+  window.addEventListener('blur', () => { held.jump = held.duck = touch.jump = touch.duck = false; });
+  frame.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; touch.jump = true; press(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => frame.addEventListener(ev, () => { touch.jump = false; }));
+  [['dJump', 'jump'], ['dDuck', 'duck']].forEach(([id, k]) => {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); touch[k] = true; b.classList.add('on'); if (k === 'jump') press(); else if (phase === 'ready') start(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { touch[k] = false; b.classList.remove('on'); }));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  $('dNew').onclick = newGame;
+  $('dPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('resize', resize);
+  SET.on(k => { if (k === 'dino.speed' || k === 'dino.mode') newGame(); });
+  window.DINO = { enter() { if (!st) newGame(); else resize(); }, _state: () => ({ st, phase }) };
+})();
+</script>
+
+<script id="modes">
+(function () {
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('.seg.mode[data-set]'));
+  function paint() {
+    boxes.forEach(b => {
+      const cur = String(SET.get(b.dataset.set));
+      const btn = Array.prototype.find.call(b.querySelectorAll('button'), x => x.dataset.v === cur);
+      const note = b.nextElementSibling;
+      if (note && btn) note.textContent = btn.dataset.note || '';
+    });
+  }
+  SET.on(k => { if (/\.mode$/.test(k)) paint(); });
+  paint();
+})();
+</script>
+
+<script id="games">
+/* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
+(function () {
+  const $ = id => document.getElementById(id);
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
-  let busy = false;
-  const carts = () => Array.from(document.querySelectorAll('#menu .cart'));
+  let busy = false, current = 'menu', prev = 'menu';
+  const carts = () => Array.prototype.slice.call(document.querySelectorAll('#menu .cart'));
 
   function dropIn() {
     if (reduce) return;
     carts().forEach((c, i) => { c.style.animationDelay = (i * 90) + 'ms'; c.classList.add('in'); });
-    setTimeout(() => carts().forEach(c => { c.classList.remove('in'); c.style.animationDelay = ''; }), 1000);
+    setTimeout(() => carts().forEach(c => { c.classList.remove('in'); c.style.animationDelay = ''; }), 1100);
   }
   function show(n) {
+    if (n !== current && current !== 'settings') prev = current;
+    current = n;
     for (const k in views) views[k].hidden = k !== n;
     $('homeBtn').hidden = n === 'menu';
+    $('setBtn').hidden = n === 'menu' || n === 'settings';
     if (n === 'mine') window.MINE.enter();
     if (n === 'snake') window.SNAKE.enter();
+    if (n === 'bounce') window.BOUNCE.enter();
+    if (n === 'dino') window.DINO.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -1803,26 +3100,29 @@ const SNAKE_CORE = (function () {
         gh.classList.remove('shake');
         gh.classList.add('ghost', 'fall');
         gh.removeAttribute('data-game');
+        gh.removeAttribute('id');
         gh.tabIndex = -1;
         gh.setAttribute('aria-hidden', 'true');
         const set = (k, v) => gh.style.setProperty(k, v);   // رنگ‌های خود دکمه (--c و ...) باید بمانند
         set('position', 'fixed'); set('left', r.left + 'px'); set('top', r.top + 'px');
         set('width', r.width + 'px'); set('height', r.height + 'px'); set('margin', '0');
         set('z-index', '40'); set('pointer-events', 'none'); set('animation-delay', (i * 110) + 'ms');
-        gh.style.setProperty('--rot', (i ? 1 : -1) * (16 + i * 9) + 'deg');
-        gh.style.setProperty('--dy', Math.min(1400, Math.max(window.innerHeight, 700) + 300) + 'px');
+        set('--rot', (i % 2 ? 1 : -1) * (16 + i * 7) + 'deg');
+        set('--dy', Math.min(1400, Math.max(window.innerHeight, 700) + 300) + 'px');
         document.body.appendChild(gh);
         c.style.visibility = 'hidden';
       });
     }, 380);
-    setTimeout(() => { show(name); resetCarts(); busy = false; }, 1700);
+    setTimeout(() => { show(name); resetCarts(); busy = false; }, 1750);
   }
 
   carts().forEach(c => c.addEventListener('click', () => choose(c.dataset.game)));
   $('homeBtn').addEventListener('click', () => { if (!busy) show('menu'); });
+  $('setBtn').addEventListener('click', () => { if (!busy) show('settings'); });
+  $('setBack').addEventListener('click', () => { if (!busy) show(prev && prev !== 'settings' ? prev : 'menu'); });
   document.addEventListener('keydown', e => {
     if (views.menu.hidden || busy || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake' }[e.code];
+    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'settings', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'settings' }[e.code];
     if (k) choose(k);
   });
   show('menu');
