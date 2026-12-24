@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>کاباره گیرت</title>
-<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. شش بازی دارد: سودوکو، مین‌روب به سبک ویندوز ۷، مار، بونس (توپ قرمز گوشی‌های نوکیا)، دایناسور (مثل بازی آفلاین کروم) و رعد (مسابقه ماشین شبه‌سه‌بعدی مثل Raging Thunder و OutRun با سه مسیر و سه حالت). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
+<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. سیزده بازی دارد: سودوکو، مین‌روب ویندوز ۷، مار، بونس (توپ نوکیا)، دایناسور آفلاین کروم، رعد (مسابقه ماشین شبیه Raging Thunder)، وردل فارسی روزانه، ۲۰۴۸، حافظه (پیدا کردن جفت‌ها، دو نفره)، آجرشکن، تتریس، پک‌من و چکرز (دما، با کامپیوتر یا دو نفره). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -443,6 +443,106 @@
   #rFrame{touch-action:none}
   .tpad .tpad-move .cbtn{min-width:4rem}
   .tpad .tpad-move .cbtn.jump{min-width:5.5rem}
+
+  /* ---------- وردل ---------- */
+  .wmeta{display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;color:var(--ink-soft);font-size:.875rem}
+  .wboard{position:relative;padding:0.875rem}
+  .wgrid{display:grid;gap:0.375rem;max-width:19rem;margin:0 auto;direction:rtl}
+  .wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:0.375rem}
+  .wtile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800;color:var(--ink);background:var(--cellbg);border:0.125rem solid var(--line);border-radius:0.25rem;user-select:none}
+  .wtile.filled{border-color:var(--ink-soft)}
+  .wtile.c{background:var(--ok);border-color:var(--ok);color:#06140a}
+  .wtile.p{background:var(--yellow);border-color:var(--yellow);color:#1a1200}
+  .wtile.a{background:var(--key);border-color:var(--key);color:var(--ink-soft)}
+  .wtile.flip{animation:wflip .45s ease-in-out}
+  @keyframes wflip{0%{transform:scaleY(1)}50%{transform:scaleY(0.05)}100%{transform:scaleY(1)}}
+  .wrow.shake{animation:wshake .45s}
+  @keyframes wshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-0.5rem)}40%{transform:translateX(0.5rem)}60%{transform:translateX(-0.375rem)}80%{transform:translateX(0.375rem)}}
+  .wtoast{position:absolute;left:50%;top:0.5rem;transform:translateX(-50%);background:var(--ink);color:var(--cellbg);padding:0.375rem 0.875rem;border-radius:0.25rem;font-weight:800;font-size:.9375rem;z-index:3;white-space:nowrap;box-shadow:0 0.25rem 0 #000}
+  .wend{display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-align:center;padding:0.75rem;background:var(--panel);border:0.125rem solid #000;border-radius:0.5rem}
+  .wend p{margin:0}
+  .wend-msg{font-weight:800;font-size:1.0625rem;color:var(--yellow)}
+  .wend-sub{color:var(--ink-soft);font-size:.875rem;font-variant-numeric:tabular-nums}
+  .wshare-text{width:100%;max-width:16rem;background:var(--cellbg);color:var(--ink);border:0.125rem solid var(--line);border-radius:0.25rem;padding:0.375rem;font:inherit;resize:none}
+  .wkeys{display:flex;flex-direction:column;gap:0.375rem;direction:rtl}
+  .wkrow{display:flex;justify-content:center;gap:0.25rem}
+  .wkey{flex:1 1 0;min-width:0;height:2.75rem;padding:0;background:var(--key);color:var(--ink);border:0.125rem solid #000;border-radius:0.375rem;font-weight:800;font-size:1rem;box-shadow:0 0.1875rem 0 #000;touch-action:manipulation}
+  .wkey.wide{flex:2.2 1 0;font-size:.9375rem}
+  .wkey:active{transform:translateY(0.125rem);box-shadow:0 0.0625rem 0 #000}
+  .wkey.c{background:var(--ok);color:#06140a}
+  .wkey.p{background:var(--yellow);color:#1a1200}
+  .wkey.a{background:var(--panel);color:var(--ink-soft)}
+  .wstats{background:var(--panel);border:0.125rem solid #000;border-radius:0.5rem;padding:0.75rem}
+  .wstats h2{margin:0 0 0.5rem;font-size:1rem;color:var(--yellow)}
+  .wnums{display:grid;grid-template-columns:repeat(4,1fr);gap:0.375rem;text-align:center}
+  .wnums b{display:block;font-size:1.375rem;color:var(--ink)}
+  .wnums small{color:var(--ink-soft);font-size:.75rem}
+  .wdist{display:flex;flex-direction:column;gap:0.25rem;margin-top:0.75rem}
+  .wd{display:grid;grid-template-columns:1rem 1fr 1.5rem;gap:0.375rem;align-items:center;font-size:.8125rem;color:var(--ink-soft)}
+  .wd i{display:block;height:1rem;background:var(--key);border-radius:0.125rem}
+  .wd i.me{background:var(--ok)}
+  .wd b{color:var(--ink);text-align:end}
+  @media (prefers-reduced-motion:reduce){.wtile.flip,.wrow.shake{animation:none}}
+
+  /* ---------- بازی‌های تازه ---------- */
+  .g48{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0.375rem;padding:0.5rem;background:var(--panel);aspect-ratio:1;touch-action:none;user-select:none}
+  .g48t{display:flex;align-items:center;justify-content:center;border-radius:0.25rem;background:var(--cellbg);font-weight:800;font-size:clamp(1.1rem,6.5vw,2rem);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;box-shadow:inset 0 0 0 0.0625rem var(--line)}
+  .g48t.small{font-size:clamp(.9rem,5vw,1.5rem)}
+  .g48t.tiny{font-size:clamp(.7rem,4vw,1.1rem)}
+  .g48t.has{box-shadow:inset 0 -0.25rem 0 rgba(0,0,0,.25)}
+  .g48t.fresh{animation:g48in .16s ease-out}
+  .g48t.pop{animation:g48pop .16s ease-out}
+  @keyframes g48in{from{transform:scale(.2)}to{transform:scale(1)}}
+  @keyframes g48pop{50%{transform:scale(1.18)}}
+  .tpad.arrows .cbtn{min-width:0;flex:1;max-width:5rem}
+  .tpad.arrows{gap:0.5rem}
+  .mgrid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:0.5rem;padding:0.625rem;max-width:26rem;margin:0 auto;direction:ltr}
+  .mcard{aspect-ratio:1;padding:0;border:0.125rem solid #000;border-radius:0.5rem;background:var(--red);color:#fff;perspective:40rem;box-shadow:0 0.25rem 0 #000;font-size:clamp(1.5rem,9vw,2.5rem);touch-action:manipulation}
+  .mcard .mf{display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative}
+  .mcard .mb,.mcard .mfr{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;border-radius:0.375rem;transition:transform .25s,opacity .25s;backface-visibility:hidden}
+  .mcard .mb{font-weight:800;font-size:.6em}
+  .mcard .mfr{background:var(--cellbg);transform:rotateY(180deg);opacity:0}
+  .mcard.up .mb{transform:rotateY(180deg);opacity:0}
+  .mcard.up .mfr{transform:rotateY(0);opacity:1}
+  .mcard.done{box-shadow:none;transform:translateY(0.25rem)}
+  .mcard.done .mfr{background:var(--ok)}
+  .mem-wrap{padding:0.25rem}
+  .mfr svg{width:68%;height:68%;display:block}
+  .tpad.five{gap:0.375rem;justify-content:center}
+  .tpad.five .cbtn,.tpad.five .cbtn.jump{min-width:0;flex:1;padding:0}
+  .tet-wrap{display:flex;gap:0.75rem;justify-content:center;align-items:flex-start}
+  .tet-board{flex:1 1 0;min-width:0;max-width:max(11rem,30vh)}
+  .tcanvas{aspect-ratio:1/2}
+  .tet-side{display:flex;flex-direction:column;gap:0.375rem;width:4.5rem;flex:none}
+  .tet-side .k{color:var(--ink-soft);font-size:.8125rem;text-align:center}
+  .tet-side canvas{aspect-ratio:1/1.9;width:100%;border-width:0.125rem}
+  .pcanvas{aspect-ratio:19/21}
+  .pac-board{max-width:min(100%,32rem);margin-inline:auto;width:100%}
+  .dpad{display:grid;grid-template-columns:repeat(3,4.25rem);grid-template-rows:repeat(2,4rem);gap:0.5rem;justify-content:center;direction:ltr;padding-bottom:0.5rem}
+  .dpad .cbtn{min-width:0;padding:0}
+  .dpad .cbtn:first-of-type{grid-column:2}
+  @media (prefers-reduced-motion:reduce){.g48t.fresh,.g48t.pop{animation:none}.mcard .mb,.mcard .mfr{transition:none}}
+
+  /* ---------- چکرز ---------- */
+  .cart.wide{grid-column:1 / -1}
+  .ckgrid{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;direction:ltr;border:0.125rem solid #000}
+  .ck{padding:0;border:0;border-radius:0;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;touch-action:manipulation}
+  .ck.lt{background:#e8d4a8}
+  .ck.dk{background:#7a4a2b}
+  .ck .pc{width:78%;height:78%;border-radius:50%;border:0.125rem solid rgba(0,0,0,.55);box-shadow:inset 0 -0.25rem 0 rgba(0,0,0,.28),0 0.125rem 0 rgba(0,0,0,.4);display:block;position:relative}
+  .ck .pc.me{background:#e6322b}
+  .ck .pc.op{background:#2d6bff}
+  .ck .pc.king::after{content:"";position:absolute;inset:26%;border-radius:50%;border:0.1875rem solid #ffc20e;background:rgba(255,194,14,.25)}
+  .ck.sel{box-shadow:inset 0 0 0 0.25rem #ffc20e}
+  .ck.lm{box-shadow:inset 0 0 0 9999px rgba(255,194,14,.22)}
+  .ck.sel.lm{box-shadow:inset 0 0 0 0.25rem #ffc20e}
+  .ck.tg::before{content:"";position:absolute;width:34%;height:34%;border-radius:50%;background:#2fbf5a;border:0.125rem solid #000;z-index:1}
+  .ck.mv .pc{animation:ckpulse 1.1s ease-in-out infinite}
+  .ck{overflow:visible}
+  .ck.anim{z-index:6}
+  .ck .pc.slide{transition:transform .24s ease-in-out;box-shadow:inset 0 -0.25rem 0 rgba(0,0,0,.28),0 0.5rem 0.5rem rgba(0,0,0,.45);animation:none}
+  @keyframes ckpulse{50%{transform:scale(1.07)}}
+  @media (prefers-reduced-motion:reduce){.ck.mv .pc{animation:none}}
 </style>
 
 <main class="app">
@@ -461,7 +561,7 @@
       <h1>کاباره گیرت</h1>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ تا ۷ هم کار می‌کنند.</p>
+    <p class="menu-note">یک بازی را انتخاب کنید. کلیدهای ۱ تا ۹ هم برای نه بازی اول کار می‌کنند.</p>
     <div class="menu" id="menu">
       <button class="cart" id="cartSudoku" data-game="sudoku" type="button" style="--c:#e6322b;--ce:#8d1712;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.7 1v14M10.3 1v14M1 5.7h14M1 10.3h14" stroke="currentColor" stroke-width="1"/><rect x="2.3" y="2.3" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="11.7" y="11.7" width="2" height="2" fill="currentColor"/></svg>
@@ -486,6 +586,34 @@
       <button class="cart" id="cartRace" data-game="race" type="button" style="--c:#ffc20e;--ce:#a37400;--cc:#1a1000">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2h2l3 12H4z" fill="#3a3a46"/><rect x="7.5" y="3" width="1" height="2" fill="#ffc20e"/><rect x="7.5" y="7" width="1" height="2" fill="#ffc20e"/><rect x="7.5" y="11" width="1" height="2" fill="#ffc20e"/><rect x="2" y="11" width="3" height="4" fill="#e6322b"/><rect x="2" y="12" width="3" height="1" fill="#ffffff"/></svg>
         <span><b>رعد</b><small>مسابقه ماشین سه‌بعدی</small></span>
+      </button>
+      <button class="cart" id="cartWordle" data-game="wordle" type="button" style="--c:#1fb5a8;--ce:#0b5f58;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#2fbf5a"/><rect x="9" y="1" width="6" height="6" fill="#ffc20e"/><rect x="1" y="9" width="6" height="6" fill="#4a4a58"/><rect x="9" y="9" width="6" height="6" fill="#2fbf5a"/></svg>
+        <span><b>وردل</b><small>کلمه روزانه پنج‌حرفی</small></span>
+      </button>
+      <button class="cart" id="cart2048" data-game="g2048" type="button" style="--c:#f0b43a;--ce:#8a5a05;--cc:#2a1800">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="currentColor"/><rect x="9" y="1" width="6" height="6" fill="#ffffff"/><rect x="1" y="9" width="6" height="6" fill="#ffffff"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>
+        <span><b>۲۰۴۸</b><small>کاشی‌ها را ادغام کنید</small></span>
+      </button>
+      <button class="cart" id="cartMem" data-game="mem" type="button" style="--c:#d6409f;--ce:#781a58;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="6" height="6" fill="currentColor"/><rect x="9" y="2" width="6" height="6" fill="currentColor"/><rect x="1" y="10" width="6" height="5" fill="currentColor"/><rect x="9" y="10" width="6" height="5" fill="currentColor"/><rect x="3" y="4" width="2" height="2" fill="#ffffff"/><rect x="11" y="4" width="2" height="2" fill="#ffffff"/></svg>
+        <span><b>حافظه</b><small>جفت‌ها را پیدا کنید</small></span>
+      </button>
+      <button class="cart" id="cartBrk" data-game="brk" type="button" style="--c:#12a8b8;--ce:#0a5560;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="4" height="2" fill="currentColor"/><rect x="6" y="2" width="4" height="2" fill="currentColor"/><rect x="11" y="2" width="4" height="2" fill="currentColor"/><rect x="1" y="5" width="4" height="2" fill="currentColor"/><rect x="6" y="5" width="4" height="2" fill="currentColor"/><rect x="11" y="5" width="4" height="2" fill="currentColor"/><rect x="7" y="9" width="2" height="2" fill="#ffffff"/><rect x="4" y="13" width="8" height="2" fill="currentColor"/></svg>
+        <span><b>آجرشکن</b><small>توپ را برگردانید</small></span>
+      </button>
+      <button class="cart" id="cartTet" data-game="tet" type="button" style="--c:#7a4de0;--ce:#3a1d86;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4" height="4" fill="currentColor"/><rect x="6" y="2" width="4" height="4" fill="currentColor"/><rect x="6" y="6" width="4" height="4" fill="currentColor"/><rect x="10" y="6" width="4" height="4" fill="currentColor"/><rect x="2" y="10" width="4" height="4" fill="currentColor"/></svg>
+        <span><b>تتریس</b><small>ردیف‌ها را کامل کنید</small></span>
+      </button>
+      <button class="cart" id="cartPac" data-game="pac" type="button" style="--c:#ffc20e;--ce:#8a6500;--cc:#1a1200">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8 14 4A7 7 0 1 0 14 12z" fill="currentColor"/><rect x="8" y="3" width="2" height="2" fill="#1a1200"/></svg>
+        <span><b>پک‌من</b><small>نقطه‌ها را بخورید</small></span>
+      </button>
+      <button class="cart wide" id="cartChk" data-game="chk" type="button" style="--c:#c4452d;--ce:#6e1d10;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="4.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><rect x="12" y="4.5" width="3" height="3.5" fill="currentColor"/><circle cx="6.2" cy="11.5" r="2.4" fill="#ffc20e"/><circle cx="12" cy="11.5" r="2.4" fill="#2d6bff"/></svg>
+        <span><b>چکرز</b><small>دمای دو نفره یا با کامپیوتر</small></span>
       </button>
       <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -1083,6 +1211,321 @@
       <div class="end"></div>
     </details>
   </section>
+  <section class="view" id="wordleView" hidden>
+    <header class="top">
+      <h1>وردل</h1>
+      <div class="top-actions"><button class="btn small primary" id="wNew" type="button" hidden>کلمه جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+
+    <div class="seg opt mode" data-set="wordle.mode" style="--n:2" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="daily" data-note="هر روز یک کلمه برای همه. شش بار فرصت دارید و روز بعد کلمه عوض می‌شود.">روزانه</button>
+      <button type="button" data-v="practice" data-note="هر چند بار که بخواهید با کلمه‌های تصادفی تمرین کنید. در آمار حساب نمی‌شود.">تمرین</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="wmeta"><span id="wDay"></span><span id="wTries"></span></div>
+    <div class="board-wrap wboard">
+      <div class="wgrid" id="wGrid" role="grid" aria-label="جدول حدس‌ها"></div>
+      <div class="wtoast" id="wToast" role="status" hidden></div>
+    </div>
+
+    <div class="wend" id="wEnd" hidden>
+      <p class="wend-msg" id="wEndMsg"></p>
+      <p class="wend-sub" id="wEndSub"></p>
+      <button class="btn primary" id="wShare" type="button">کپی نتیجه</button>
+      <textarea class="wshare-text" id="wShareText" rows="3" readonly hidden aria-label="متن نتیجه"></textarea>
+    </div>
+
+    <div class="wkeys" id="wKeys" dir="rtl"></div>
+
+    <div class="wstats" id="wStats">
+      <h2>آمار شما</h2>
+      <div class="wnums">
+        <div><b id="wsP">0</b><small>بازی</small></div>
+        <div><b id="wsW">0</b><small>درصد برد</small></div>
+        <div><b id="wsS">0</b><small>رکورد پیاپی</small></div>
+        <div><b id="wsM">0</b><small>بهترین رکورد</small></div>
+      </div>
+      <div class="wdist" id="wDist"></div>
+    </div>
+
+    <details class="rules">
+      <summary>قوانین و راهنمای وردل</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>یک کلمه پنج‌حرفی فارسی پنهان است. در شش بار حدس زدن آن را پیدا کنید.</li>
+        <li>بعد از هر حدس، رنگ هر خانه می‌گوید حرف چقدر درست است.</li>
+        <li>سبز: حرف درست و در جای درست. زرد: حرف در کلمه هست ولی جایش اینجا نیست. خاکستری: حرف در کلمه نیست.</li>
+        <li>در حالت روزانه هر روز (از نیمه‌شب به وقت تهران) کلمه تازه‌ای هست و همه امروز یک کلمه را حدس می‌زنند.</li>
+      </ol>
+      <h2>نکته‌ها</h2>
+      <ul>
+        <li>هر ترکیب پنج‌حرفی از حرف‌های فارسی به‌عنوان حدس پذیرفته می‌شود و فرهنگ لغت چک نمی‌شود. «آ» یک حرف حساب می‌شود.</li>
+        <li>اگر یک حرف در حدس دو بار آمده باشد ولی در کلمه یک بار، فقط یکی رنگ می‌گیرد.</li>
+      </ul>
+      <h2>کنترل</h2>
+      <ul>
+        <li>صفحه‌کلید روی صفحه، یا حرف‌های فارسی صفحه‌کلید. <kbd>Enter</kbd> ثبت و <kbd>Backspace</kbd> حذف.</li>
+        <li>اگر صفحه‌کلید شما انگلیسی است، کلیدها بر اساس چیدمان استاندارد فارسی ایران خوانده می‌شوند.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="g2048View" hidden>
+    <header class="top">
+      <h1>۲۰۴۸</h1>
+      <div class="top-actions"><button class="btn small primary" id="gNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="g2048.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="صفحه ۴ در ۴؛ هدف رسیدن به ۲۰۴۸.">کلاسیک</button>
+      <button type="button" data-v="big" data-note="صفحه ۵ در ۵؛ هدف ۴۰۹۶.">بزرگ</button>
+      <button type="button" data-v="mini" data-note="صفحه ۳ در ۳؛ هدف ۵۱۲. فشرده و سخت.">کوچک</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="gScore">0</span></div>
+      <div class="stat"><span class="k">رکورد</span><span class="v" id="gBest">0</span></div>
+      <button class="btn small" id="gUndo" type="button">برگشت</button>
+    </div>
+    <div class="board-wrap" id="gFrame">
+      <div class="g48" id="gGrid" role="grid" aria-label="صفحه ۲۰۴۸"></div>
+      <div class="veil" id="gvVeil" hidden><p id="gvMsg"></p><button class="btn primary" id="gvBtn" type="button">شروع</button></div>
+    </div>
+    <div class="tpad two arrows">
+      <button class="cbtn" id="gL" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="gU" type="button" aria-label="بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="cbtn" id="gD" type="button" aria-label="پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button><button class="cbtn" id="gR" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای ۲۰۴۸</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>با کشیدن انگشت روی صفحه یا کلیدهای جهت‌دار، همه کاشی‌ها به آن سمت می‌لغزند.</li>
+        <li>دو کاشی هم‌عدد که به هم برسند یکی می‌شوند و عددشان دو برابر می‌شود.</li>
+        <li>بعد از هر حرکت یک کاشی ۲ یا ۴ تازه پیدا می‌شود. به عدد هدف برسید. می‌توانید بعدش هم ادامه دهید.</li>
+        <li>وقتی صفحه پر شود و هیچ ادغامی نماند، بازی تمام است.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> یا <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></li>
+        <li><kbd>Z</kbd> یا دکمه «برگشت»: برگرداندن یک حرکت</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="memView" hidden>
+    <header class="top">
+      <h1>حافظه</h1>
+      <div class="top-actions"><button class="btn small primary" id="mNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="memory.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="جفت‌ها را با کمترین حرکت پیدا کنید.">کلاسیک</button>
+      <button type="button" data-v="timed" data-note="ساعت معکوس. قبل از تمام شدن زمان همه جفت‌ها را پیدا کنید.">زمان‌دار</button>
+      <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. هر که جفت پیدا کند دوباره نوبت دارد.">دو نفره</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+    <div class="seg opt" data-set="memory.size" style="--n:3" role="group" aria-label="اندازه">
+      <button type="button" data-v="small">کوچک</button>
+      <button type="button" data-v="medium">متوسط</button>
+      <button type="button" data-v="large">بزرگ</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="k" id="mMovesK">حرکت</span><span class="v" id="mMoves">0</span></div>
+      <div class="stat"><span class="k" id="mTimeK">زمان</span><span class="v" id="mTime">0</span></div>
+      <div class="stat"><span class="k">جفت</span><span class="v" id="mPairs">0</span></div>
+    </div>
+    <div class="board-wrap mem-wrap" id="mFrame">
+      <div class="mgrid" id="mGrid"></div>
+      <div class="veil" id="mvVeil" hidden><p id="mvMsg"></p><button class="btn primary" id="mvBtn" type="button">شروع</button></div>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای حافظه</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>کارت‌ها رو به پایین‌اند. هر نوبت دو کارت را باز کنید.</li>
+        <li>اگر هر دو یکی بودند، جفت می‌شوند و باز می‌مانند. وگرنه دوباره بسته می‌شوند. جای آن‌ها را به خاطر بسپارید.</li>
+        <li>همه جفت‌ها را پیدا کنید. در حالت دو نفره، برنده کسی است که جفت بیشتری دارد.</li>
+      </ol>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="brkView" hidden>
+    <header class="top">
+      <h1>آجرشکن</h1>
+      <div class="top-actions"><button class="btn small primary" id="kNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="breakout.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="آجرشکن معمولی با سه جان.">کلاسیک</button>
+      <button type="button" data-v="fast" data-note="توپ خیلی تندتر.">تند</button>
+      <button type="button" data-v="rise" data-note="هر چند ثانیه یک ردیف آجر از بالا می‌آید. اگر به پایین برسد باخته‌اید.">پیشرونده</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="kScore">0</span></div>
+      <div class="stat"><span class="k">مرحله</span><span class="v" id="kLevel">1</span></div>
+      <div class="stat"><span class="k">جان</span><span class="v" id="kLives">3</span></div>
+      <button class="btn small" id="kPause" type="button">مکث</button>
+    </div>
+    <div class="board-wrap" id="kFrame">
+      <canvas class="gcanvas bcanvas" id="kCanvas" aria-label="صفحه آجرشکن"></canvas>
+      <div class="veil" id="kvVeil" hidden><p id="kvMsg"></p><button class="btn primary" id="kvBtn" type="button">شروع</button></div>
+    </div>
+    <div class="tpad" role="group" aria-label="کنترل پدال">
+      <div class="tpad-move"><button class="cbtn" id="kLeft" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="kRight" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+      <button class="cbtn jump" id="kLaunch" type="button"><span>پرتاب</span></button>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای آجرشکن</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>پدال را حرکت دهید تا توپ پایین نیفتد و همه آجرها را بشکنید.</li>
+        <li>جای برخورد با پدال زاویه برگشت توپ را تعیین می‌کند. لبه پدال توپ را کج‌تر می‌فرستد.</li>
+        <li>آجرهای بالاترین ردیف در مرحله‌های بعد دو ضربه می‌خواهند. هر مرحله توپ تندتر می‌شود.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li>انگشت یا ماوس را روی صفحه بکشید، یا <kbd>←</kbd> <kbd>→</kbd> و <kbd>A</kbd> <kbd>D</kbd></li>
+        <li><kbd>Space</kbd> یا لمس صفحه: پرتاب توپ. <kbd>P</kbd>: مکث</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="tetView" hidden>
+    <header class="top">
+      <h1>تتریس</h1>
+      <div class="top-actions"><button class="btn small primary" id="tNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="tetris.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="بی‌پایان. هر ده خط یک مرحله تندتر.">کلاسیک</button>
+      <button type="button" data-v="sprint" data-note="چهل خط را در کمترین زمان پاک کنید.">سرعتی</button>
+      <button type="button" data-v="ultra" data-note="صد و بیست ثانیه وقت. بیشترین امتیاز را بگیرید.">اولترا</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="tScore">0</span></div>
+      <div class="stat"><span class="k">خط</span><span class="v" id="tLines">0</span></div>
+      <div class="stat"><span class="k">مرحله</span><span class="v" id="tLevel">1</span></div>
+      <div class="stat"><span class="k">زمان</span><span class="v" id="tTime">۰:۰۰</span></div>
+      <button class="btn small" id="tPause" type="button">مکث</button>
+    </div>
+    <div class="tet-wrap">
+      <div class="board-wrap tet-board" id="tFrame">
+        <canvas class="gcanvas tcanvas" id="tCanvas" aria-label="صفحه تتریس"></canvas>
+        <div class="veil" id="tvVeil" hidden><p id="tvMsg"></p><button class="btn primary" id="tvBtn" type="button">شروع</button></div>
+      </div>
+      <div class="tet-side"><span class="k">بعدی</span><canvas class="gcanvas" id="tNext" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="tpad five" role="group" aria-label="کنترل تتریس">
+      <button class="cbtn" id="tLeft" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="tRight" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <button class="cbtn" id="tDown" type="button" aria-label="پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+      <button class="cbtn" id="tRot" type="button" aria-label="چرخش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></button>
+      <button class="cbtn jump" id="tDrop" type="button" aria-label="رها کردن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg></button>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای تتریس</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>قطعه‌ها را بچرخانید و بچینید تا ردیف‌های کامل پاک شوند. چند ردیف همزمان امتیاز بیشتری دارد (۱۰۰، ۳۰۰، ۵۰۰، ۸۰۰ ضربدر مرحله).</li>
+        <li>سایه قطعه جای فرود را نشان می‌دهد. روی زمین نیم ثانیه فرصت جابه‌جایی هست.</li>
+        <li>اگر قطعه تازه جا نشود بازی تمام می‌شود.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> حرکت، <kbd>↓</kbd> پایین آوردن، <kbd>↑</kbd> یا <kbd>X</kbd> چرخش، <kbd>Z</kbd> چرخش برعکس، <kbd>Space</kbd> رها کردن، <kbd>P</kbd> مکث</li>
+        <li>لمس: دکمه‌های زیر صفحه. چپ، راست و پایین را نگه دارید تا تکرار شوند.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="pacView" hidden>
+    <header class="top">
+      <h1>پک‌من</h1>
+      <div class="top-actions"><button class="btn small primary" id="pNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="pacman.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="classic" data-note="سه جان و چهار روح. روح‌ها گاهی پراکنده می‌شوند.">کلاسیک</button>
+      <button type="button" data-v="hard" data-note="دو جان، روح‌ها همیشه دنبال شما و تندتر.">سخت</button>
+      <button type="button" data-v="relax" data-note="پنج جان، دو روح کندتر.">آرام</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">امتیاز</span><span class="v" id="pScore">0</span></div>
+      <div class="stat"><span class="k">جان</span><span class="v" id="pLives">3</span></div>
+      <div class="stat"><span class="k">مرحله</span><span class="v" id="pLevel">1</span></div>
+      <button class="btn small" id="pPause" type="button">مکث</button>
+    </div>
+    <div class="board-wrap pac-board" id="pFrame">
+      <canvas class="gcanvas pcanvas" id="pCanvas" aria-label="صفحه پک‌من"></canvas>
+      <div class="veil" id="pvVeil" hidden><p id="pvMsg"></p><button class="btn primary" id="pvBtn" type="button">شروع</button></div>
+    </div>
+    <div class="dpad" role="group" aria-label="جهت">
+      <span></span><button class="cbtn" id="pU" type="button" aria-label="بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><span></span><button class="cbtn" id="pL" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="pD" type="button" aria-label="پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button><button class="cbtn" id="pR" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای پک‌من</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>همه نقطه‌های هزارز را بخورید (۱۰ امتیاز). روح‌ها دنبال شما هستند و برخورد یک جان می‌گیرد.</li>
+        <li>گلوله‌های بزرگ (۵۰ امتیاز) روح‌ها را چند ثانیه آبی و خوردنی می‌کنند. هر روح پشت‌سرهم ۲۰۰، ۴۰۰، ۸۰۰، ۱۶۰۰ امتیاز دارد. روح خورده‌شده چشم می‌شود و به خانه برمی‌گردد.</li>
+        <li>تونل دو طرف وسط صفحه شما را به آن سوی صفحه می‌برد. با ۱۰۰۰۰ امتیاز یک جان هدیه می‌گیرید.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> یا <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. جهت بعدی را زودتر بزنید تا سر پیچ اجرا شود.</li>
+        <li>لمس: کشیدن انگشت روی صفحه یا دکمه‌های زیر آن. <kbd>P</kbd>: مکث</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
+  <section class="view" id="chkView" hidden>
+    <header class="top">
+      <h1>چکرز</h1>
+      <div class="top-actions"><button class="btn small primary" id="cNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="checkers.mode" style="--n:4" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="easy" data-note="حریف ساده؛ گاهی اشتباه می‌کند.">آسان</button>
+      <button type="button" data-v="medium" data-note="حریف چند حرکت جلوتر را می‌بیند.">متوسط</button>
+      <button type="button" data-v="hard" data-note="حریف قوی و دقیق. شکستش سخت است.">سخت</button>
+      <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. قرمز اول بازی می‌کند.">دو نفره</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><span class="k">نوبت</span><span class="v" id="cTurn">شما</span></div>
+      <div class="stat"><span class="k">قرمز</span><span class="v" id="cMe">12</span></div>
+      <div class="stat"><span class="k">آبی</span><span class="v" id="cOp">12</span></div>
+    </div>
+    <div class="board-wrap" id="cFrame">
+      <div class="ckgrid" id="cGrid" role="grid" aria-label="صفحه چکرز"></div>
+      <div class="veil" id="cvVeil" hidden><p id="cvMsg"></p><button class="btn primary" id="cvBtn" type="button">شروع</button></div>
+    </div>
+    <details class="rules">
+      <summary>قوانین و راهنمای چکرز</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>مهره‌های قرمز (پایین) فقط به‌صورت اریب و رو به بالا روی خانه‌های تیره می‌روند. مهره حریف رو به پایین می‌آید.</li>
+        <li>اگر مهره حریف کنار مهره شماست و پشتش خالی است، باید از رویش بپرید و آن را بگیرید. اگر پرش بعدی ممکن باشد باید ادامه دهید.</li>
+        <li>در هر نوبت که بتوانید بگیرید، گرفتن اجباری است و حرکت ساده مجاز نیست.</li>
+        <li>مهره‌ای که به ردیف آخر برسد شاه می‌شود و می‌تواند اریب به جلو و عقب برود و بپرد. با تاج‌گذاری، آن نوبت تمام می‌شود.</li>
+        <li>کسی که مهره یا حرکتی نداشته باشد می‌بازد. اگر هشتاد حرکت پشت‌سرهم بدون گرفتن و بدون حرکت سرباز بگذرد، مساوی است.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li>روی مهره بزنید، سپس خانه‌ای که نقطه سبز دارد. برای پرش چندتایی هر فرود را جدا بزنید.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
 </main>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1239,7 +1682,9 @@ const SET = (function () {
     'snake.level': 'mid', 'snake.wrap': false, 'snake.cells': 20, 'snake.dpad': true,
     'bounce.lives': 3, 'dino.speed': 'normal',
     'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
-    'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3
+    'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3,
+    'wordle.mode': 'daily',
+    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium'
   };
   const OPTS = {
     skin: ['atari', 'neon', 'gameboy', 'light'], uiScale: [0.9, 1, 1.15, 1.3], boardW: [1, 0.88, 0.76],
@@ -1249,7 +1694,10 @@ const SET = (function () {
     'sudoku.mode': ['classic', 'timed', 'strict'], 'mine.mode': ['classic', 'lives', 'timed'],
     'snake.mode': ['classic', 'walls', 'rush', 'twin', 'timed'], 'bounce.mode': ['classic', 'practice', 'timed'],
     'dino.mode': ['classic', 'cactus', 'birds', 'night'],
-    'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5]
+    'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
+    'wordle.mode': ['daily', 'practice'],
+    'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo'], 'memory.size': ['small', 'medium', 'large'],
+    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo']
   };
   let cur = Object.assign({}, DEF);
   try {
@@ -1520,7 +1968,25 @@ const SND = (function () {
     else if (on) ctx.resume().catch(() => {});
   });
   paint();
-  return { fx };
+  /* صدای موتور ماشین: v بین ۰ و ۱؛ null یعنی خاموش */
+  let eng = null;
+  function engine(v) {
+    if (v === null || v === undefined || !wantFx() || !ctx || ctx.state !== 'running') {
+      if (eng) { const e = eng; eng = null; try { e.g.gain.setTargetAtTime(0, ctx.currentTime, 0.05); setTimeout(() => { try { e.o1.stop(); e.o2.stop(); } catch (x) {} }, 250); } catch (x) {} }
+      return;
+    }
+    const t = ctx.currentTime;
+    if (!eng) {
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o1.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0.0001;
+      o1.connect(f); o2.connect(f); f.connect(g); g.connect(fxGain); o1.start(); o2.start();
+      eng = { o1, o2, f, g };
+    }
+    const hz = 38 + v * 120;
+    eng.o1.frequency.setTargetAtTime(hz, t, 0.05); eng.o2.frequency.setTargetAtTime(hz * 1.5, t, 0.05);
+    eng.f.frequency.setTargetAtTime(380 + v * 900, t, 0.05); eng.g.gain.setTargetAtTime(0.035 + v * 0.03, t, 0.08);
+  }
+  return { fx, engine };
 })();
 </script>
 
@@ -1976,7 +2442,7 @@ const MS = (function () {
   const ICON = {
     mine: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="currentColor"/><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6.6" cy="6.6" r="1.1" fill="#fff"/></svg>',
     flag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.2 12 5 5 8z" fill="#d42a2a"/><path d="M5 2v11M3 13.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>',
-    wrong: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="currentColor"/><path d="M8 1.5v13M1.5 8h13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" stroke="#d42a2a" stroke-width="2" stroke-linecap="round"/></svg>'
+    wrong: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.2 12 5 5 8z" fill="currentColor" opacity=".45"/><path d="M5 2v11M3 13.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".45"/><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" stroke="#d42a2a" stroke-width="2" stroke-linecap="round"/></svg>'
   };
   const FACE_BASE = '<circle cx="12" cy="12" r="10" fill="#ffd93b" stroke="#7a5b00" stroke-width="1.2"/>';
   const EYES = '<circle cx="8.5" cy="10" r="1.3" fill="#222"/><circle cx="15.5" cy="10" r="1.3" fill="#222"/>';
@@ -3138,6 +3604,7 @@ const RACE_CORE = (function () {
   const SEG = 200, ROADW = 2000, CAMH = 1000, DEPTH = 1 / Math.tan(50 * Math.PI / 180);
   const STEP = 1 / 60, MAXV = SEG / STEP, ACC = MAXV / 5, BRAKE = -MAXV, OFFDEC = -MAXV / 2, OFFLIM = MAXV / 4, CENT = 0.3;
   const CP_LEN = 450;
+  const PZ = CAMH * DEPTH;   // ماشین بازیکن به اندازه این فاصله جلوتر از دوربین دیده می‌شود
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const io = (a, b, p) => a + (b - a) * (0.5 - Math.cos(p * Math.PI) / 2);
   const eIn = (a, b, p) => a + (b - a) * p * p;
@@ -3187,7 +3654,7 @@ const RACE_CORE = (function () {
     }
     const lanes = [-0.6, 0.6, -0.2, 0.2, 0];
     for (let i = 0; i < nRacers; i++) {
-      w.cars.push({ kind: 'racer', z: SEG * (5 + i * 3), x: lanes[i], lane: lanes[i], speed: 0, skill: 0.86 + 0.02 * i + rng() * 0.03, color: COLORS[i % COLORS.length], lap: 1, dist: SEG * (5 + i * 3), finishT: -1 });
+      w.cars.push({ kind: 'racer', z: SEG * (5 + i * 3), x: lanes[i], lane: lanes[i], speed: 0, skill: 0.9 + 0.015 * i + rng() * 0.03, color: COLORS[i % COLORS.length], lap: 1, dist: SEG * (5 + i * 3), finishT: -1 });
     }
     return w;
   }
@@ -3195,7 +3662,7 @@ const RACE_CORE = (function () {
   const segAt = (w, z) => w.segs[Math.floor(z / SEG) % w.N];
   const wrapRel = (w, dz) => { const L = w.len; dz = ((dz % L) + L) % L; return dz > L / 2 ? dz - L : dz; };
   function posList(w) {
-    const arr = [{ me: true, dist: w.dist }];
+    const arr = [{ me: true, dist: w.dist + PZ }];
     w.cars.forEach(c => { if (c.kind === 'racer') arr.push({ me: false, dist: c.dist, fin: c.finishT }); });
     arr.sort((a, b) => b.dist - a.dist);
     return arr;
@@ -3208,8 +3675,8 @@ const RACE_CORE = (function () {
       const seg = segAt(w, c.z);
       let target;
       if (c.kind === 'racer') {
-        const gap = (c.dist - w.dist) / SEG;
-        const sk = c.skill * (gap < -30 ? 1.06 : gap > 45 ? 0.95 : 1);
+        const gap = (c.dist - (w.dist + PZ)) / SEG;
+        const sk = c.skill * (gap < -30 ? 1.08 : gap > 45 ? 0.95 : 1);
         target = MAXV * sk * (1 - Math.min(0.35, Math.abs(seg.curve) * 0.045));
         c.speed += clamp(target - c.speed, -MAXV * 0.5 * dt, ACC * dt * 0.9);
       }
@@ -3221,7 +3688,7 @@ const RACE_CORE = (function () {
         const dz = wrapRel(w, o.z - c.z);
         if (dz > 0 && dz < SEG * 30 && o.speed < c.speed + 400 && Math.abs(o.x - c.x) < 0.5) steer = (c.x >= o.x ? 1 : -1) * 0.7;
       }
-      const dzp = wrapRel(w, w.z - c.z);
+      const dzp = wrapRel(w, w.z + PZ - c.z);
       if (c.kind === 'racer' && dzp > 0 && dzp < SEG * 25 && w.speed < c.speed + 400 && Math.abs(w.x - c.x) < 0.5) steer = (c.x >= w.x ? 1 : -1) * 0.7;
       if (!steer && c.kind === 'racer') steer = clamp(c.lane - c.x, -0.4, 0.4);
       c.x = clamp(c.x + steer * dt, -0.85, 0.85);
@@ -3265,9 +3732,11 @@ const RACE_CORE = (function () {
     }
     stepCars(w, dt);
     /* برخورد و سبقت */
+    const pz = w.z + PZ;
     for (const c of w.cars) {
-      const rel = wrapRel(w, c.z - w.z);
-      if (rel > -SEG * 0.6 && rel < SEG * 1.4 && Math.abs(c.x - w.x) < 0.38 && w.crash === 0 && w.speed > c.speed) {
+      const rel = wrapRel(w, c.z - pz);
+      /* فقط وقتی ماشین جلوی دماغه ماشین ماست و ما تندتریم؛ پهنای دو ماشین دیده‌شده جمعاً حدود ۰٫۵۵ است */
+      if (rel > -SEG * 0.25 && rel < SEG * 1.05 && Math.abs(c.x - w.x) < 0.26 && w.crash === 0 && w.speed > c.speed) {
         w.speed = Math.max(c.speed * 0.5, 0); w.crash = 0.6; w.ev.push('crash');
         if (w.x >= c.x) w.x = Math.min(2.2, w.x + 0.15); else w.x = Math.max(-2.2, w.x - 0.15);
       }
@@ -3447,10 +3916,10 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     veil(null); last = 0; hud();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
-  function pause() { if (phase !== 'run' && phase !== 'count') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
+  function pause() { if (phase !== 'run' && phase !== 'count') return; try { SND.engine(null); } catch (e) {} phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
   function toggle() { if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run' || phase === 'count') pause(); else if (phase === 'over') newGame(); }
   function finish() {
-    phase = 'over'; cancelAnimationFrame(raf);
+    phase = 'over'; cancelAnimationFrame(raf); try { SND.engine(null); } catch (e) {}
     const key = w.mode + '-' + trackName() + (w.mode === 'race' ? '-' + w.laps : '');
     let msg, rec = false;
     if (w.mode === 'race') {
@@ -3493,6 +3962,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     });
     if (w.over) { render(); return finish(); }
     render();
+    if (tick % 3 === 0) { try { SND.engine(Math.min(1, w.speed / R.MAXV)); } catch (e) {} }
     if (tick % 4 === 0) hud();
     raf = requestAnimationFrame(loop);
   }
@@ -3527,6 +3997,1480 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
 })();
 </script>
 
+<script id="wordlecore">
+/* ---------- وردل: منطق خالص ---------- */
+const WORDLE_CORE = (function () {
+  const OLD = ["آسمان", "بیمار", "پرنده", "پنجره", "جزیره", "جوانی", "حیوان", "ستاره", "طبیعت", "عروسک", "فرزند", "گلدان", "مسافر", "ماشین", "نقاشی", "نوشته", "یخچال", "مدرسه", "کارگر", "مهمان", "میدان", "تصویر", "تجربه", "ترازو", "تعطیل", "تفریح", "تماشا", "جواهر", "جمعیت", "چمدان", "حکومت", "خاطره", "خلاصه", "دلیری", "دوستی", "دیوار", "رفتار", "زندگی", "سلامت", "سیاره", "شجاعت", "شکلات", "صندلی", "طوفان", "عاقبت", "عکاسی", "فاصله", "فرهنگ", "فریاد", "فرمان", "کبوتر", "کودکی", "لبخند", "مبارک", "محصول", "معمار", "مقاله", "منظره", "نشانه", "نمایش", "اخبار", "ادامه", "ارزان", "استاد", "امروز", "انسان", "انگشت", "ایمان", "بادام", "باران", "بازار", "بالکن", "برادر", "بزرگی", "بستنی", "بلندی", "بنفشه", "بهانه", "پاییز", "پایان", "پرواز", "تابلو", "تاریخ", "تازگی", "تکلیف", "توسعه", "تولید", "جانور", "جایزه", "جدایی", "جراحی", "جوراب", "حافظه", "خاموش", "خرگوش", "خوراک", "دلتنگ", "دندان", "دیروز", "دیدار", "رسیدن", "رضایت", "ریاضی", "زاویه", "زرافه", "زنبور", "زنجیر", "سرباز", "سنگین", "شباهت", "شمشیر", "شیرین", "صورتی", "ضرورت", "طراحی", "طلایی", "عبارت", "عدالت", "عمارت", "غریبه", "قبیله", "قدیمی", "کابوس", "کیفیت", "گالری", "گرسنه", "گلابی", "مجسمه", "مزرعه", "مشتری", "معروف", "مغازه", "ملوان", "منطقه", "مهتاب", "نتیجه", "نگاهی", "نمونه", "نیمکت", "واقعی", "وزارت", "وسیله", "هزینه", "همیشه", "همراه", "یاقوت", "آفتاب", "سیاست", "عمومی", "قاصدک", "شقایق", "سنجاب", "طاووس", "زنبیل", "فنجان", "بشقاب", "ماژیک", "پاککن", "نانوا", "انجیر", "انگور", "نعناع", "سماور", "ملافه", "کاپشن", "دستکش", "شلوار", "جلیقه", "صنوبر", "قورمه", "گنجشک", "پرستو", "کرگدن", "میمون", "مورچه", "کفتار", "روباه", "خرچنگ", "دلفین", "سیارک", "زلزله", "صاعقه", "سیلاب", "اسفند", "سپیده", "آرامش", "اندوه", "آزادی", "جنگجو", "شهامت", "صداقت", "راستی", "ایثار", "همدلی", "یگانه", "دامنه", "آبشار", "مرداب", "روستا", "پیاده", "پلکان", "ایوان", "باغچه", "فواره", "کاربر", "ویدیو", "انرژی", "اسکلت", "امنیت", "امکان", "اولین", "بیدار", "تخمین", "ترانه", "تکرار", "جسارت", "جهانی", "چالاک", "حمایت", "خواهش", "دقیقه", "دوران", "دولتی", "رابطه", "زودتر", "سادگی", "سپاهی", "صمیمی", "علاقه", "فاجعه", "فرمول", "قانون", "کمیته", "گزارش", "گشایش", "گلوله", "لازمه", "محدود", "مدافع", "مراسم", "معجزه", "مفهوم", "مناسب", "موضوع", "نامزد", "نشریه", "نصیحت", "هدایت", "همدرد", "هنگام"];
+  const NEW = ["آبادی", "آخرین", "آرایش", "آزمون", "آفرین", "آلبوم", "آموزش", "آهنگر", "آینده", "ابتدا", "ابزار", "اتاقک", "اتحاد", "اتفاق", "احساس", "اخلاق", "ارسال", "استان", "استخر", "اصلاح", "اطلاع", "افکار", "اقلیم", "الفبا", "اهمیت", "برنده", "بستان", "بسیار", "بنیاد", "بهبود", "بیرون", "پارچه", "پرچین", "پردیس", "پرهیز", "پزشکی", "پسران", "پوشاک", "پولاد", "پیوند", "تبدیل", "تبریک", "تجارت", "تحصیل", "تدریس", "ترکیب", "تشکیل", "تصمیم", "تعادل", "تعلیم", "تفاوت", "تقدیر", "تمرین", "تنظیم", "توانا", "توجیه", "ثانیه", "جاذبه", "جامعه", "جبران", "جوانه", "چنگال", "چوپان", "حادثه", "حرارت", "حقیقت", "حلزون", "حماسه", "حوصله", "خزانه", "خندان", "درمان", "دستور", "دلاور", "دهکده", "راهرو", "رسانه", "رقابت", "رنگین", "زمینه", "زیتون", "ستایش", "سلطان", "سوغات", "سوگند", "سیاهی", "شکایت", "شیطان", "صابون", "ظرفیت", "غذایی", "فرشته", "فضیلت", "فلسفه", "قصیده", "قلمرو", "کوتاه", "کیهان", "مخالف", "مراقب", "مقدمه", "نوازش", "نوروز", "هیجان", "آسیاب", "آشیان", "آواره", "آیینه", "اخراج", "ادویه", "ارباب", "اسپند", "اسرار", "اسکله", "اشاره", "اصرار", "اقدام", "الماس", "امواج", "انبار", "اندام", "بادیه", "بارور", "باوفا", "بدبخت", "بیداد", "پارسا", "پالان", "پیروز", "تسلیم", "تعمیر", "تغییر", "توصیه", "جنایت", "حاشیه", "حکایت", "حنجره", "خجالت", "خسارت", "دایره", "دریچه", "دلهره", "رخداد", "روایت", "ریحان", "زمزمه", "سالار", "سیمرغ", "شاهین", "عیادت", "غنیمت", "قناعت", "کبریت", "گرامی", "گشاده", "گودال", "ماجرا", "محراب", "مرداد", "مناره", "موازی", "مهندس", "نارنج", "همکار", "یاسمن"];
+  const WORDS = OLD.concat(NEW);
+  const LETTERS = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیآئ';
+  const EPOCH = Date.UTC(2026, 11, 23);   // شماره ۱ = ۲ دی ۱۴۰۵ (۲۳ دسامبر ۲۰۲۶)
+  const norm = s => String(s).replace(/[\u200c\u200f\u200e]/g, '').replace(/ك/g, 'ک').replace(/ي/g, 'ی').replace(/ى/g, 'ی');
+  const valid = s => { const a = Array.from(s); return a.length === 5 && a.every(c => LETTERS.indexOf(c) >= 0); };
+  /* جابه‌جایی ثابت واژه‌ها تا ترتیب روزها قابل حدس نباشد */
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  /* ترتیب ۲۵۰ واژه اول مثل قبل است تا جواب روزهای نزدیک عوض نشود؛ واژه‌های تازه بعد از آن‌ها می‌آیند */
+  const shuffled = (arr, seed) => { const a = arr.slice(), r = mulberry(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const ORDER = shuffled(OLD, 20261223).concat(shuffled(NEW, 20270101));
+  const dayNum = ds => { const p = ds.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - EPOCH) / 86400000) + 1; };
+  const answerFor = n => ORDER[((n - 1) % ORDER.length + ORDER.length) % ORDER.length];
+  /* c درست، p جای دیگر، a نیست */
+  function evaluate(guess, answer) {
+    const g = Array.from(guess), a = Array.from(answer), res = new Array(5).fill('a'), left = {};
+    for (let i = 0; i < 5; i++) { if (g[i] === a[i]) res[i] = 'c'; else left[a[i]] = (left[a[i]] || 0) + 1; }
+    for (let i = 0; i < 5; i++) { if (res[i] === 'c') continue; if (left[g[i]] > 0) { res[i] = 'p'; left[g[i]]--; } }
+    return res;
+  }
+  /* واژه‌های مجاز برای حدس زدن: فهرست پرکاربردها (برگرفته از واژه‌نامه متن‌های فارسی) به‌علاوه واژه‌های جواب */
+  const DICT = new Set(WORDS.concat("آسمان بیمار پرنده پنجره جزیره جوانی حیوان ستاره طبیعت عروسک فرزند گلدان مسافر ماشین نقاشی نوشته یخچال مدرسه کارگر مهمان میدان تصویر تجربه ترازو تعطیل تفریح تماشا توپچی جواهر جمعیت چمدان چهارم حکومت خاطره خلاصه دشمنی دلیری دوستی دیوار رفتار رنگین روزنه روزها زندگی سلامت سوغات سیاره شاعره شجاعت شکلات صندلی صدایی طوفان ظرافت عاقبت عکاسی فاصله فرهنگ فریاد فرمان کبوتر کودکی گرمای گفتار لبخند مادرم مبارک محصول مرداد معمار مقاله منظره نشانه نظافت نمایش ابرها اتاقی اخبار ادامه ارزان استاد اسباب اطلاع افتاب امروز انسان انگشت اوقات ایمان بادام باران بازار بالکن بانوی برادر برگها بزرگی بستنی بلندی بنفشه بهانه پاییز پایان پرواز پسرها تابلو تاریخ تازگی تبریک ترکیه تکلیف تلاشی تمیزی توسعه تولید جانور جایزه جدایی جراحی جوراب حافظه خاموش خرگوش خزانه خوراک دلتنگ دندان دیروز دیدار ذخیره رسیدن رضایت ریاضی زاویه زبانه زرافه زنبور زنجیر سرباز سنگین شباهت شمشیر شهرها شیرین صورتی ضرورت طراحی طلایی عبارت عدالت عمارت غذایی غریبه فضایی قبیله قدیمی قلمرو کابوس کنارش کیفیت گاوها گالری گرسنه گلابی مجسمه مزرعه مشتری معروف مغازه ملوان منطقه مهتاب نتیجه نظرات نگاهی نمونه نیمکت واقعی وزارت وسیله ولایت هزینه همیشه همراه یاقوت آفتاب سیاست عمومی قاصدک شقایق سنجاب طاووس زنبیل فنجان بشقاب ماژیک پاککن کتابی نانوا انجیر انگور نعناع سماور ملافه کاپشن دستکش شلوار جلیقه صنوبر قورمه گنجشک پرستو کرگدن میمون مورچه کفتار روباه خرچنگ دلفین سیارک زلزله صاعقه سیلاب اسفند سپیده آرامش اندوه آزادی جنگجو شهامت صداقت راستی ایثار همدلی یگانه دامنه آبشار مرداب روستا پیاده پلکان ایوان باغچه فواره کاربر ویدیو شبگرد انرژی اسکلت امنیت امکان اولین بدبخت بیدار تخمین ترانه تکرار تهران جسارت جهانی چالاک حمایت خواهش دقیقه دوران دولتی رابطه زودتر سادگی سپاهی شناسا صمیمی علاقه غرامت غنیمت فاجعه فرمول قانون کمیته گزارش گشایش گلوله لازمه لقمان مانور محدود مدافع مراسم مسئول معجزه مفهوم مناسب موضوع نادان نامزد نشریه نصیحت هدایت همدرد هنگام آبادی آخرین آرایش آزمون آفرین آگاهی آلبوم آموزش آهنگر آینده ابتدا ابزار ابهام اتاقک اتحاد اتفاق احساس اخلاق ارسال استان استخر اسلحه اسمان اصلاح افکار اقلیم الفبا الگوی امضای اهمیت بالنگ برنده بریده بستان بسیار بغداد بلبلی بنیاد بهبود بهشتی بهمنی بیرون بیستم پارچه پاسخی پدرام پرچین پردیس پرهیز پزشکی پسران پلنگی پوشاک پولاد پیوند تبدیل تجارت تحصیل تدریس ترکیب تشکیل تصمیم تعادل تعلیم تفاوت تقدیر تکامل تمرین تنظیم توانا توجیه توفان ثانیه جاذبه جامعه جبران جمهور جنوبی جوانه چاپگر چنگال چوپان حادثه حرارت حقیقت حلزون حماسه حوصله خارجی خندان خیالی داخلی درمان درویش دستور دلاور دنیای دهکده راهرو رسانه رقابت روانی روبرو زمینه زیتون ژاپنی ستایش سلطان سوگند سیاهی سیستم شکایت شهرام شیطان صابون ظرفیت عشایر فارسی فرشته فضیلت فلسفه قصیده کمپوت کوتاه کیهان گذشته گمشده مخالف مراقب مقدمه میانه نابغه نوازش نوروز وجدان هیجان یازده آسیاب آشیان آواره آورده آیینه اخراج ادویه ارباب اسپند اسرار اسکله اشاره اشکال اصرار اقدام اقسام الماس املاک امواج انبار اندام انواع اوایل اولاد اینجا بادیه بارور باوفا برگرد بیداد پارسا پالان پرکار پرنور پیروز تبریز تسلیم تعمیر تغییر توصیه جنایت جوشان حاشیه حامله حکایت حنجره خجالت خسارت دایره دریچه دلهره رخداد روایت ریحان زمزمه سالار سیمرغ شاهین عیادت قناعت کبریت گرامی گشاده گودال ماجرا محراب مناره موازی مهندس نارنج همکار یاسمن ایران انجام داشته تهران بیشتر زندگی هستند اینکه عنوان واقعا امروز نداره البته اینجا استان بسیار تاریخ گرفته بیرون دارند دنبال ادامه افراد تولید همراه کردند سیاسی اولین ایجاد خواهد شماره تغییر ندارم اعلام فارسی منطقه پایان اشاره برابر جهانی میکنم مانند نوشته انسان بودند داریم داشتم زیادی مختلف نتیجه گذشته اسلام جامعه دارای زمانی شورای قانون بازار موضوع ندارد آخرین تعداد سیستم مدرسه کنترل فرهنگ همیشه احساس استاد عمومی مقابل رابطه شرایط آموزش معرفی وزارت ترجمه دیگری مربوط منتشر میکنه نزدیک کاملا ترکیه حمایت حکومت داشتن طراحی کننده گرفتن گزارش امنیت باشید منابع میکنی آماده اجازه انگار بخاطر تبدیل خارجی زمینه وضعیت دوران ماشین کوتاه اتفاق ارائه بررسی توسعه نمایش جریان ساخته پایین اخبار حداقل داخلی سریال موجود باشند پزشکی انرژی زندان سوریه متوجه آینده تعریف دقیقه مرحله مرکزی موارد آلبوم اومده تشکیل طبیعی مراسم اروپا تصمیم دستور رفتار آزادی اضافه تجربه تصویر روسیه اجرای اداره دارید رسیده نظامی نیروی واقعی برادر سیاست میزان نباید کردیم انواع تبریز منتظر گرفتم اونجا علاقه هنگام اعضای امکان باهاش درمان رهبری معروف نمونه هستیم روابط فاصله پرواز کسانی دولتی مسئله مقدار منظور همچین پروژه باشیم بالای جمهور علاوه هزینه انجمن خورده درسته محصول ممنون مناطق نکرده تعیین شیراز قدیمی خدمات شخصیت مجازی میدان واکنش اصلاح اقدام دنیای دیدار میشود نداشت نهایت خودرو درآمد ستاره ورزشی چهارم اساسی اکنون برنده تشخیص خلاصه خواست دادند رسیدن صنایع مردان مشترک اطراف بهتره ترانه مناسب هوایی آلمان ابتدا افتاد تمامی جمعیت خوردن محسوب نگران اهمیت ایشان مجبور نبوده ولایت اولیه رسانه ریاست صنعتی عزیزم فهرست مذهبی مونده چگونه اومدم بهشون ترامپ توضیح تومان حقیقت دیوار سلامت نیستم چیکار کانال تصویب خواهر قراره مسائل موتور نکردم چندین کنکور مسئول ممکنه نهایی هستید گسترش بزرگی تجاری ترکیب خصوصی سینما معاون مقاله اوضاع تحلیل فرزند مامان مشکلی نباشه نقاشی نمیشه آرامش آورده ببینم تفاوت تکرار سراسر محمود یافته اطلاع امسال خارجه مستند مسخره کیفیت دقیقا روایت مشغول نتایج پهلوی سرویس شمالی فراهم مرتبط میکنن همچون اعمال ترتیب جایزه جدیدی داداش دهنده سالگی اسکار جنوبی دختره سابقه سرباز معنای وگرنه تحقیق حسینی خمینی زودتر سنگین عوامل مانده مبارک محدود وسیله کشوری کمیته گروهی انقدر خانوم رادیو سرطان شهادت مطمئن نوشتن هدایت پنجره گذاشت گیلان بحران تحصیل مرداد مشابه آوردن تاثیر تجارت توزیع حادثه خواهم سعودی شیرین عدالت مخالف مفهوم نابود وظیفه چطوری کشیده ارسال اسفند بودیم توافق خوشگل دومین عبارت میکند پرورش بهتون تنظیم خاموش رعایت رقابت مراکز مهندس گردید آسمان تحویل تخریب خودتو شماست طلایی غذایی منتقل موزیک پرنده کاربر اعدام تمرکز تهدید ثانیه حاشیه خواهش روانی معلوم میلاد هشدار بهبود بودجه تربیت تقسیم حفاظت حقوقی سفارش پیاده کرمان احمدی باران برگشت زمینی فلسفه فیزیک مادرش محکوم مخصوص مردمی آفتاب اتحاد بیمار تحریم دختری طبیعت فاطمه مسعود نیستی اومدن ریاضی ساختن لعنتی متحده مستقل ندارن نشانه نکنید هرچند ویدئو کنسرت اخلاق اوقات خودمو صورتی عالیه لبنان نباشد نظارت همدان پنهان کجاست اثبات تدریس حافظه روزها ظاهرا متوسط مشهور ممنوع چندتا گزینه اهداف اهواز بخواد خاطره درگیر قزوین ماجرا مغازه آزمون تبریک تمرین خودشو دخترا راحتی شکسته صندوق متعلق مشاور نمیاد ورودی ویدیو پاییز ابزار بگیرد تایید تخصصی توصیه جزیره خانگی دلایل ذخیره متوقف مدارس نبودم هاشمی اداری اشکال ایمان خشونت روبرو سردار ویروس بارها بگیرم تماشا دوستم ظرفیت هنوزم کارگر گذاری اخراج اسناد اظهار انگشت اینها بنیاد تقدیم خرداد دوستی شماها فرمان فولاد محترم مواجه نداری نشسته ویژگی گفتگو آگاهی دوستت سلطان پذیرش باحال جراحی لبخند مادرم مبتلا متولد ناحیه ابراز ازشون بارون بخورم بخوره برجام تجاوز جالبه جبران حملات زنجان شناخت قطعات نیازی کنگره گرامی گفتند تفسیر خوردم فضایی مصطفی منطقی همشون همینه وسایل پاریس پنجاه کنونی آیفون اتصال استرس اگرچه بمونه بیدار توجهی حقیقی داشتی دیوان عکاسی میکرد نماید کودکی آژانس اجاره ازمون بستگی تبلیغ تقویت حوادث خجالت دسترس فرهاد قضاوت مجموع مراقب مشتری معتبر معتقد منافع موسوی کشیدن افکار بوشهر تئاتر تکمیل جستجو جوانی سمنان طوفان قضایی محبوب نموده پدیده پرتاب کلمات بگیره دانست زلزله زیبای سفارت فیلتر فینال مدافع مراحل هزاره همسرش گیاهی اشعار بذارم روستا رکورد شنیدم مدارک مزرعه میراث میریم هاشون هیچکس پیوند کمبود ابعاد تغذیه جدایی دارین رسانی سالها معادل نظریه ارشاد اوایل اوراق ایمنی بابام بزنید بزنیم بهمون بیاید تجزیه تصادف سومین شکنجه فیلمی معمول کارها کانون اتهام ادعای اسلحه افزار تحریک تسلیم توصیف دامنه رابرت رضایت سخنان شلوار شکایت عقیده علامت لازمه مرتضی معدنی پیمان گلوله باهات بگیری دخالت درستی سرکوب شبانه عباسی عضویت عناصر فرشته متخصص محمدی مرتبه نکردن همتون پژوهش کردید کشتار اقامت بصورت بماند تدوین تشویق تواند دیروز شباهت شناسی صندلی قشنگه مساله نبودن آلوده احداث اواخر اومدی بهتری خروجی خواند دخترم دریای رساند عروسی قسمتی مترجم مطالب معجزه واسطه پیروز گویند اصرار الدین بتونم تامین شیطان صفحات نداده کربلا یافتن آشپزی آشکار اتمام خیانت دادیم دفاعی دوستش دکتری رمضان زیارت شهدای علائم مخاطب موافق موسسه میزنم نامزد نوروز نگاهی بدونم بردار ترجیح تمایل توماس خدایا دایره شاهین شهرها ضروری مبتنی مطابق معاصر ناهار هاتون چارلز گرایش ایمیل تقدیر جمشید سوراخ سپرده ظاهری عوارض فرانک فروشی قاچاق محروم پیشین چندان ژنرال کریمی ارباب اعزام الهام الگوی اندکی اونها بهانه جوامع حرارت درحال عرفان محافظ مهارت مهمان موهای میدهد کوروش اشغال اموال انبار بوجود تاکید تولدت دخترش رفتند نگارش نگفتم هامون واقعه باشین باورم بتونه بخوای بهشتی بیاین تزریق حکایت خوندم دلیلی فراتر متعدد میزنه نسبتا چجوری آرایش اراده اسامی اهالی بهرام تالار تجدید جانبی جنایت خواهی دستان زاویه شکلات غمگین قربان میرزا هفتاد اثرات اعصاب اقوام البرز بانکی بکنیم داوری ساعته فرمول ماندن مبنای محوطه میرسه نظرات پیانو کثافت گرفتی انگیز اکانت ببینی تسنیم تعادل تکامل راستش سواری صادقی عراقی عروسک فریاد مجسمه مدیره مهران مواقع میزنی همایش کوچیک آوردم اسباب تعطیل تقلید تقویم درونی سادگی سیاره عمران فرنگی هیجان کمتری گیتار ایوان ببرید برعکس برگرد خوبیه سلسله شهرام عفونت لایحه لوازم مسافر معرفت مقدمه موندن کتابی استخر اضافی اکران برتری تئوری تخلیه حوالی خواجه خوندن داغون درصدی رضایی سیگار شجاعت علمیه لحظات محیطی منحصر مهمون میدیم نشریه وظایف یخچال یکبار یکسان آمدند آنقدر املاک تقصیر حسابی خلبان دندان رهایی ریخته شوروی مجتمع مزخرف مشخصه معیار نویسی هممون پیوست احزاب اعداد انیمه اونور بخوام بنظرم بیارم تابلو تاریک تضمین توجیه خستگی دلاری زباله شنیده محتوا مرحوم مزاحم مستقر مکانی پسران ژاپنی احکام ازتون انداز انکار باهام بایرن بخصوص بنزین ترویج تشدید تعویض حرکتی شنیدن عقاید فدرال قلمرو مجددا مخلوط مراجع مواظب پارچه کجایی آنجلس احسان امواج ایشون ایلام بعدها بنیان تعامل تفکیک توطئه توهین تکنیک جعفری حرکات خاتمی خیریه درگاه سرهنگ سلطنت سوئیس شمشیر علامه فاجعه فراری منتهی میانه نگفته کردین کلیدی یازده افشار الانم اندام بذاره برزیل تجربی حیوان خاصیت دیدنی سرگرم سوئدی فلسفی مامور معذرت معنوی نیستن هستین کردنش گمشده افغان بحرین بخونم بگذره تخفیف خسارت دائمی دشوار سیمای مالزی منتخب کافیه کوچکی آرتور آشغال آماری اسکات اشخاص برایش جنسیت سوخته مادری مذکور همکار اخیرا ارزان ایالت ایراد تعقیب تلفنی خصوصا داروی داماد روحیه زنانه لیوان مایکل مساحت مونیخ ندادم نرفته نوشتم آسمون امضای بامزه بانوی بزارم تمدید تکلیف جماعت درستش راستی ساحلی سوابق شماری فشرده ماهیت مراتب مرتکب نمایی چشمان اژدها اکتبر باهوش ببینه بدبخت حواسم حوصله خلیفه خودشه خودمم دغدغه دندون ستایش سنندج مردها مصالح میشیم پیداش گالری آرزوی آرمان باتری بخوان بهینه رفتیم شوهرش ضرورت عمدتا مشکوک معادن میکشه هروقت کمپین اعراب بخواب بفرست دیوید سرکار سلیقه شواهد صداقت فایده قشنگی متحرک مداوم مطلوب موندم نمیده هشتاد پردیس آبادی آدمای آپدیت استار باریک بتونی بدهند بردند برسیم بپرسم دراین دوبار زبانی سامان شطرنج شکستن فرمود مجتبی منصور نکنیم پاداش پرویز پیروی کیهان گرگان گفتار ادیان الماس بدونی بنابر تحمیل جاهای خوراک شدگان مدینه مساوی مسیحی منفجر مواضع ندیده پارسی پوسته آبشار ایرنا بستری تسلیت تعلیق تقاضا حواست زنجیر سوگند سیاوش عزیزی عموما قیمتی مادرت مبارز متغیر مقاوم نشانی نوزاد نکردی والتر گرایی آنگاه احوال اسرار بدونه بمونم تفاهم جذابه جریمه ساعات شاگرد طرفین فلزات مهاجر مهمتر نشستن هوشنگ گواهی یاران آفرین ابتلا احضار اساسا اماکن بتوان بغداد بفهمه بندری تازگی تداوم تردید ترسیم جنازه حاضرم حدودا خوابم داوود سالار طاهری قاعده مسدود مشروب مطهری مهاجم نرمال همسرم چشمات چیزیه کاشان گرسنه گیرند یونان اصولا ایسنا ببریم بعدشم بکشید تبعیض جلسات جکسون حامله خودتم دیدیم سهمیه علمای معتاد منصوب موازی مولوی هکتار وقتشه پوستر پیشرو کابوس کسایی کنسول اسمشو بروند بگوید تاکسی تبادل تهاجم جاذبه خاتمه رطوبت سلمان سهراب سواحل ششمین عجیبی مختصر موشکی نقلیه هندسه وقایع پرسنل گردان آزاده اجزای اجلاس ادغام اماده بابات بدهید بلوار بیاره تاسیس تعبیر تفریح تلفات خداست خودته خیالی دردسر زیستی سعادت شمارش شناور قاجار مصلحت میاره نکنند هیتلر وادار ویران چیزای کلیسا اسارت برطرف بگذار تعمیر توالت توانم خلافت رامین سرمون عاطفی محلول مشخصی مورچه موسوم اراضی اطاعت اکثرا بازرس بذاری بفهمم بهروز بهزاد تبعید تجویز تدبیر توقیف تگزاس حضوری خوابه دوبله سالاد سایپا عاشقی مباحث متنفر مسلما مشورت مصوبه موردش نادری نباشم نواحی گرمای آشفته ادرار ارتقا انبوه بنداز تنهام حماسه دشمنی دکترا روانه زمانه سوالی شمارو صالحی مجروح مقیاس مملکت وبلاگ کودتا گلکسی یهودی آدمها احیای اردوی بدلیل برلین بستنی بفهمن بیستم تاخیر تثبیت جابجا جالبی حالتی خرابه دهکده رسمیت زیاده سرشار سرشون سیزده عاقبت عظیمی مجلسی مختار مضمون معکوس مهتاب میگفت هرکسی پوشاک چیزها کنارش یگانه اجبار توابع حسادت دویست روشنی سردرد شاپور شناسه متنوع مدیری میدون وسیعی پذیری پراید پیامی پیتزا چشمام چطوره ژنتیک آهسته اصالت اقلیم انگور بگویم تدریج تسخیر تومور جوایز حدودی حیدری زیتون صلوات عثمان قیامت ماساژ مبانی مسایل ندیدم پوستی کبوتر کلارک کیوان گلزار اصحاب امامی امیری بتونن برچسب بزودی بلایی بمیره بودید بیفته تخیلی تشییع جملات درختی دیپلم سوزان قاسمی مساجد معارف منحرف میلان نوکیا پرسید کلامی گزیده آسیاب ارجاع استون افزون بزرگه بشریت بکنید تحسین تکذیب حیاتی خامنه داران رسالت روباه سانتی شرکتی غالبا فوریه قواعد لاتین مرطوب مشاغل موقعی نمیشم واکسن چارلی ارواح بشقاب تشریح خودمه دزدان ساعتی سرتون صمیمی عبادت متعهد محفظه مرادی مغرور منتقد نشستم نمودن هفتگی وزیری پیغام پیکان کالای کلسیم یکسال ارزشی ببیند بیاری تساوی سرزنش سیمان شایعه ضخامت فرزاد قبیله لااقل متشکل مرسدس معصوم نبودی نمیدم همدلی پروین آلفرد اقبال امثال اهدای بدجور بدونن بلندی بهنام بودنش بگیرن تراکم تضعیف تعلیم خزانه خوانی رسیدم رویال زمونه عالمه عضلات مثبتی نصیحت هرحال وجدان کارای آهنگی استیو اعطای افزود اموزش بخوری برایم بعداز تصفیه خرگوش دزفول سکانس شاهرخ عاملی عمارت فردوس مجلات مسافت میارم میفته همجنس ولتاژ کاغذی گشایش گفتیم آگوست اندوه تالاب جلوتر خونده دربار سئوال سیامک طبقات فرصتی لزوما نتونه نشونه کردها کشورش آرامی آسایش آلبرت ابلاغ اتخاذ اقلیت العمل امامت امداد انتها بادام ببرند بخونه بزنند بیروت تظاهر تولدش توکلی جنگلی خونین دریچه دستام دیابت صورتم عنایت غریبه معرکه موهات نشینی نیسان هربار همگان واحدی پاشنه پوتین پیامک کشنده آستان اتاقم باباش بخشید بهاره بویژه تایمز تمومه تنفسی جنایی جواهر خدایی دیزنی ذخایر رادار رنگین روسری سالشه شاملو صدایی عجیبه مجنون مسواک نابغه ناچار نجومی ندادن نهاده نیمکت پرهیز پروسه پیاپی اتریش اواسط اکبری اینتر بریده بلژیک بمیرم تجلیل تخصیص تطبیق توفیق جاسوس جنرال جهادی راسته رحیمی سپیده شدیدی فروند فهمید معدود معلول میداد نشوند همینو چراکه یادمه اخوان افشین ترمیم تصحیح حقایق ربوده رجایی رساله سلولی سکونت شدیدا صورتش ضربات ضربان طلبان عاشقش عمودی عواقب قدرتی مارول محلات ممتاز میمون نمیگم پارتی پارسا پهنای کاظمی آرشیو آستین آورند اخرین الملل امینی بنگاه تحقیر حجازی حراست حواسش راستا زنبور فیروز مداحی مصرفی مظلوم میرود نساجی نهفته نگاری پیشتر کیمیا ارایه ایفای بازهم برهان تحریر تهویه جوراب حفاری حواشی رویای سالمه شایدم مصداق معمار منشور منظره مکزیک میبره میبری نوسان نگاهش نگفتی هرگاه چالوس چمران کنارم کپسول ارقام اسهال بخورد بخورن بفرما بهونه بکنند بگردم تعالی تلاشی خطرات راحته رستمی زامبی سازند شریفی فقدان هفدهم چشماش کارون کمیاب کیفری آوردی استیل اسحاق اطلاق باقری باورش بذارن برسند بمونی تصاحب تقاطع تناسب جزایر درخشش دروغه رایان شلوغه مانتو منازل موانع موعود میرسد هموار وسوسه آموخت آوریل برهنه بروید تراشه تمومش تونست جمجمه جوابش خرابی دقیقی ریختن زمزمه سوختن سیمین شورشی قبوله مزبور مشتاق معانی موضعی میومد نرفتم نماند همونه گستره آسانی آمپول احاطه المثل براون برسید تاوان تبیین تخمین تسهیل تعویق توحید جرایم جلالی حاتمی شوهرم فاحشه لیاقت ماهان مسیری موردی میزنن ندهید نفرین نژادی نگرفت واریز پائین کناره اخطار اسپری اسکان بخاری بداند بهاری تریلر تنبیه تندرو جنجال دفاتر دهانه رئیسی روسای شانسی صابون عاشقم علایم فکرشو قرمزی معترض مقصود منقرض میانی نانسی هیولا پسرها چنگال کاریه کردنه کرونا گراند گمنام آسیای اتباع ارگان اطفال افسوس اوردم بسازم بودین بیفتد تعبیه تکثیر دربند درویش دعوای دورتر روشون ضمانت فرضیه قرائت مثنوی مجالس محوری مذاهب ناکام وزرای کدهای گردند آمدید ابهام اسپرم اصابت المان ببینن بزرگم بسازد بسازه بفهمی تابوت تحریف ترغیب حماسی سانحه شایان شریعت صلیبی عاشقت قیافه مستمر نفوذی هافبک والله وکالت پاهای کارتر کنارت آخوند ابداع بازده باغچه تقابل حرفها حشرات درهای روزبه زاگرس زدایی سعیدی عشایر عفونی فروغی مادام ملوان منعکس مکتوب نامید نرسید وایسا وجودم پاسخی پستان کروبی آثاری افشای انزلی بکشیم تندیس حماقت خبرها خوابی خوردی دانند دیدمش رهنما سیمرغ شمرده فروخت مانور مدیون مرسوم مسموم مشروط مصدوم مغلوب مهدوی هندسی وارده گرانی آپلود ارکان اسمیت اعماق امانت اکتیو اکسید اینست بزرگش بهایی بینیم جاوید دانید دهقان رامسر روشنه زنانی شامپو شرافت طارمی فدایی قرآنی لوبیا مرتفع مرخصی مزارع مقاطع ملودی منسوب منفعت مهریه مهمات نشدند نفرات نهمین هرروز کرایه آموزی اشراف اشکان اینان ببندم بمونن تبرئه تداخل تناقض جانبه جوانه خاتون خوابت خوابش دائما دلاور دهمین ساختم سادات سروده سریعا صومعه مابقی مبادا مسلسل منصرف منهتن موهام همونی پرنسس پوینت چکیده یادته یاسوج اذعان ارزون اقرار الکلی الیاف اندرو اوردن اورده باراک برسون بسیجی بنفشه توکیو دلیلش رزومه زنگنه شعبان شهیدی صداها فروهر قبولی لباسی لوگوی لپتاپ مارکس مجاری مدتها مرموز معنیش نمیره وقتها چاوشی کامنت کشیدم کفایت گمراه احراز اسکلت بازگو باکره بزاره بیکار تدارک تعزیه توانی توفان جلیلی خجسته دادید درنظر دلمون دوقلو رحمان صراحت فروید متاهل مرزها مصارف مطلبی مظنون مقبره منتها موهاش مکارم ناهید ناچیز وجودش وجودی گزینش آسیبی اجسام اعلان امیدی بلوند بپوشم تلفیق تماما حالات حضورش رئیسه عمیقی فیلیپ لوکاس متحمل مرجان مورفی نخوره نورمن هجدهم همانا اجساد اشباع اصولی اقشار باورت بدتره بدیهی بریدن بشکنه بکشند بیایم تزئین تطابق تعدیل دویدن فردای قناری مراکش مزدور مشکلش مقتول ملایم میکرو نمیرم هیچکی وکلای پورشه کمرنگ گردنم آدامس ارزشش البوم انصاف براین بزنین تبعیت تنهای تونید حبیبی خریدم خودرا دستمو دیدند رائفی سرانه سندرم سنسور فامیل فنجان مارکو معقول هدفون هلندی پدران پسورد کابین کاسته کشتند گمونم اجناس ادراک ارمنی اشرفی انصار بشنوه بینید ترکمن تعارف جسارت خدافظ دخترت درجات ستوده سپاهی شیفته فاطمی فریزر فشاری قوچان مدفوع معیشت مقوله مناظر منحنی نعمتی پارکر پرستش پولشو چادری کاملی ازدست انجیر بودنت تسویه تسکین تعمیم تمایز توانا تولدم جیسون خرابش خسروی دادنش دلتون دلشون دوسال سنتور سهامی سیاهی شرلوک شوخیه طالبی عقیلی مخارج مخازن مردمش مصادف مهراد موادی میاری نوزده نوشهر پانصد پژمان پیگیر کوفتی گفتنش گلهای گوارش یابند یکسری ارسطو افراط اقامه بشوند بصیرت بلوچی تشبیه جانور داخله درایو درضمن رفاهی سالته سلیمی شهامت شکوفه ضمیمه فواید مرضیه مشهدی مفصلی مقاصد میناب میکشم نسرین نشستی وسواس وکیلی پندار کاران کارول کاشته گلایه گودال آسوده آموزه آیدین اسپرت اشاعه بمیری تحکیم حیوون دیدید رفتنش رژیمی سایتی صدبار صورتت عارضه عسکری غذاها فرمون مابین مجانی محافل معشوق معینی منطبق منفرد مونرو میایم ناظری نهادی پشتون چقدره کرامت کشورم گفتید آذرخش ادویه اسکای اهانت بازوی باهنر بدهیم تصنیف تقلبی تقلیل ثانیا جادوی حرفای دخترک زننده شونده صدیقی فانوس فریبا مداری مشهود مفیدی مقامی منجمد میگیم نشونش نمیدی نکنین واضحه ولادت ویولن کارتن گیریم اقلام الیور ایثار اینتل باخبر بالکن برویم تجهیز خریده درامد رانده رسیدی زمانش سرسخت شفاهی شقایق شنیدی لوئیس لیزری مبلغی مجیدی مدفون مزایا مشمول معایب معتدل معطوف منزوی میزدم میگرن ندیدی نشدنی وثیقه پررنگ پلیسی گوشتی آیینه اذهان اغراق الرضا الفبا الموت برجای سازان ساواک سواره شجاعی صاحبش عاطفه عجایب مجامع مختلط مدرکی مراغه مستعد مشخصا مصباح مهناز میبرم نمیری نمیشی پاندا پناهی پوششی ژوئیه کشاند آرمین آمیزی ابرها ادکلن الحاق امیلی بزاری تمجید جوابت حرفات خواری دستکش روغنی شارژر صحرای قاهره مانکن مثابه مسوول مطبوع موکول نشوید همسری ویزای چشمای چونکه گفتنی یوسفی اجماع الحسن انزوا تریاک تصریح جنیفر جولای خدارو داعشی دستتو سرعتی عروقی عصاره فرشید فرعون مازاد متحول متوفی مثالی مجاور مصیبت مفقود میبرد میترا میرفت میشدم نباشی نگاهت پهپاد چنگیز گردنش گلابی گویای آباده آغشته آواره اجداد بشنوم بنادر تابعه تداعی تزیین تفرقه توازن تیلور جلویی جنگید جوادی حالمو دلالت راهرو رقبای روبات سردشت سهولت سوئیچ شبهای صفایی عبادی قطعیت لیستی محفوظ منعقد میدین نبینی نخواد هرجور پرشور پسوند پیکسل کتابش یاسین آتشین آدمکش ادوار ارتشی اصناف انجیل بایست بشمار بگذرد جرائم حاضره دادین دوخته رخداد زراعی سرسبز سفینه صرافی فضیلت مجاهد مشروع ملایر نمیگی ننداز نولان نگاره نگیرد نیامد نیاید نیومد وجودت پابلو پوریا چگالی کلاسی کنایه آقایی اتاقی اسیدی امینم بدنام بدنیا بشارت تصورش حرفاش خرچنگ دانشی راجرز زحمات سرحال سرمای سودان سیاهه سیروس طایفه عسگری قبولش مرداب مروری مستحق مضاعف ناجور نمادی نوازش نگفتن هرکول هواوی پاپوش کالری کدومش کناری گذشتن گلزنی گلچین گنجشک اخلال ازاین اوهوم بابای بلنده بهمنی بپرسی تسریع تعارض تعاون تمسخر جباری جدیدش جوابی خودشم داودی درصدد دقایق قادری لامصب متعجب محاله محبوس مطلقا منتسب ندهند نصیری نیایش هانتر واعظی والاس ولگرد کتیبه کوئین گذارد گرامر گزاره گوگوش آکورد ابطال استوک بافته بخرید جاتون جانان جدیدم جوابم خلیلی رفیعی سوییس صداشو صعودی عکسها فرشاد فقرات فوکوس مارکت مالیه مساعد معلمی ممسنی میکشی نبرده نشنال نظاره نلسون نوازی هویدا چوپان کردنت آبهای آلرژی اتلاف احمقی بنایی تعرفه جذابی حرفام دفعات دیرین زاهدی سنجاب شکاری مطلقه مفاصل مقدسی ناصری نباشن نخورد نمیدن نمیشد نگاهم پرتره پیدات گلدان آندره اسکیت اکتفا بستان بستند بشینم بیهوش تبصره تصدیق جاشون جنبشی حلزون خالقی ریالی سپردن شاهان شفیعی صاعقه ضعیفی طاعون مالکی ماژول متفکر محکمی مردمم مشتمل موفقی مکاتب میدید نمیشن همگام پرستی پیگرد کارشو کرانه کریمه گشنمه گیلکی یعقوب آهنین اسکله برحسب بردگی بشنوی تاجیک ترفند تلاشم جاییه خانمی داخلش درسال درونش دونده سانتا سفیدی سکینه شعبده شگفتی ضوابط غرامت غلامی مارسل مایلی محتمل محسنی مراتع مفتخر مقطعی موقتی میارن نتونم ندادی پاساژ کردنم کیانی کیروش اتیلن ادوات ادگار بیارن تبخیر تفلیس حالشو خاوری خدیجه خوشکل دلسوز دیرتر ذهنیت ستوان شستشو غریبی غفاری فلورا فواصل فکرشم قربون قسمتش قصیده قومیت لیتری لیندا متروی محراب محسوس مظفری منسجم نزولی نیستش هانیه وسائل پذیرد پرستو کویین اوستا ایزدی بدرود برونو بسازن بسنده بودنه تائید تبعات تجارب حائری حرفتو دالاس درونم زودرس شاعری شرکای شیطون علایق علیها فوران لاغری مثانه مردود موقتا نسبیت نوبخت پلیمر چرایی کتابت کشیدی گیلاس آفرید آنزیم ابوذر ارادت اسمتو اقسام اوقاف اولاد بابتش بپرسه تشریف دیدنش زرتشت سرایت سیسکو شفاعت عایشه عمیقا فراغت قراری لوگان متضاد متعال مجتهد محصور مصائب معابر معمای منتفی میثاق میکشن نمازی نکاتی ویزیت پارگی چمدان کلیات گریزی گناهی آرایه الفاظ اوصاف اینچی برایت بودنم ترابی تیشرت تیمور جدیده جهرمی حواله حیثیت خریدن خلخال دیدین رابین سبحان سوالم سیلاب سیلور شوهرت طریقه فتوای قلیان لباسش متوسل همسفر کاشمر کشمکش گذران گوگرد افسار الناس اوباش بهترم خاطرش خدمتی خندان خوارج رامبد رحمتی ستیزی سخنگو سراغش سرپوش شهناز شیرجه غنیمت قبایل مارتا مجذوب مریضی مظاهر نمیای هاروی کالبد گشوده استور استیک ایفون ببخشه ببنده بخارا بخونی بنظرت بوکان تاشون تجریش تلافی خالیه خودتی خورشت دهانی دهنتو دیویس روبان ساسان سرگرد سنجاق سپهری سیدنی شلوغی شوشتر صفویه طاووس فارست فلوید قلاده لوییس مافیا مجریه مجهول محتاج محتوی معراج مقتدر مقدسه منزله میخام نکشید ولشون ویسکی چاشنی کلیوی کنسرو کوفته گشایی یکمین آبروی آثارش آپولو اتاقک الانه اینده بردیم بشینی بقایی تجسمی تونیم جهنمی حسابش دستات دستاش دماغم دهخدا دونست دونفر رفتنت روزنه زراعت زنونه شناسم شکوفا صبوری طریقی فاستر فرزین مافوق مفاسد منبعی ویلای پریسا پمپاژ پولیس چرخشی گاندی گردنت گرونه ارابه افعال الیاس اونام اونکه اپدیت اینور باخته بخوبی بسپار بکنین تشنگی توشون جنگجو دانته دخترو دکستر سوغات شیپور صدمات لارنس لوایح لوزان مادون ماریو مانعی مشکلت میگید نارنج هافمن همتای ولیکن پاتوق اتاقش ارنست افتاب ببرین بشکند بمانی بیانی تقارن تقریب تماسی تمساح تورات جداول دفتری دلتنگ دیانا دینار روزای زکریا سراغت سرجاش سلامی سوارز شعرای صحابه صحبتی ظرافت عمامه قلابی ماریا مرلین میشید نرفتن نشونت هفتصد کرگدن کولاک گروهک آنتون آوازه ابلیس اینقد بارسا بخواه برتون بعضیا بفروش بوعلی تشابه تلاوت جسیکا حاضری حدیثی خرازی خورند رفاقت رفتنه رومئو ریاحی زبانه سابقش سراغم شهریه شکستم صادره عریان قافیه قضائی متاثر مجرای مخترع مدارا معتمد معیوب ملموس مندان نایاب نبردی نظافت نیمار همینم هویتی واقعن پاهاش کارات گردون آزاری اراذل ارامش ایلنا ایلیا بازیه بهشهر ثابتی جراحت خصومت خیالت دستای دستشو دیماه ربانی ردیاب روایی زیرین زیستن سرعتش غزالی فلافل متمدن مولتی میزند میگین نتونن نیوتن هارون همسان هیشکی وسترن پاهام پوستش کلاوس گردنه گوییم احقاق ادمین ازبین استیج القاب بادوم باطری باطنی بالله بمیرن بپوشه تبانی دانیم دستشه دلهره دنیوی راجبش رسولی رسوند رشیدی رفیقم زومیت زینتی ضیافت طاقچه فردین قرمزه قفقاز مائده محارم محکمه مردمو مرعشی میامی میخای میرین نشونم پیشوا چالشی کارلو کوثری آلیاژ بایدن بحساب بخریم بخونن بدترش برملا بعهده بفهمد بهادر بکشین تحولی تدفین ثانوی جرارد حریری حسابت حکاکی حکیمی خیاطی دلبری دورود دکتره ربیعی سوانح فعالی قدیما ماکان متصور متعصب مخدوش مدنظر مشیری مقرون منهدم نمایه نمیام پرداز پیرزن گوشزد یبوست یقینا یهویی آرومم ارایش استند الیوت اونهم اپرای بااین بارور ببخشد بهداد تالیف تفتیش توربو تولیت رایحه رگبار سرایی قنبری متولی مرغوب مضطرب مهدیه میشین نظیری نمیگه هلالی هوارد هولمز وریدی پاستا کارمن کثیفی کلاهک کلوچه کمتره گردیم گناهه آوران ازنظر افسون اللهی المال باختن باغات بخورش بدانم تاراج ترازو تنبلی حالتو حمیدی حیایی خانما دامان دلدار سوزنی سوسیس شارون صدایش طغیان عقربه علیهم عواطف قضایا لشکری مرثیه مسنجر موساد میبرن میرسم نامجو نباتی نگردد پریدن پوستم کاریش کثیری کسروی گذارم گروهش گسسته آدامز آزادش ابدیت الزام النور بداهه برائت بزارن بهائی تباهی ترانس تواضع حرفمو حنجره خدمتم خریدی خوانش خوشبو دانکن دزدها دستها دستکم رضوان روسها ریگان سدهای سروان سواله سوهان شلدون شیلات عالمی مادره متخلف مردمه مغایر میرسی نزنید هارپر هوازی وخامت پونصد کشورت کفتار کلیشه گلوکز یزدان ایلان بدشون بمیرد خطیبی خمیده دانیل دبیری درازی درنده دیدنت زانوی سرشان سهیلا سوختی سودای شرارت شمایل شمردن عدنان غواصی فرجام قناعت لقمان لیونل مرتبا منسوخ موهبت مژگان میخاد میزدی ناموس نتوان نجاتم نموند همانی چندلر کاراش کشمیر گویان آذوقه ایسوس باختم باروت ببندی برنجی جلوشو جولان جویای حمیرا خطایی دزدید دماغش دیونه راکون زارعی سازها سبلان سمیعی شازده شهابی ضرایب عتیقه فحاشی مارها ماقبل مردند ملعون منفعل مکعبی نواری واترز وایبر وهابی پریود چمدون چیزیو کابلی کارتی کلاری گلبرگ یاخته آرزوم آسونه اخلاص استاپ استفن باختر بدرقه بشورم بندگی بینند تانکر تسبیح تمدنی تیرگی خاطرم خربزه دشمنت زرافه سامرا سفالی سوپاپ سیطره طاهره عزیمت فروتن فضولی فلانی فیلمش قشنگم قیمتش لزومی متاسف متریک متفرق محشره مخلوق مشایی منزلت موعظه ناخدا نادان نجابت نهادن نیابت هلاکت ویلچر پدرام پمپئو پوستت کتابم کردنی کلونی گاردن گفتین گمرکی آتلیه آنوقت آوریم اسراف اشیای اعتنا الارض امرار اوردی باندی باوری بلندش بیسیم ترکان تطهیر تلقین حقارت خشنود دردها دروغی درونت دلخور دیدمت راندن ساختی سرتیپ سوییچ علیکم لباسم مترقی مثبته مشغله منهای ناتنی ناقوس نتونی ندونه نسبتی نمرات نوادا هایده هرسال هلمند همدست همزاد همسرت هنگفت پیامد چاپگر کامله کروات کمالی گرانش آشنای آیلتس اذیتت الملک اموری بانمک برآمد بریزم بسوزه بیابد بیداد تفصیل خوبیم دلاره دلسرد دونید دیگرش ریحان سابقا سورنا طاغوت طومار عتبات قارچی متصدی مفاخر منگنز موندی میرسن نمرده نوردی نگرشی نینوا هوامو وراثت وقاحت پارسه کافکا کلارا کوپتر گردشی گیرید آرایی آرومه آزرده آمیزش آنجلا آورید احسنت اروند الانش النبی اکسیر ببرمت برنمی بنویس تابان تصوری جدیدا جوانب حاصله خوندی داکتر درخور دعاوی دهلوی ریشتر سروری سفیده سمیرم شمارا صیادی غریزه فروکش مناسک موزون نذاشت نشدیم نینجا والای وساطت وکتور چارتر کاپشن کبیره کردار آیینی اسکنر انزال اوزون بلوری تبلور ترومن تکفیر جناحی حقانی درختا دلفین دمنوش راموس رفتنم روباز ریختم ستونی شریان شناسد شیطنت عبوری ماموت مبهوت مسجدی مهشید میرید میسون نفیسه نیرنگ نیشکر پائول پالمر پسرای پلکان کاشکی کونتو گمانه گناوه یکسره الکسی اهرام تشعشع توالی توییت جیکوب دعوتم دورگه راستم رایتل رومان سارتر سالمی سوئیت شاپرک غضروف غفوری قدرتش لطیفی نظرها نویسد هارلی هواست پروری پرینت پولتو پولمو پیشکش چرچیل چغندر کارام گرافی یاقوت آئودی آبگرم اربیل اسممو القدس اللهم الوند اندیش باتلر باروز بهشته تجمیع ترفیع تشویش تعظیم توران تونین حسابم حضانت حوضچه خزنده داراب دهنشو دوختن دونیم دکترم رختکن رودان روندی زیدان سقراط سلاحی سمپاد سمیرا سوالت شهرضا عادات فلاحی فواره ققنوس لطیفه لکسوس مازنی مشکله مفعول ملارد میهنی میکشد نفتکش نفهمه هرچیز هکتور هیئتی چاقوی کدومه کشوره کوکتل گاوها گرداب گوارا یونجه آنطور ارضای اسپیس اسکاچ القای الناز الهدی بدارد برکات بسرعت تایلر ترخیص تمثیل تمکین جامعی جوهری خیرین دستمه دهانش دویچه دیلیت رائول رمانی ساینس شانسم شاهدی شراکت شکستی طهران فراست فسیلی قالبی قذافی قشنگن قطرات قویتر ماهور مایلز مربعی منافذ منفور موریس میشدن نکسوس پلیسه پنهون پوشان پویان کارتو کتابه کرکوک گریخت گشتند گمانم گیران یکدست آلارم احمقا اسرای اشتها اعیان امانی بردنش بروکس بودمش تحملش جمالی خلفای خوایم دشنام دکلمه رامون رسایی رونده سرخود سفرها سیراب شراره شروعش شعرها فاتحه فسفات فلاکت فنجون لورنس ماهها معابد مورتی نبودش نقاطی نوشتی ولایی پائیز پورنو چیزیم کارمو کنراد گروسی گلدون گوشیت یجوری آمرزش ارزشه بمبئی بوسنی بولتن جداره جلیقه جولیا حرفشو خوابن خونگی خیلیا دماغه ردپای زبونم سازیم ستمگر سندرز سیبری سیمون شیرها ضایعه فضاها قرارم قمیشی لطافت مثلثی محتاط مداوا مشکلم معجون ملکوت ملیسا نامرد نکوهش نیافت هیاهو وفایی چراغی چپاول کاپور کجاها گاراژ گذشتم گزاری گوشیم آهنگر آویشن احمقه ارژنگ اسانس اعاده افکند اونچه اینرو بافتی بالون بغلان تورمی جنینی دلگرم دمایی دیدگی رویان زوجین سرزده سرکشی سوسول شناگر طریقت علوفه عنصری فقهای قلدری محجبه مضحکه مقدور نبینم نشویم نویسم هرانا پورتر پیکار چشمها کتابا گتوند گوریل یدونه ازسوی اشراق افتند النصر ایجاب باربی بربری بهمین بکارت بگونه تراست تلاقی تناسخ حوزوی خطاها دالان درایت دستخط دعایی دودکش دیکته روبرت عادیه فتاحی فجایع قافله قرینه محجوب محرکه مرحمت مندرج منصفه میدهم نخاعی نفیسی هراسی هواتو ویستا پرسشی پریده پژواک کهربا گرانت گردنی آوازی اجابت اسفنج امارت انعام اورست بارنز بازان ببندد براثر برگها بمانم بویکا تراشی جراید جوانا جوونه حاضرن حافظی دسیسه دیسکو زدودن ستاری سحابی سرتان سنبله سیلوا شخصیه صحیحی فارکس فرارو فرگشت لباسا لرزان ماسال مربای مقبول مقننه ممتنع مناره مچکرم ناامن نادیا نخورم نشیند نمیان هجومی پارکی پرخطر پیدام کلانی گردهم اتاقت ادوبی اشباح انگلی اولیا ایوبی بدبین بسازی بشنود بلغور بناها بورسی بگذرم بگردی تجمعی تفکری توتون ثباتی حیران خزایی رنجبر رهگذر سرریز سلاخی شعاری شورلت صحیفه عابدی عرفات فولکس قرنیه قریشی لزبین لوئیز لوتوس مبتدی محتشم معنیه ممیزی منتظم میاید نداند همونم پاتون پیکره کدخدا کلاله آمدیم اطهار انوری بافتن بالاش ببرمش برندی بموقع بیایی تانگو تهرون توتال خبرای خواین دایمی درآید دوماه ربودن رنگها ضعیفه طراوت فرناز قبلنا قنادی مخملی مروان ممالک مناصب موثره مولای مکتبی نامند نجاری نعناع نوشین همرنگ پربار پروان پرچمی کلافه کومار گلبول آدولف آهنگه آوینی آیکون ابنیه اذیتم اسمون اولاف بالین برآید بریزد بشنون بیزار تفاله تنهاش تنیده تکریم تیتان جداست حراجی حصاری دادنه دلتان سهیلی فرزان فهیمه قائلم قلبمو ماهگی مریضه نخواه نشیمن نمودم نویسه هرکار هشتصد وثوقی پاشون پرشیا پستال پلازا پوران کارتل کاهشی کبابی کشتیش کمانی گرگها آریان آزادم احمقن اشرار ببخشم ببندن بخندم بپوشی بیوتی تکانی جمیله جویدن حسودی حضرات خندید دارما دبلیو دلیری دلیله راحتم رفقای رقیبی روپوش سلماس سنگها ضیایی علاقم مستحب مضرات مقنعه مولفه نسترن نظرتو هوآوی هکرها والری پذیرا پورتو پوشید کبریت کتمان کلاسه کووید یافتم آرکید افخمی الشیخ اندرز اهورا بترسی برروی بچرخه بگرده تذکره تقطیر تلاطم تلمبه تندتر جدیدت جوونی جویان داماش درازه دلشان راهبه راهشو رومون زهکشی سختیه سرآمد سرگئی سوفیا شلوغش عواید قشنگش مترسک مردای ناسزا نذارم هردوی واحده واردش واضحی واهمه پالتو پژوهی پیچید چیزیش کارته کاملش کبودی کنعان کوچکش کیوسک گودرز گویید آبدار آغازی آنجلو ارعاب استیت افترا باربر بامبو بخرند بهمئی بیخود تراپی ترحیم تعمیق تعهدی جوریه جونور حقوقم دارسی دلچسب دوتاش رودکی ریاضت سابقم ساناز سجاده سرعته شکافی شکلیه طبابت فرسنگ فهمند قائدی قونیه مارسی مانگا متروک مجردی مغزها ملیون ندهیم نرفتی نشاند نوایی پاشید پرشین کنتور کوردی یمانی احمقم ادریس افسری بادها بترسن براوو بستکی بضاعت بیجار تبیان ترسید تفهیم توئیت تیراژ جیرفت خرخره خفقان درطول رابعه روپیه زیمنس سربند سردتر سنایی سوارش سپهبد شهداد شکوهی شینگن صدیقه صیانت ظاهرش علاقت غارها فائزه فیگور قلمبه مارال مارتی متذکر مرغان مستبد میزدن همونا وبگاه چوگان کویری یاسمن یاوری آنگلا آهنگو آگاتا ازادی ازبکی اکراه بامیه بشینه تریسی تریلی تقدیس تنبور ثروتی جرالد جهانه جوشان درامز درمون دلالی دلفان ذائقه راجبه راهها رفیقت رفیقی روبین روتین روسپی زبانش زبونش سعیده سفرای شازند شاهدش شاکری شلخته شهروز صدامو غذاست فاضلی فعاله قوامی مبتذل متراژ متورم مردمک مطیعی نایین نگذار هموطن هوائی وقتمو پرهام پلانک کارلا کتابو کربنی کروگر کلاژن کهنوج کهولت کیونگ گلدار یاشار آزارم اجراش اسکول اشعری اعیاد اغفال الکسا انبیا بابلی بازها باکری ببخشی بترسه بخشند بردیا تعمید تقبیح توسلی جوونا حساسم دارمش دماغت رایدر زدگان سوروس صابری ظریفی فشارش قرابت متقلب مصلای ملامت منقبض میشده ندونم ندیدن هایپر هرطور هوندا وبرای چریکی چشاتو کاسبی کاستن کراچی کلاهی یوجین آمینه اخاذی امنای ایهام ایگور ببوسم بدخیم برنزه بریزه بهناز بهنوش بپرسن بکشمش جلومو حساسه خطاطی دایان درخته دلائل دیدنم راضیه رودسر رییسه ساکته سوالو سپنتا شهرری قرقره مبالغ منیجر میشدی نذاره نوساز هاردی هرمان هولدن پذیره پولاد کاووس کسالت کفپوش کوبید گشتیم گناهم یابیم ییلاق آیرون اراکی اوزان اگزوز ایستا بدیعی بزرگت بعدتر بوتیک بگردن تلاشش حساسی خیالم دارمت دارها دوستا دوسته راهور رودهن ریختی زیسته سشوار سونیک سیارک سیلیس صارمی صداتو صلابت طهارت عصیان فریده مبتکر متشکر مشروح معالج مقارن ناگاه نبیند نخوام نیازه همونو هوانگ ودیعه وضعشه پروتز پستون کاستی کفاره گریان گستاخ اخروی ارزها اریکا اسامه استلا افشان التون املاح اهنگی بازپس بالشت برطبق توانش حاکمه خرافه خودسر ددپول درستو دریاب دیزلی رامسس رعیتی روشنش ساروج سرودن سیاحت صحافی فرداش فزونی فوریت قاتلی قدوسی قرنها لاجرم لوییز متدین مقعدی منیژه موثری نظرمو هرنوع هنجار کاستا کدورت کردمش کردنو گشاده گودمن گورکن آبریز ابروی اصطبل اعظمی العدل الهیه امراض اموات انوشه بزنمش بلاها تزلزل توچال جامون جهنمه حالیش دادنت داوید دونین رادان رایلی ریلکس زبونت زرگری زنیکه سزایی سلایق سمانه سینوس شبهات شروین صداست فقیری فوربس قارون قیاسی لعنتت مخمصه مطمعن ملازم ملکان مینای ناتان نبردم نجاتش نجاتی نخاله نقدها نمردن نگذشت ورودش وغیره ولمون پرتال پرسند کامبت کرافت کنارک کنندس آنسوی استین اصغری اعجاز انظار بازکن بلوکه بندها تناوب توسان تکوین حضرتی خالصه خرمای خروپف خلاصی خورخه درازا دویدم رحمتش زحمتی سجادی سرخرگ سیاتل شانست شنگول ضربتی قاصدک لبریز ماحصل مانیا مایلم محاسن ملتها منبری منقول موقعه مکرون میاین ناشتا ناقلا نخوای نماها نوینی نیفتد نیکول همستر هیراد واگیر ورزید وینتر کتونی اردنی اسمان افیون العمر باتوم بالام بدتری براگا تراوش تکاپو جاشوا جنگند جهالت جهنده خشخاش رفتید رفتین زلیخا زندون ساعتش سانتر سانچز سخاوت سوران سونیا سپردم سگهای شوفاژ شوهری شیلنگ صباحی صدوقی ضربدر قائمی قاموس قدامی قدمتی قلبتو مارکز محاکم مریخی مستدل معوقه ملیتی ملیکا مهستی موقعش مکررا میخرم نروژی وارنر چونان کمدین آئینی آدمیت املای امیال اوائل برشته برشون بریدی بگویی تابعی ترسند ترنجی تمیزی تکاور تکشون حرکتش خدمتش خوبین داریو دعوتت دمیده دهدشت دیانت رئیسم راستت رشادت روبیک روحان ریزان زوریخ سراپا سرداب سوسکه سکویی سینگل شافعی شگرفی صریحا صوفیه فشردن فوربز قابلی قراضه لازمم ماژیک متضرر مشکلو منافق مهمیه میابد نزنیم نمیگن وبستر وقتیه پرتوی پرگار پنکیک پولاک چشونه کالین کاپوت کاکلی کشتیم گرگور گورخر آدینه آسونی افراز الوده الینا انوار اودسا اگوست بارزی بریزی بنتون بهنود تحمله تفویض تلخیص تودیع خاخام خاطرت خلافی خوبان خوریم درپوش درکار دهنمو دونات رباعی ربایی روتور سوالا شبکیه شماله شهرکی شولتز شوهره طلوعی غربال غریزی قبولت قدرته لامار لومیا مارین مالمو ماندم معاند مغربی مقیمی ننگین نیکان واستا وردار پاملا پرکار پلیدی پولها پیاله کادوی کرکره کوشان گازها گشودن یراحی آدماش آیاتی باربد باطله بهترن بوئین بوسید تراکت تمنای جوکار حبابی حدادی حضورت حقوقش خطابه دشمنه راهول ریموت سوییت شروعی عاشیق غضنفر فروشه فریدا متعفن مرجعی مزاری مقداد میشوم ناظمی ناپاک ناکجا نخودی نظران هزارو پدرها پیران کارما کنترا کورین کوششی کوشکی گشنیز یوحنا آبستن آرومی آنابل ابیات استوا استیم اشتری افروز اوانس باختی بازدم ببازه بحالت بدجنس بلقیس بهمان بپرسد بیاتی بیشاپ بیفتی جوردن حلقوی خزعلی خیلیم دادرس داربی دنیرو دوشون دوطرف سربار سرسره سرمشق شارما شاهده شتافت عذابم قلبها لازمش لیدیا ماییم مبادی مخربی مدونا مردیم مرصاد مقصدی منزجر منزلش مهراب موحدی نخواب وحالا ویبره پامون کارور کدومو کلیبر گردوی گنبدی آتوسا آنانی آپاچی آیزاک اشتون اقساط امشبو اولسن بباره برودی بزرگا بشکنم بوتان بودکه بپوشن تزکیه تهذیب جاسپر جولین حجابی حرکته خاویر خمیری خوبند خوران دادگر درعوض دعوتش دلمان دهلیز رایزن رهایش روتوش روتون ستادی سرابی سرفیس سنوات شاخصه شاداب طوایف فرودو فورمن قایقی لجباز مایعی مخروط نازکی نیمرخ هرقدر هواکش وایسی وزرات پاسور پدرشو کازان کلیدر کیایی اجرام اروین اصلیش اعصار الوار انفال اهمال اوووه ببوسه بتمرگ بجنگد بجنگم بستیم بشویم بنابه بوریس بکنمش بیدگل بیورن تایگا تخمیر تعجبی تنگنا تورها توسکا توکار جنسیس خوانم دمیدن دنریس دولتش دکارت ردبول رونقی زندست زهرای سایبر سریعی شادتر شکیبا طلائی طلاست عاشقه فندقی قائله قداست ملیحه مهیار موآنا مورده مچاله میکده ناخوش نادون نجاست نیکون هدایا واقعآ والده وستون ولنجک چطورن چیتگر کجارو کندتر کوشید یونسی آوایی استرن اسموک اقوال العرب بترسم بشوید بقراط بلبلی بوران تانوس تحلیف ترکها تونند تونیک جگوار خیرات درجهت درصده درومد دنیام روزیه زیادم سالنی ساچمه سودجو شمارم صحبتش فایلی قبادی مباشر مسیرش معدوم ممفیس منفیه منوال منگنه میآید میرند نشدید نوبتی پدرسگ پلاکت کارند کبیسه کلاسم کوالا گدایی گوهری یوتوب یکماه آشوری آمیزه ارادی ارمیا اسبان استری البسه اورول ایادی بادیه بازمی بطوری بیهقی تلاشت جوناس حوصلم خصیصه دانای درهمه راهزن روشنک ریزند سرسام سکوها شلمچه شکیرا عطایی فالون فالکن لشگری لنجان مادرا متضمن مشکین منادی منظمی میبود نتورک نزاری نمونی نواقص هربرت هرکجا کمینه کندال کنشگر کوران یکایک آخرشم آرگوس آپریل اترنت ادمای ازغدی افلاک اوغلو اپتیک اکیدا ایکاش ببینش بروجن برونی تورین خیالش رقاصه ساختش سلتیک سیسیل شبتون شرکته شریفه شعبون شهودی عطاری عوضیا عکسای عیاری فردید فغانی فهمیم فیدبک قبرها قصاید قلندر ماورا مثقال مخزنی منقضی مونته ندوشن نسوان نقصان نیابد هشیار همگرا هیجده پالاس پاکان پیکرش چوسان کانتر کدیور کلیپی کنگان گلدمن گوشته گوگول آئینه آغوشت اتوکد اولشه اونیه بخنده بدزده بندند تخمام تلنگر تورکی جنگها حقوقت خانمه خرسند خواید دافعه دانان دولته راندا رفتگی ریسکی سرمست طفلان طلبید عیادت عینکی عینیت فیونا لاهور لوستر لیریک مبعوث مجرده مسخرس ملتهب مکنده نابجا نخوری ندامت نظرشو نفهمم هارلم واردم واگنر ورنون وکیلم پسرام پودری چشایی چمبرز کاریم کاریو کنکاش گریست گشنگی گندمی گهگاه آغوشم آلوچه ازکجا اسلون اسلیم اسمشم اسنیک اسپور افطار العین المدن الویت اماره اوحدی ببرها برندا بکارم بیزنس تعجبم تعریق تفریط تفریق تمییز تکریت جدولی جزایی حقشون داداچ داعیه راهبر راکتی ساعتم سرجات سرخوش شاخصی شرابی شعائر عوالم غمناک قشنگت لینکی مایوس متکلم مجوزی محزون مرگته مغزتو میگشت نصیبم هنرها هیونگ چنینی کارتم کرتیس کنسلش یادها آلوین ابطحی احشام اذیتش ارمان اسپند الفتح اوناس اونان بارکد بالاس براند بعدیش بلاست تزویر تقریر تهییج تولدی ثالثا جیمیل حصیری حلوای خانمم خنجری درسطح دونند سادست سنگدل سیکلت شمشاد صولتی عاقلی فرانس فرستد فضائل قبلیم قلقلک قمقمه لایکا مارون مالتی مالون مانوس متشخص منقار ناخون ناروا نواخت نورون پختگی چاقال چرخان چلچله چندصد آتیلا آستون آندرس اسپید اعجاب الشتر انقضا اهرمی اونقد بازیا بدانی بندان بهتان بهشان بهلول بوندس بگفته بیاور بیطرف تعجیل جونمو حجامت حمیده خلدون دانلد دفترش دلگیر دیمین رفلکس روشها ستیزه سوادی صدمین عایدی عربها فقیهی قساوت ماکرو مدرسی مسلمه معلمه معیری منشعب مهجور مهلکه میخره نازلی نراقی نهائی هاربر هامان وسایر ولوله پنجاب پکتیا پیرهن چقدرم کاشتن کمپبل کمیسر کوچکم گزینی گلنار آدمیه آنروز ابرار ادعیه ارثیه افساد اودین بازیم بایدم بجنگی برقصم بغرنج بلندت بکاهد تاتار تفاضل تمامش توبیخ تورنت حالام خاشاک دردست دلهای دهاتی دکلره رسوبی زنبیل سرمان سقیفه شماهم شهرتش شیرده فوائد قدیری لجاجت محرمی مدنیت مصراع منبسط منعطف منقطع نمایم هیاتی وانیل وایسم وفروش ویدال گرمتر گلگون گوردن یساری آرزوت آنلاک آویخت اتکای ازسال ازطرف ازهمه الویس انشای ایستد باستر برندن بودمت بچمون بیسیک تطمیع تیمیه جالبش جاهلی حکمیت خروار دوتای دژاگه دیتای دیدیش روپرت زبانم زبونی سنگال سکتور سیلین سیندی شربتی شمردم شنوید شکافت صنوبر ضدحال طبرسی طرقبه غرورم فشفشه قابوس قواره لباسه متجلی متحیر محشور مدارج مسخرم مقاوت منزلی منظوم مکیدن نامبر نبرید نشانم نمردم نمودی نوابی واصله واندا چراغا چرخید کافور کاملن کلاین کیشوت گذاره آئورت آبرنگ آرتین آمینو ادمها البیت الحکم باوره بجنگن برنزی بشناس بکنمت تنشون تنفیذ تکانه تیاگو خلافش خواصی خونتو دیگست ذهنتو رباتی زنهای سوتین سوختم شبگرد طویله غنائم فاروج فریمن فلیکس قندوز لوتار لوهان متبرک معلمم مغفول موسیو نایجل نشناس نواده هردوش هزارم چیزیت کرسنت کشتنش کفالت کلوین کمپوت گلوتن یارای آرومت آژاکس ابایی افرین الشمس اناری اندرس بازتر براکت برحذر بردمش برقصن بلوکی تحدید تحرکی ترقوه تنهات توجهم جابری جنیدی حرومی حسابه خدامه داپلر دربست دربین دوایت دوریس ذهنمو ذکاوت رسانا رفرنس رومرو سازید سکسکه سیلوی شقاوت شیران عمرمو غزاله فاخته فلینت قطاری قهقهه لائوس لباست مادها مسکوت مسیحا مغنیه مقتدی مولود میشند نزنین نقاهت هاسکی هانری واجبه وینیل پریدم چتونه کوئری کونته گدازه یانکی یچیزی آفرود اسپات اصوات اقناع الحجه بزبان بشوره بیفتم تسامح تیرها جوهره حاکمی حرمتی حلبچه دشمنش ذاکری ذهنمه راگبی زیرآب زیرکی سختتر سعیمو شارژش شرائط ضابطه غیابی فضایل فولدر ماژور مبهمی متشنج مجردم محفلی مردنش معصیت مفتون مکانش مکران ناقصه نخوان نخونی نسیمی نظایر نگاشت نگیری نیکلا هرندی هلیوم هموند پادتن پایور چیستی کلثوم گلاره گلرنگ یاحقی یکنفر آبراه ابولا اتساع اطفای الاصل الحمد الذین امپول انگلس باعثش بانکو بلاغت بندرت بکهام بیراه ترونز تسلسل حالته خادمی خرافی خماری درامر دریبل دشمنم راضیم رنجور روانم ریواس رییسی زیادن شهرتی صحبتم علاقش عمویش غرورت فاروق فاضله فردیس فریضه فلاسک فلاپی فوتون فیتنس لامرد مارتل متوکل مدتیه مسرور مفتاح ملحفه مموری منافی نزدیم نصرتی نعیمی نمیرن نوآور نوشید نیازش هایکو هنرجو هنوزه وقتشو ومردم پاهات پاکدل پرفکت پیرتر کثیفه کلینی کمرون کیبرد یکاری آزارت ازمیر اسمها اشمیت الطاف الیوم اوامر اورنگ اونشب برخیز برسان برسین بیارش تابشی تپنده تکبیر تکزاس جنگیم جیران حالتش حصارک خازنی خرخون خلاصش دراما درباب دلخوش دمشون دواین سامرز ساکشن سردمه سرعین سماور شائبه شاملش شمرون صفاتی صفاری صورته ظاهرم عیاشی غیاثی لوران ماتیس مارگو مسحور معطلی مقتضی ملینا مومنی مکرمه نفرست نوذری هرالد هویزه وارنا والان وایسه وسطای وسعتی پابند پارکت پرویی کاتلر کاستر کانتی کلویی کلینت کودوم کوزوو کونده آبانی آقاهه آنونس آهنگش آیریس ارزشت استاک الآنم بازیش باشمش بخودت بخونش برزگر بسامد بلندم بنسون بهرنگ بولاک تبخال تسمیه توهمه جستار درددل درشهر دعوام دهانت دیلان راحتر رولند رولکس رگهای زمانم ساعدی شبستر شفافی شنوند صادقه طلاها عصرها علومی غوغای فاوست فرستم فیلمه قرائن قیافت لغمان مارکی مرتجع مزیتی مشایخ مصلوب مطرود معزول مینسک نبردن هاوکس هایدی هتریک وینگر پرایس چوبین کشویی کونمو کوهها گارنر گچبری آغوشش آلفای ازونا اسمال اسیری امشبه ایسگا بدزدن بدنشو برخود بردلی برهوت بلاغی تاندر تایگر تروما تلفنم تونلی توهمی جمادی جولیت دربان درصدش دزدای دعاها دهانم دکوری رازها ردیفه رغبتی زاپاس سرسری سرعتم سوریا سومان سیفون شهیار طوریه عالیم عامری فایزر فردیت قصابی مجازه مرهون مستور مفروض مقامش مقصره منسون مورخه موصوف مکسول نگشته پسرشو کبالت کردان گریوز گفتنت گلوری یوهان آرجون اجنبی اخیرش اسقاط اسلوب اصلیه اغماض الحاد الیزا اندود بارنی بخندی بردید بسوزد بهترش بوفون توروس حضورم داریا دیکنز رجائی رزاقی رکابی زائری زانوش زرنگی زوایا سپاری شانون شمایی شکوری طرفیم عفرین غائله فیضیه قسمته قنداق قولنج مخاطی مگنوم میکسر نقاره نقایص نوپای نیکوس همسطح همینا هیئات واردا واریس پنجمی پویای پیمود چابکی کلکته کوروس گوشات گوشیش آرگون آزارش اسالم اشپزی افضلی افکنی النگو اولشم باشما بلامی بچرخد تخصصش تضییع توقعی جوابه حالیت حرفیه حکمتی دالبی دامون دربخش دودول دوضرب دچارش دکترش راحله سرودی سلامه شکستش عداوت عکسشو فاحشی فارگو فرفره فروشش فیکشن لرزید لمبرت لواشک لوپوس مردمت مسترز مسلکی مشامم مطمین مفتول ملافه ملتزم مهریز ناندا نزنند نقاله نگوید نگیره هیوگو والار وجاهت پوگبا پیونگ چکامه کسشعر کلنگی گئورگ یوشیج یکیشو آبجوی آرزوش آیلند ارازل اربعه اشکار اقتدا الاغی امیدم بارید ببنید بدستش براری براهه بزمجه بندپی تخلخل خودمی درعین دوریت دوسوم دیدیه دیمون ردیفی رستاک ساعتو ساندی سانسا سبزها سوزاک سولوی سونار سیبیل سینای شرکتش شرکتم شکیلا عافیت عساکر غزنوی فجیعی فسقلی فشاره فناست قندیل لانچر لیکرز ماهرو محارب مسیله مشتعل مطرحه مناقب مورگن میران نادره نجران نزاکت نشنوم نهانی نیترو نیفته هابیل هادسن هالتر هرجای همرات همینی هیچیک ودیگر پرایم پرشده پنیری پورنگ پوندی چکاره کارمه کافری کتانی کرانچ کسیکه کلرید کوارک کولون آروین آمدنش الملی بازجو بترکه بجنگه براده برقصه برنان بورلی بیوفت تصنعی حسینه خورید دیوتی رانتی زبانت سمندر شبونه شتران شیردل عطارد عمرتو عملیه عنبیه غرایز فاسده قبولم قشلاق قیافش لاسلو ماهری متعرض مخدره مدلین مریضم معترف مقطوع ملتفت همهمه هیهات وسیما چرتکه چیپست کلایو کمپرس کنیسه کوبین کولیس کیستی گرافن یونیت آجرها آدرسی آماره آمانو آهنگم آکنده استات اسمشه اسپین الوان اورنج ایزاک بخندن بدترم بقدری بلاگر بلدند بپاشه تصورم تلفظش تمیمی تکونش ثابته ثروتش جراتش جونشو حجتیه خریدش داریش درودی دستته دمتون راهیه رندوم روناک رویتر زندیه زیادش سرهای سرورم سلولز سلوکی سیاری شعاعی شعبات صدایم عقوبت علائق عوضیه فلوجه فولیک فیلمو قیامی مبهمه محبتی مردنم مصروف مفیده موسیر مکانه میروم میکاپ نصفشو همیار همینک هوراس وبعدش وقتتو ویکند پرهای کارین کانیه کشوند کولین گرمکن گروور اشکذر الاهی الحال ایلتس بدردت بذارش بسطام بعیده بپذیر بگذری بگرام تربچه تربیه تلطیف حریفش خبرشو خطاست خونمو درخشد دعواش رقیبش رندال زدوده سایرس سماجت سویفت شانسه شلتون شکوند ظواهر عبدلی عطوفت فرقان فشارم فکرکن لبهام مجعول مرندی ملالی ملایی منفصل منقلب موران موکلش میپره نانوا نذاری نفریم نوکری نگیرم نیوشا هابیت هاکان هجران پاوان پولام چیانگ کاریت کریکت کلاسش کلاهش کومله آبعلی آغاسی ازشما اعانه المنت اوپال اگاهی بمعنی بنوشه بهشتم بومهن تالشی تخمات تشکلی تفنگی تمامه جاکوب جهانم خردکن درشتی درشکه رفتنی زخمها سالمم سایتم سکسیه سیگما صدقات فسایی قزاقی لاتکس لامسه متمول مجرمه مرمری مسکین منطقا موتیف موشها موهوم نادال ندونی نپتون نگردم همنوع هورنی واندر ورونا پدرته پرخاش پزشکم چراغو کارلی کاستل کاسیو کالور کانکس کبیری کذایی کراون کشاکش گوشتش آبگیر آخرسر آخریش آرورا آمران اصلیت اعمار الباب انحنا اولیش بازشو بافقی ببارد بدذات برایس بریدم بزمان بندیم بکستر تهامی تواین جاجرم حناچی دوروز دولتت رایجی روهان ساحره ساوجی سلامم سنجید سیادت شاهرگ صیقلی عمانی فاولر فدائی فلفلی فهیمی لیفان مارلو مرعوب موثقی ناخود ندانم نظیره نمرود هانسن وتنها پسرفت پیتون کوشنر کویتی گلدهی گوترش یتیمی یکروز".split(' ')));
+  const known = s => DICT.has(s);
+  return { WORDS, ORDER, LETTERS, norm, valid, known, dayNum, answerFor, evaluate };
+})();
+if (typeof module !== 'undefined') module.exports = WORDLE_CORE;
+</script>
+
+<script id="wordleui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const C = WORDLE_CORE, KEY = 'wordle-fa-v1', ROWS = 6;
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const view = $('wordleView');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- ذخیره‌سازی ---------- */
+  let store = { day: '', guesses: [], done: false, win: false, stats: { played: 0, wins: 0, streak: 0, max: 0, lastWin: 0, dist: [0, 0, 0, 0, 0, 0] } };
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === 'object') {
+      store.day = typeof s.day === 'string' ? s.day : '';
+      store.guesses = Array.isArray(s.guesses) ? s.guesses.filter(x => typeof x === 'string') : [];
+      store.done = !!s.done; store.win = !!s.win;
+      if (s.stats && Array.isArray(s.stats.dist) && s.stats.dist.length === 6) store.stats = Object.assign(store.stats, s.stats);
+    }
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+  function tehranToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { const d = new Date(Date.now() + 12600000); return d.toISOString().slice(0, 10); }
+  }
+  const msToMidnight = () => 86400000 - ((Date.now() + 12600000) % 86400000);
+  function jalali() {
+    try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); }
+    catch (e) { return ''; }
+  }
+
+  /* ---------- وضعیت بازی ---------- */
+  const mode = () => SET.get('wordle.mode');
+  let today = '', num = 0, answer = '', guesses = [], cur = '', done = false, win = false, busy = false, toastT = 0;
+  const keyState = {};
+
+  function resetPractice() {
+    const a = C.WORDS[Math.floor(Math.random() * C.WORDS.length)];
+    answer = a; guesses = []; cur = ''; done = false; win = false;
+  }
+  function load() {
+    today = tehranToday(); num = C.dayNum(today);
+    if (mode() === 'daily') {
+      if (store.day !== today) { store.day = today; store.guesses = []; store.done = false; store.win = false; save(); }
+      answer = C.answerFor(num); guesses = store.guesses.slice(); done = store.done; win = store.win; cur = '';
+    } else resetPractice();
+    for (const k in keyState) delete keyState[k];
+    guesses.forEach(g => C.evaluate(g, answer).forEach((s, i) => mark(Array.from(g)[i], s)));
+    build(); paintAll(); stats(); endPanel();
+  }
+  function mark(ch, s) {
+    const rank = { a: 1, p: 2, c: 3 };
+    if (!keyState[ch] || rank[s] > rank[keyState[ch]]) keyState[ch] = s;
+  }
+
+  /* ---------- رسم ---------- */
+  const grid = $('wGrid'), keysEl = $('wKeys');
+  let tiles = [];
+  function build() {
+    grid.innerHTML = ''; tiles = [];
+    for (let r = 0; r < ROWS; r++) {
+      const row = document.createElement('div'); row.className = 'wrow'; row.setAttribute('role', 'row');
+      const t = [];
+      for (let c = 0; c < 5; c++) { const d = document.createElement('div'); d.className = 'wtile'; d.setAttribute('role', 'gridcell'); row.appendChild(d); t.push(d); }
+      grid.appendChild(row); tiles.push(t);
+    }
+  }
+  function paintRow(r, word, states, instant) {
+    const letters = Array.from(word);
+    tiles[r].forEach((t, i) => {
+      t.textContent = letters[i] || '';
+      t.classList.toggle('filled', !!letters[i]);
+      t.classList.remove('c', 'p', 'a', 'flip');
+      if (states) t.classList.add(states[i]);
+    });
+  }
+  function paintAll() {
+    for (let r = 0; r < ROWS; r++) {
+      if (r < guesses.length) paintRow(r, guesses[r], C.evaluate(guesses[r], answer));
+      else if (r === guesses.length && !done) paintRow(r, cur, null);
+      else paintRow(r, '', null);
+    }
+    paintKeys();
+    $('wTries').textContent = 'حدس ' + fa(Math.min(guesses.length + (done ? 0 : 1), ROWS)) + ' از ' + fa(ROWS);
+    $('wDay').textContent = mode() === 'daily' ? 'وردل شماره ' + fa(num) + (jalali() ? ' · ' + jalali() : '') : 'حالت تمرین';
+    $('wNew').hidden = mode() !== 'practice';
+  }
+  const LAYOUT = ['ضصثقفغعهخحجچ', 'شسیبلاتنمکگ', 'ظطزرذدپوژئآ'];
+  function buildKeys() {
+    keysEl.innerHTML = '';
+    LAYOUT.forEach(row => {
+      const d = document.createElement('div'); d.className = 'wkrow';
+      Array.from(row).forEach(ch => { const b = document.createElement('button'); b.type = 'button'; b.className = 'wkey'; b.textContent = ch; b.dataset.k = ch; d.appendChild(b); });
+      keysEl.appendChild(d);
+    });
+    const d = document.createElement('div'); d.className = 'wkrow';
+    const en = document.createElement('button'); en.type = 'button'; en.className = 'wkey wide'; en.textContent = 'ثبت'; en.dataset.k = 'Enter';
+    const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'wkey wide'; bk.textContent = 'حذف'; bk.dataset.k = 'Back';
+    d.appendChild(en); d.appendChild(bk); keysEl.appendChild(d);
+  }
+  function paintKeys() {
+    keysEl.querySelectorAll('.wkey').forEach(b => {
+      b.classList.remove('c', 'p', 'a');
+      const s = keyState[b.dataset.k]; if (s) b.classList.add(s);
+    });
+  }
+  function toast(msg) {
+    const t = $('wToast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 1800);
+  }
+
+  /* ---------- ورودی ---------- */
+  function type(ch) {
+    if (done || busy || Array.from(cur).length >= 5) return;
+    cur += ch; paintRow(guesses.length, cur, null); fx('click', 700);
+  }
+  function back() { if (done || busy) return; const a = Array.from(cur); a.pop(); cur = a.join(''); paintRow(guesses.length, cur, null); }
+  function shake() {
+    const row = grid.children[guesses.length]; if (!row) return;
+    row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+    setTimeout(() => row.classList.remove('shake'), 500);
+  }
+  function submit() {
+    if (done || busy) return;
+    if (Array.from(cur).length < 5) { toast('پنج حرف لازم است'); fx('bad'); shake(); return; }
+    if (!C.known(cur)) { toast('این کلمه در فهرست نیست'); fx('bad'); shake(); return; }
+    const g = cur, r = guesses.length, st = C.evaluate(g, answer);
+    guesses.push(g); cur = '';
+    if (mode() === 'daily') { store.guesses = guesses.slice(); save(); }
+    paintRow(r, g, null);
+    const letters = Array.from(g);
+    busy = true;
+    const finishReveal = () => {
+      st.forEach((s, i) => mark(letters[i], s)); paintKeys();
+      busy = false;
+      if (g === answer) { done = true; win = true; fx('win'); toast(['نابغه!', 'عالی!', 'محشر!', 'آفرین!', 'خوب بود!', 'یک نفس!'][r]); }
+      else if (guesses.length >= ROWS) { done = true; win = false; fx('bad'); toast(answer); }
+      else fx('coin', 600);
+      if (done) finalize();
+      paintAll_tries();
+    };
+    if (reduce) { tiles[r].forEach((t, i) => t.classList.add(st[i])); finishReveal(); return; }
+    tiles[r].forEach((t, i) => {
+      setTimeout(() => { t.classList.add('flip'); fx('click', 400 + i * 90); }, i * 260);
+      setTimeout(() => { t.classList.add(st[i]); }, i * 260 + 220);
+    });
+    setTimeout(finishReveal, 4 * 260 + 520);
+  }
+  function paintAll_tries() {
+    $('wTries').textContent = 'حدس ' + fa(Math.min(guesses.length + (done ? 0 : 1), ROWS)) + ' از ' + fa(ROWS);
+    if (!done) paintRow(guesses.length, cur, null);
+  }
+
+  function finalize() {
+    if (mode() === 'daily') {
+      store.done = true; store.win = win;
+      const s = store.stats; s.played++;
+      if (win) { s.wins++; s.streak = (s.lastWin === num - 1) ? s.streak + 1 : 1; s.lastWin = num; s.max = Math.max(s.max, s.streak); s.dist[guesses.length - 1]++; }
+      else s.streak = 0;
+      save();
+    }
+    stats(); endPanel();
+  }
+  function stats() {
+    const s = store.stats;
+    $('wsP').textContent = fa(s.played);
+    $('wsW').textContent = fa(s.played ? Math.round(100 * s.wins / s.played) : 0) + '٪';
+    $('wsS').textContent = fa(s.streak); $('wsM').textContent = fa(s.max);
+    const mx = Math.max(1, ...s.dist), box = $('wDist'); box.innerHTML = '';
+    s.dist.forEach((n, i) => {
+      const row = document.createElement('div'); row.className = 'wd';
+      const lab = document.createElement('span'); lab.textContent = fa(i + 1);
+      const bar = document.createElement('i'); bar.style.width = (8 + 92 * n / mx) + '%';
+      if (win && done && mode() === 'daily' && guesses.length === i + 1) bar.className = 'me';
+      const v = document.createElement('b'); v.textContent = fa(n);
+      row.appendChild(lab); row.appendChild(bar); row.appendChild(v); box.appendChild(row);
+    });
+  }
+  function shareText() {
+    const marks = { c: '🟩', p: '🟨', a: '⬛' };
+    const lines = guesses.map(g => C.evaluate(g, answer).map(s => marks[s]).join(''));
+    return 'کاباره گیرت · وردل ' + fa(num) + ' · ' + (win ? fa(guesses.length) : '✗') + '/' + fa(ROWS) + '\n' + lines.join('\n');
+  }
+  function endPanel() {
+    const box = $('wEnd');
+    if (!done) { box.hidden = true; return; }
+    box.hidden = false;
+    $('wEndMsg').textContent = win ? 'آفرین! در ' + fa(guesses.length) + ' حدس پیدا کردید.' : 'این بار نشد. کلمه «' + answer + '» بود.';
+    $('wShare').hidden = mode() !== 'daily';
+    $('wShareText').hidden = true;
+    tickSub();
+  }
+  function tickSub() {
+    if (!done) return;
+    if (mode() === 'daily') {
+      const ms = msToMidnight(), h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
+      $('wEndSub').textContent = 'کلمه بعدی تا ' + fa(String(h).padStart(2, '0')) + ':' + fa(String(m).padStart(2, '0')) + ':' + fa(String(s).padStart(2, '0')) + ' دیگر';
+    } else $('wEndSub').textContent = 'برای ادامه «کلمه جدید» را بزنید.';
+  }
+  $('wShare').onclick = () => {
+    const t = shareText(), ta = $('wShareText');
+    const fallback = () => { ta.value = t; ta.hidden = false; ta.focus(); ta.select(); toast('متن را کپی کنید'); };
+    try { navigator.clipboard.writeText(t).then(() => toast('کپی شد'), fallback); } catch (e) { fallback(); }
+  };
+  $('wNew').onclick = () => { resetPractice(); for (const k in keyState) delete keyState[k]; paintAll(); endPanel(); };
+
+  keysEl.addEventListener('click', e => {
+    const b = e.target.closest('.wkey'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'Enter') submit(); else if (k === 'Back') back(); else type(k);
+  });
+  const CODE = { KeyQ: 'ض', KeyW: 'ص', KeyE: 'ث', KeyR: 'ق', KeyT: 'ف', KeyY: 'غ', KeyU: 'ع', KeyI: 'ه', KeyO: 'خ', KeyP: 'ح', BracketLeft: 'ج', BracketRight: 'چ',
+    KeyA: 'ش', KeyS: 'س', KeyD: 'ی', KeyF: 'ب', KeyG: 'ل', KeyH: 'ا', KeyJ: 'ت', KeyK: 'ن', KeyL: 'م', Semicolon: 'ک', Quote: 'گ',
+    KeyZ: 'ظ', KeyX: 'ط', KeyC: 'ز', KeyV: 'ر', KeyB: 'ذ', KeyN: 'د', KeyM: 'پ', Comma: 'و' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); if (document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'wShare') document.activeElement.blur(); return submit(); }
+    if (e.key === 'Backspace') { e.preventDefault(); return back(); }
+    let ch = C.norm(e.key);
+    if (!(ch.length === 1 && C.LETTERS.indexOf(ch) >= 0)) ch = CODE[e.code] || '';
+    if (ch) { e.preventDefault(); type(ch); }
+  });
+
+  setInterval(() => { if (!view.hidden) { tickSub(); if (mode() === 'daily' && tehranToday() !== today && !busy) load(); } }, 1000);
+  SET.on(k => { if (k === 'wordle.mode' && today) load(); });
+  buildKeys();
+  window.WORDLE = { enter() { if (!today || (mode() === 'daily' && tehranToday() !== today)) load(); else paintAll(); }, _state: () => ({ answer, guesses, done, win, num, today }) };
+})();
+</script>
+
+<script id="g2048core">
+/* ---------- ۲۰۴۸: منطق خالص ---------- */
+const G2048 = (function () {
+  const SIZES = { classic: { n: 4, target: 2048 }, big: { n: 5, target: 4096 }, mini: { n: 3, target: 512 } };
+  function newState(mode, rnd) {
+    const cfg = SIZES[mode] || SIZES.classic, n = cfg.n;
+    const st = { n, target: cfg.target, cells: new Array(n * n).fill(0), score: 0, over: false, won: false, fresh: [], merged: [] };
+    spawn(st, rnd); spawn(st, rnd);
+    return st;
+  }
+  function spawn(st, rnd) {
+    const empty = [];
+    st.cells.forEach((v, i) => { if (!v) empty.push(i); });
+    if (!empty.length) return -1;
+    const i = empty[Math.floor(rnd() * empty.length)];
+    st.cells[i] = rnd() < 0.9 ? 2 : 4;
+    return i;
+  }
+  /* خط را به سمت ابتدای آرایه می‌لغزاند؛ ادغام‌ها هر کاشی را فقط یک بار می‌گیرند */
+  function slide(line) {
+    const vals = [], src = [];
+    line.forEach((v, i) => { if (v) { vals.push(v); src.push(i); } });
+    const out = [], merged = [];
+    let gained = 0;
+    for (let i = 0; i < vals.length; i++) {
+      if (i + 1 < vals.length && vals[i] === vals[i + 1]) { out.push(vals[i] * 2); merged.push(out.length - 1); gained += vals[i] * 2; i++; }
+      else out.push(vals[i]);
+    }
+    while (out.length < line.length) out.push(0);
+    return { line: out, merged, gained };
+  }
+  const idx = (n, dir, line, k) => dir === 'L' ? line * n + k : dir === 'R' ? line * n + (n - 1 - k) : dir === 'U' ? k * n + line : (n - 1 - k) * n + line;
+  function move(st, dir, rnd) {
+    if (st.over) return false;
+    const n = st.n; let moved = false, gained = 0;
+    const next = st.cells.slice(), merged = [];
+    for (let line = 0; line < n; line++) {
+      const arr = []; for (let k = 0; k < n; k++) arr.push(st.cells[idx(n, dir, line, k)]);
+      const r = slide(arr);
+      for (let k = 0; k < n; k++) { const i = idx(n, dir, line, k); if (next[i] !== r.line[k]) moved = true; next[i] = r.line[k]; }
+      r.merged.forEach(k => merged.push(idx(n, dir, line, k)));
+      gained += r.gained;
+    }
+    if (!moved) return false;
+    st.cells = next; st.score += gained; st.merged = merged;
+    const f = spawn(st, rnd); st.fresh = f >= 0 ? [f] : [];
+    if (!st.won && st.cells.some(v => v >= st.target)) st.won = true;
+    if (!canMove(st)) st.over = true;
+    return true;
+  }
+  function canMove(st) {
+    const n = st.n, c = st.cells;
+    for (let i = 0; i < n * n; i++) {
+      if (!c[i]) return true;
+      const x = i % n, y = (i / n) | 0;
+      if (x + 1 < n && c[i + 1] === c[i]) return true;
+      if (y + 1 < n && c[i + n] === c[i]) return true;
+    }
+    return false;
+  }
+  return { SIZES, newState, move, slide, canMove, spawn };
+})();
+if (typeof module !== 'undefined') module.exports = G2048;
+</script>
+
+<script id="g2048ui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const G = G2048, KEY = 'g2048-fa-v1', view = $('g2048View'), grid = $('gGrid');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('g2048.mode');
+  let best = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
+  let st = null, undo = null, contShown = false, tiles = [];
+
+  function veil(msg, label, fn) {
+    const v = $('gvVeil'); if (!msg) { v.hidden = true; return; }
+    $('gvMsg').textContent = msg; const b = $('gvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false;
+  }
+  function color(v) {
+    const k = Math.log2(v);
+    return 'background:hsl(' + ((k * 34 + 20) % 360) + ' 68% ' + (k > 10 ? 48 : 60) + '%);color:' + (k <= 2 ? '#2a2118' : '#fff');
+  }
+  function build() {
+    grid.style.setProperty('--n', st.n); grid.innerHTML = ''; tiles = [];
+    for (let i = 0; i < st.n * st.n; i++) { const d = document.createElement('div'); d.className = 'g48t'; d.setAttribute('role', 'gridcell'); grid.appendChild(d); tiles.push(d); }
+  }
+  function paint() {
+    st.cells.forEach((v, i) => {
+      const d = tiles[i];
+      d.className = 'g48t' + (v ? ' has' : '') + (st.fresh.includes(i) ? ' fresh' : '') + (st.merged.includes(i) ? ' pop' : '') + (v >= 1000 ? ' small' : '') + (v >= 10000 ? ' tiny' : '');
+      d.textContent = v ? fa(v) : '';
+      d.style.cssText = v ? color(v) : '';
+    });
+    $('gScore').textContent = fa(st.score);
+    $('gBest').textContent = fa(Math.max(best[mode()] || 0, st.score));
+    $('gUndo').disabled = !undo;
+  }
+  function newGame() {
+    st = G.newState(mode(), Math.random); undo = null; contShown = false; build(); paint(); veil('');
+  }
+  function snap() { return { cells: st.cells.slice(), score: st.score, won: st.won, over: st.over }; }
+  function go(dir) {
+    if (!st || !view || view.hidden || st.over) return;
+    if (!$('gvVeil').hidden) return;
+    const s = snap();
+    if (!G.move(st, dir, Math.random)) { fx('bad', 0.7); return; }
+    undo = s;
+    const mx = Math.max.apply(null, st.cells);
+    fx(st.merged.length ? 'coin' : 'click', st.merged.length ? 0.8 + Math.log2(mx) * 0.05 : 1);
+    if (st.score > (best[mode()] || 0)) { best[mode()] = st.score; save(); }
+    paint();
+    if (st.over) { fx('bad'); veil('بازی تمام شد. امتیاز: ' + fa(st.score), 'بازی تازه', newGame); }
+    else if (st.won && !contShown) { contShown = true; fx('win'); veil('به ' + fa(st.target) + ' رسیدید!', 'ادامه بازی', () => veil('')); }
+  }
+  function back() { if (!undo || !st) return; st.cells = undo.cells; st.score = undo.score; st.won = undo.won; st.over = false; st.fresh = []; st.merged = []; undo = null; veil(''); paint(); }
+  const MAP = { ArrowLeft: 'L', KeyA: 'L', ArrowRight: 'R', KeyD: 'R', ArrowUp: 'U', KeyW: 'U', ArrowDown: 'D', KeyS: 'D' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (MAP[e.code]) { e.preventDefault(); go(MAP[e.code]); }
+    else if (e.code === 'KeyZ') back();
+  });
+  let sx = 0, sy = 0, sid = -1;
+  const fr = $('gFrame');
+  fr.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; sid = e.pointerId; });
+  fr.addEventListener('pointerup', e => {
+    if (e.pointerId !== sid) return; sid = -1;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    go(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+  });
+  fr.addEventListener('pointercancel', () => { sid = -1; });
+  [['gL', 'L'], ['gR', 'R'], ['gU', 'U'], ['gD', 'D']].forEach(([id, d]) => $(id).addEventListener('click', () => go(d)));
+  $('gNew').onclick = newGame; $('gUndo').onclick = back;
+  SET.on(k => { if (k === 'g2048.mode') newGame(); });
+  window.G2048UI = { enter() { if (!st) newGame(); }, _state: () => st };
+})();
+</script>
+
+<script id="memcore">
+/* ---------- حافظه (پیدا کردن جفت‌ها): منطق خالص ---------- */
+const MEMORY = (function () {
+  const SIZES = { small: { pairs: 6, cols: 3, time: 45 }, medium: { pairs: 8, cols: 4, time: 70 }, large: { pairs: 12, cols: 4, time: 120 } };
+  const SYMS = ["heart", "star", "cat", "fish", "tree", "flower", "mush", "apple", "moon", "gem", "ghost", "crown"];
+  function newState(size, rnd) {
+    const cfg = SIZES[size] || SIZES.medium;
+    const pool = SYMS.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const ids = []; for (let i = 0; i < cfg.pairs; i++) ids.push(i, i);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+    return { cfg, cards: ids.map(id => ({ id, sym: pool[id], s: 0 })), open: [], pending: false, moves: 0, matched: 0, player: 0, scores: [0, 0], done: false };
+  }
+  /* s: ۰ رو به پایین، ۱ باز، ۲ جفت‌شده. خروجی: نوع رویداد */
+  function flip(st, i) {
+    if (st.done || st.pending) return null;
+    const c = st.cards[i];
+    if (!c || c.s !== 0) return null;
+    c.s = 1; st.open.push(i);
+    if (st.open.length < 2) return 'first';
+    st.moves++;
+    const [a, b] = st.open;
+    if (st.cards[a].id === st.cards[b].id) {
+      st.cards[a].s = st.cards[b].s = 2; st.open = []; st.matched++; st.scores[st.player]++;
+      if (st.matched === st.cfg.pairs) st.done = true;
+      return 'match';
+    }
+    st.pending = true;
+    return 'miss';
+  }
+  /* بعد از نشان دادن اشتباه، دو کارت برمی‌گردد و نوبت عوض می‌شود */
+  function resolve(st, duo) {
+    if (!st.pending) return;
+    st.open.forEach(i => { st.cards[i].s = 0; });
+    st.open = []; st.pending = false;
+    if (duo) st.player = 1 - st.player;
+  }
+  return { SIZES, SYMS, newState, flip, resolve };
+})();
+if (typeof module !== 'undefined') module.exports = MEMORY;
+</script>
+
+<script id="memui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const M = MEMORY, KEY = 'mem-fa-v1', view = $('memView'), grid = $('mGrid');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const PAL = { r: '#e6322b', o: '#ff8a1a', y: '#ffc20e', g: '#2fbf5a', b: '#2d7dff', p: '#8a4de0', w: '#ffffff', k: '#1b1b24', n: '#8a5a2b', c: '#2bd0e6', m: '#ee5fb0' };
+  const PIX = {"heart": [".rr..rr.", "rrrrrrrr", "rwrrrrrr", "rrrrrrrr", ".rrrrrr.", "..rrrr..", "...rr...", "........"], "star": ["...yy...", "...yy...", "yyyyyyyy", ".yyyyyy.", "..yyyy..", ".yyyyyy.", ".yy..yy.", "yy....yy"], "cat": ["oo....oo", "oooooooo", "okooooko", "oooooooo", "oooppooo", ".oooooo.", "..oooo..", "........"], "fish": ["........", "..bbb..b", ".bbbbbbb", "bbwkbbbb", ".bbbbbbb", "..bbb..b", "........", "........"], "tree": ["...gg...", "..gggg..", ".gggggg.", "..gggg..", ".gggggg.", "gggggggg", "...nn...", "...nn..."], "flower": ["..mmmm..", ".mmmmmm.", "mmmyymmm", "mmmyymmm", ".mmmmmm.", "..mmmm..", "...gg...", "...gg..."], "mush": ["..rrrr..", ".rrwrrr.", "rrrrrwrr", "rwrrrrrr", "rrrrrrrr", "..wwww..", "..wwww..", "..wwww.."], "apple": ["....g...", "...gn...", ".rrrrrr.", "rrwrrrrr", "rrrrrrrr", "rrrrrrrr", ".rrrrrr.", "..r..r.."], "moon": ["..yyyy..", ".yyy....", "yyy.....", "yyy.....", "yyy.....", ".yyy....", "..yyyy..", "........"], "gem": ["..cccc..", ".cwcccc.", "cwcccccc", "cccccccc", ".cccccc.", "..cccc..", "...cc...", "........"], "ghost": ["..pppp..", ".pppppp.", "pwkppwkp", "pppppppp", "pppppppp", "pppppppp", "pp.pp.pp", "p..pp..p"], "crown": ["y..yy..y", "yy.yy.yy", "yyyyyyyy", "yyyyyyyy", ".yyyyyy.", ".rrrrrr.", "........", "........"]};
+  const ICON = {};
+  Object.keys(PIX).forEach(n => {
+    let r = '';
+    PIX[n].forEach((row, y) => { for (let x = 0; x < 8; x++) { const c = row[x]; if (c !== '.') r += '<rect x="' + x + '" y="' + y + '" width="1.04" height="1.04" fill="' + PAL[c] + '"/>'; } });
+    ICON[n] = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
+  });
+  const mode = () => SET.get('memory.mode'), size = () => SET.get('memory.size');
+  let best = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
+  let st = null, btns = [], t0 = 0, elapsed = 0, left = 0, timer = 0, running = false, lock = 0, finished = false;
+  const mmss = s => { s = Math.max(0, Math.floor(s)); return fa(Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')); };
+
+  function veil(msg, label, fn) {
+    const v = $('mvVeil'); if (!msg) { v.hidden = true; return; }
+    $('mvMsg').textContent = msg; const b = $('mvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false;
+  }
+  function stopTimer() { clearInterval(timer); timer = 0; running = false; }
+  function startTimer() {
+    if (running || mode() === 'duo') return;
+    running = true; t0 = Date.now() - elapsed * 1000;
+    timer = setInterval(() => {
+      if (view.hidden || document.visibilityState !== 'visible') { stopTimer(); return; }
+      elapsed = (Date.now() - t0) / 1000;
+      if (mode() === 'timed') { left = st.cfg.time - elapsed; if (left <= 0) { left = 0; hud(); return end(false); } }
+      hud();
+    }, 250);
+  }
+  function hud() {
+    const m = mode();
+    $('mMovesK').textContent = m === 'duo' ? (st.player === 0 ? 'نوبت: ۱' : 'نوبت: ۲') : 'حرکت';
+    $('mMoves').textContent = m === 'duo' ? fa(st.scores[0]) + ' : ' + fa(st.scores[1]) : fa(st.moves);
+    $('mTimeK').textContent = m === 'timed' ? 'مانده' : 'زمان';
+    $('mTime').textContent = m === 'duo' ? '—' : mmss(m === 'timed' ? left : elapsed);
+    $('mPairs').textContent = fa(st.matched) + '/' + fa(st.cfg.pairs);
+  }
+  function build() {
+    grid.innerHTML = ''; btns = [];
+    grid.style.setProperty('--cols', st.cfg.cols);
+    st.cards.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mcard'; b.setAttribute('aria-label', 'کارت ' + fa(i + 1));
+      b.innerHTML = '<span class="mf"><span class="mb">؟</span><span class="mfr"></span></span>';
+      b.addEventListener('click', () => pick(i)); grid.appendChild(b); btns.push(b);
+    });
+  }
+  function paint() {
+    st.cards.forEach((c, i) => {
+      const b = btns[i], f = b.querySelector('.mfr');
+      b.classList.toggle('up', c.s !== 0); b.classList.toggle('done', c.s === 2);
+      f.innerHTML = c.s !== 0 ? ICON[c.sym] || '' : '';
+    });
+  }
+  function newGame() {
+    stopTimer(); clearTimeout(lock); lock = 0;
+    st = M.newState(size(), Math.random); elapsed = 0; finished = false; left = mode() === 'timed' ? st.cfg.time : 0;
+    build(); paint(); hud(); veil('');
+  }
+  function end(win) {
+    if (finished) return; finished = true; stopTimer(); clearTimeout(lock); lock = 0; st.done = true; hud();
+    let msg;
+    if (mode() === 'duo') { const [a, b] = st.scores; msg = a === b ? 'مساوی شد! ' + fa(a) + ' : ' + fa(b) : 'بازیکن ' + (a > b ? '۱' : '۲') + ' برنده شد! ' + fa(a) + ' : ' + fa(b); fx('win'); }
+    else if (!win) { msg = 'زمان تمام شد. ' + fa(st.matched) + ' جفت از ' + fa(st.cfg.pairs); fx('bad'); }
+    else {
+      const k = mode() + size(), val = mode() === 'timed' ? Math.round(left) : st.moves, better = mode() === 'timed' ? val > (best[k] || 0) : (!best[k] || val < best[k]);
+      if (better) { best[k] = val; save(); }
+      msg = 'همه جفت‌ها پیدا شد! ' + fa(st.moves) + ' حرکت' + (better ? ' · رکورد جدید' : (best[k] ? ' · رکورد: ' + fa(best[k]) + (mode() === 'timed' ? ' ثانیه مانده' : ' حرکت') : '')); fx('win');
+    }
+    veil(msg, 'بازی دوباره', newGame);
+  }
+  function pick(i) {
+    if (!st || st.done || st.pending) return;
+    const r = M.flip(st, i); if (!r) return;
+    startTimer(); paint(); hud(); fx('click', 1 + (r === 'first' ? 0 : 0.2));
+    if (r === 'match') { fx('coin'); paint(); if (st.done) end(true); }
+    else if (r === 'miss') { lock = setTimeout(() => { lock = 0; M.resolve(st, mode() === 'duo'); paint(); hud(); }, 850); }
+  }
+  $('mNew').onclick = newGame;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') stopTimer(); });
+  SET.on(k => { if (k === 'memory.mode' || k === 'memory.size') newGame(); });
+  // timer resumes on the next flip after a pause
+  window.MEMUI = { enter() { if (!st) newGame(); }, _state: () => st };
+})();
+</script>
+
+<script id="breakcore">
+/* ---------- آجرشکن: منطق و فیزیک خالص ---------- */
+const BREAK = (function () {
+  const W = 320, H = 240, PW = 44, PH = 6, PY = 222, R = 3.2, COLS = 10, BW = 29, BH = 10, GAP = 2, TOP = 30, MAXROW = 14;
+  const LEFT = (W - (COLS * (BW + GAP) - GAP)) / 2, SUB = 1 / 240;
+  const PTS = [70, 60, 50, 40, 30, 20];
+  const baseSpeed = (st) => 175 * (st.mode === 'fast' ? 1.35 : 1) * (1 + 0.05 * (st.level - 1));
+
+  function layout(st, rnd) {
+    const rows = st.mode === 'rise' ? 5 : Math.min(8, 4 + st.level), pat = (st.level - 1) % 3;
+    st.bricks = [];
+    for (let r = 0; r < MAXROW + 2; r++) st.bricks.push(new Array(COLS).fill(0));
+    for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++) {
+      if (st.mode !== 'rise') {
+        if (pat === 1 && (r + c) % 2) continue;
+        if (pat === 2 && r % 2 && c % 3 === 2) continue;
+      }
+      st.bricks[r][c] = (r === 0 && st.level >= 3 && st.mode !== 'rise') ? 2 : 1;
+    }
+  }
+  function newState(mode, rnd, lives) {
+    const st = { mode, rnd, level: 1, score: 0, lives: lives || 3, px: W / 2, target: W / 2, x: W / 2, y: PY - R, vx: 0, vy: 0, stuck: true, over: false, hits: 0, rowT: 0, ev: [], t: 0, cleared: false };
+    layout(st, rnd);
+    return st;
+  }
+  const count = st => { let n = 0; for (const row of st.bricks) for (const v of row) if (v) n++; return n; };
+  function launch(st) {
+    if (!st.stuck || st.over) return;
+    st.stuck = false;
+    const a = (st.rnd() * 0.5 - 0.25), s = baseSpeed(st);
+    st.vx = s * Math.sin(a); st.vy = -s * Math.cos(a); st.ev.push('launch');
+  }
+  function nextLevel(st) {
+    st.level++; st.stuck = true; st.hits = 0; st.x = st.px; st.y = PY - R; st.vx = st.vy = 0; layout(st, st.rnd); st.ev.push('level');
+  }
+  function brickRect(r, c) { return { x: LEFT + c * (BW + GAP), y: TOP + r * (BH + GAP) }; }
+
+  function sub(st, dt) {
+    st.t += dt;
+    /* پدال با سرعت محدود به هدف می‌رسد */
+    const d = st.target - st.px, mv = 520 * dt;
+    st.px += Math.abs(d) <= mv ? d : Math.sign(d) * mv;
+    st.px = Math.max(PW / 2, Math.min(W - PW / 2, st.px));
+    if (st.stuck) { st.x = st.px; st.y = PY - R; return; }
+    const sp = Math.min(baseSpeed(st) * (1 + st.hits * 0.004), baseSpeed(st) * 1.6);
+    st.x += st.vx * dt; st.y += st.vy * dt;
+    if (st.x < R) { st.x = R; st.vx = Math.abs(st.vx); st.ev.push('wall'); }
+    else if (st.x > W - R) { st.x = W - R; st.vx = -Math.abs(st.vx); st.ev.push('wall'); }
+    if (st.y < R) { st.y = R; st.vy = Math.abs(st.vy); st.ev.push('wall'); }
+    /* پدال */
+    if (st.vy > 0 && st.y + R >= PY && st.y - R <= PY + PH && Math.abs(st.x - st.px) <= PW / 2 + R) {
+      st.y = PY - R;
+      const h = Math.max(-1, Math.min(1, (st.x - st.px) / (PW / 2 + R))), a = h * (Math.PI / 3);
+      st.vx = sp * Math.sin(a); st.vy = -sp * Math.cos(a); st.ev.push('paddle');
+    }
+    /* آجرها */
+    const r0 = Math.floor((st.y - R - TOP) / (BH + GAP)), c0 = Math.floor((st.x - R - LEFT) / (BW + GAP));
+    let touched = 0;
+    for (let r = r0; r <= r0 + 1; r++) for (let c = c0; c <= c0 + 1; c++) {
+      if (r < 0 || r >= st.bricks.length || c < 0 || c >= COLS || !st.bricks[r][c]) continue;
+      const b = brickRect(r, c);
+      const cx = Math.max(b.x, Math.min(st.x, b.x + BW)), cy = Math.max(b.y, Math.min(st.y, b.y + BH));
+      const dx = st.x - cx, dy = st.y - cy;
+      if (dx * dx + dy * dy >= R * R) continue;
+      if (dx || dy) {
+        const dist = Math.sqrt(dx * dx + dy * dy), nx = dx / dist, ny = dy / dist, pen = R - dist;
+        st.x += nx * pen; st.y += ny * pen;
+        const vn = st.vx * nx + st.vy * ny;
+        if (vn < 0) { st.vx -= 2 * vn * nx; st.vy -= 2 * vn * ny; }
+      } else {
+        const ox = Math.min(st.x + R - b.x, b.x + BW - (st.x - R)), oy = Math.min(st.y + R - b.y, b.y + BH - (st.y - R));
+        if (ox < oy) { st.vx = (st.x < b.x + BW / 2 ? -1 : 1) * Math.abs(st.vx); st.x += (st.x < b.x + BW / 2 ? -ox : ox); }
+        else { st.vy = (st.y < b.y + BH / 2 ? -1 : 1) * Math.abs(st.vy); st.y += (st.y < b.y + BH / 2 ? -oy : oy); }
+      }
+      st.bricks[r][c]--; st.hits++;
+      if (!st.bricks[r][c]) { st.score += PTS[r % 6] * st.level; st.ev.push('brick'); } else st.ev.push('hard');
+      touched++;
+    }
+    if (touched) { const v = Math.hypot(st.vx, st.vy) || 1; st.vx *= sp / v; st.vy *= sp / v; }
+    if (st.y - R > H) {
+      st.lives--; st.ev.push('lose'); st.stuck = true; st.hits = 0; st.x = st.px; st.y = PY - R; st.vx = st.vy = 0;
+      if (st.lives <= 0) { st.over = true; st.ev.push('over'); }
+    }
+    if (st.mode !== 'rise' && count(st) === 0) nextLevel(st);
+    /* حالت بالا آمدن: هر چند ثانیه یک ردیف تازه از بالا */
+    if (st.mode === 'rise') {
+      st.rowT += dt;
+      if (st.rowT >= Math.max(6, 11 - st.level * 0.0 - st.t / 60)) {
+        st.rowT = 0;
+        for (let c = 0; c < COLS; c++) if (st.bricks[MAXROW][c]) { st.over = true; st.ev.push('over'); }
+        for (let r = st.bricks.length - 1; r > 0; r--) st.bricks[r] = st.bricks[r - 1].slice();
+        st.bricks[0] = new Array(COLS).fill(0).map(() => (st.rnd() < 0.85 ? 1 : 0));
+        st.ev.push('row');
+        st.score += 0;
+      }
+    }
+  }
+  function step(st, dt) {
+    if (st.over) return;
+    st.acc = (st.acc || 0) + Math.min(dt, 0.05);
+    while (st.acc >= SUB && !st.over) { st.acc -= SUB; sub(st, SUB); }
+  }
+  return { W, H, PW, PH, PY, R, COLS, BW, BH, GAP, TOP, LEFT, MAXROW, newState, step, launch, count, brickRect, baseSpeed };
+})();
+if (typeof module !== 'undefined') module.exports = BREAK;
+</script>
+
+<script id="breakui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const B = BREAK, KEY = 'break-fa-v1', view = $('brkView'), canvas = $('kCanvas'), g = canvas.getContext('2d');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('breakout.mode');
+  let best = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
+  let st = null, phase = 'ready', raf = 0, last = 0, k = 1, PAL = null;
+  const keys = { l: false, r: false }, touch = { l: false, r: false };
+  let dragX = null;
+
+  function pal() {
+    if (PAL) return PAL;
+    const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    PAL = { bg: v('--cellbg'), ink: v('--ink'), soft: v('--ink-soft'), red: v('--red'), org: v('--orange'), yel: v('--yellow'), ok: v('--ok'), pen: v('--pen'), key: v('--key'), edge: v('--red-edge') };
+    return PAL;
+  }
+  function veil(msg, label, fn) {
+    const v = $('kvVeil'); if (!msg) { v.hidden = true; return; }
+    $('kvMsg').textContent = msg; const b = $('kvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false;
+  }
+  function hud() {
+    $('kScore').textContent = fa(st ? st.score : 0); $('kLevel').textContent = fa(st ? st.level : 1); $('kLives').textContent = fa(st ? Math.max(0, st.lives) : 3);
+    $('kPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+  function resize() {
+    const w = canvas.clientWidth; if (!w) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    k = Math.max(1, Math.floor(w * dpr / B.W)); canvas.width = B.W * k; canvas.height = B.H * k; if (st) draw();
+  }
+  const ROWC = () => { const P = pal(); return [P.red, P.org, P.yel, P.ok, P.pen, P.soft]; };
+  function draw() {
+    const P = pal(), cols = ROWC();
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.fillStyle = P.bg; g.fillRect(0, 0, B.W, B.H);
+    for (let r = 0; r < st.bricks.length; r++) for (let c = 0; c < B.COLS; c++) {
+      const v = st.bricks[r][c]; if (!v) continue;
+      const b = B.brickRect(r, c);
+      g.fillStyle = cols[r % 6]; g.fillRect(b.x, b.y, B.BW, B.BH);
+      g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(b.x, b.y, B.BW, 2);
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(b.x, b.y + B.BH - 2, B.BW, 2);
+      if (v > 1) { g.strokeStyle = P.ink; g.lineWidth = 1; g.strokeRect(b.x + 1.5, b.y + 1.5, B.BW - 3, B.BH - 3); }
+    }
+    if (st.mode === 'rise') { g.fillStyle = P.red; g.globalAlpha = 0.35; g.fillRect(0, B.TOP + B.MAXROW * (B.BH + B.GAP) + B.BH, B.W, 1); g.globalAlpha = 1; }
+    g.fillStyle = P.ink; g.fillRect(st.px - B.PW / 2, B.PY, B.PW, B.PH);
+    g.fillStyle = P.yel; g.fillRect(st.px - B.PW / 2, B.PY, B.PW, 2);
+    g.fillStyle = P.ink; g.beginPath(); g.arc(st.x, st.y, B.R, 0, 6.2832); g.fill();
+    if (st.stuck && phase === 'run') { g.fillStyle = P.soft; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText('پرتاب: Space یا لمس', B.W / 2, B.PY - 22); }
+  }
+  function newGame() {
+    cancelAnimationFrame(raf); st = B.newState(mode(), Math.random, 3); phase = 'ready'; last = 0; resize(); draw(); hud();
+    veil('آماده‌اید؟ پدال را با انگشت یا ← → حرکت دهید.', 'شروع', start);
+  }
+  function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
+  function pause() { if (phase !== 'run') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('مکث', 'ادامه', start); }
+  function toggle() { if (phase === 'run') pause(); else if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'over') newGame(); }
+  function finish() {
+    phase = 'over'; cancelAnimationFrame(raf);
+    const key = mode(); let rec = false;
+    if (st.score > (best[key] || 0)) { best[key] = st.score; rec = true; save(); }
+    hud(); draw(); fx('bad');
+    veil('بازی تمام شد. امتیاز: ' + fa(st.score) + (rec ? ' · رکورد جدید' : ' · رکورد: ' + fa(best[key] || 0)), 'بازی دوباره', newGame);
+  }
+  function doLaunch() { if (phase === 'ready') start(); if (phase === 'run' && st.stuck) B.launch(st); }
+  function loop(ts) {
+    if (phase !== 'run') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    const dir = (keys.l || touch.l ? -1 : 0) + (keys.r || touch.r ? 1 : 0);
+    if (dragX !== null) st.target = dragX; else if (dir) st.target = dir < 0 ? B.PW / 2 : B.W - B.PW / 2; else st.target = st.px;
+    B.step(st, dt);
+    const ev = st.ev; let hudNeeded = false;
+    for (const e of ev) {
+      if (e === 'wall') fx('click', 1.3); else if (e === 'paddle') fx('click', 0.9); else if (e === 'brick') { fx('coin', 1 + Math.min(0.6, st.hits * 0.01)); hudNeeded = true; }
+      else if (e === 'hard') fx('click', 1.6); else if (e === 'lose') { fx('bad'); hudNeeded = true; } else if (e === 'level') { fx('win'); hudNeeded = true; } else if (e === 'row') fx('ding', 0.6);
+    }
+    ev.length = 0; if (hudNeeded) hud();
+    draw();
+    if (st.over) return finish();
+    raf = requestAnimationFrame(loop);
+  }
+  const MAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (MAP[e.code]) { e.preventDefault(); keys[MAP[e.code]] = true; dragX = null; if (phase === 'ready') start(); return; }
+    if (e.code === 'Space') { e.preventDefault(); if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur(); doLaunch(); }
+    else if (e.code === 'KeyP') { e.preventDefault(); toggle(); }
+  });
+  document.addEventListener('keyup', e => { if (MAP[e.code]) keys[MAP[e.code]] = false; });
+  window.addEventListener('blur', () => { keys.l = keys.r = touch.l = touch.r = false; });
+  function xOf(e) { const r = canvas.getBoundingClientRect(); return (e.clientX - r.left) / r.width * B.W; }
+  let dragId = -1, downAt = 0;
+  canvas.addEventListener('pointerdown', e => { dragId = e.pointerId; downAt = performance.now(); dragX = xOf(e); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} if (phase === 'ready') start(); });
+  canvas.addEventListener('pointermove', e => { if (e.pointerId === dragId || e.pointerType === 'mouse') dragX = xOf(e); });
+  const endDrag = e => { if (e.pointerId !== dragId) return; dragId = -1; if (e.type === 'pointerup' && performance.now() - downAt < 250) doLaunch(); if (e.pointerType !== 'mouse') dragX = null; };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('mouseleave', () => { if (dragId < 0) dragX = null; });
+  [['kLeft', 'l'], ['kRight', 'r']].forEach(([id, d]) => {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); touch[d] = true; dragX = null; b.classList.add('on'); if (phase === 'ready') start(); });
+    const off = () => { touch[d] = false; b.classList.remove('on'); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, off));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  $('kLaunch').addEventListener('click', doLaunch);
+  $('kNew').onclick = newGame; $('kPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('resize', resize);
+  SET.on(key => { if (key === 'breakout.mode') newGame(); if (key === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  window.BREAKUI = { enter() { if (!st) newGame(); else { resize(); } }, leave() { pause(); }, _state: () => ({ st, phase }) };
+})();
+</script>
+
+<script id="tetcore">
+/* ---------- تتریس: منطق خالص ---------- */
+const TETRIS = (function () {
+  const COLS = 10, ROWS = 20, NAMES = 'IOTSZJL';
+  const BASE = {
+    I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], O: [[1, 1], [1, 1]],
+    T: [[0, 1, 0], [1, 1, 1], [0, 0, 0]], S: [[0, 1, 1], [1, 1, 0], [0, 0, 0]], Z: [[1, 1, 0], [0, 1, 1], [0, 0, 0]],
+    J: [[1, 0, 0], [1, 1, 1], [0, 0, 0]], L: [[0, 0, 1], [1, 1, 1], [0, 0, 0]]
+  };
+  const rotM = m => { const n = m.length, o = []; for (let r = 0; r < n; r++) { o.push([]); for (let c = 0; c < n; c++) o[r].push(m[n - 1 - c][r]); } return o; };
+  const SHAPES = {};
+  NAMES.split('').forEach(t => { let m = BASE[t]; SHAPES[t] = []; for (let r = 0; r < 4; r++) { const cells = []; m.forEach((row, y) => row.forEach((v, x) => { if (v) cells.push([x, y]); })); SHAPES[t].push(cells); m = rotM(m); } });
+  const cellsOf = p => SHAPES[p.t][p.r].map(c => [p.x + c[0], p.y + c[1]]);
+  function collides(board, p) {
+    for (const [x, y] of cellsOf(p)) { if (x < 0 || x >= COLS || y >= ROWS) return true; if (y >= 0 && board[y * COLS + x]) return true; }
+    return false;
+  }
+  function refill(st) {
+    const bag = NAMES.split(''); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(st.rnd() * (i + 1)); const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+    st.queue.push(...bag);
+  }
+  function spawn(st) {
+    while (st.queue.length < 8) refill(st);
+    const t = st.queue.shift(), n = BASE[t].length;
+    st.piece = { t, r: 0, x: Math.floor((COLS - n) / 2), y: t === 'I' ? -1 : 0 };
+    st.lockT = 0; st.lockResets = 0; st.fall = 0;
+    if (collides(st.board, st.piece)) { st.over = true; st.ev.push('over'); }
+  }
+  function newGame(mode, rnd) {
+    const st = { mode, rnd, board: new Uint8Array(COLS * ROWS), queue: [], piece: null, score: 0, lines: 0, level: 1, over: false, done: false, t: 0, fall: 0, lockT: 0, lockResets: 0, ev: [], combo: 0 };
+    spawn(st); return st;
+  }
+  const gravity = st => Math.max(0.02, Math.pow(0.8 - (st.level - 1) * 0.007, st.level - 1));
+  const grounded = st => { const p = Object.assign({}, st.piece, { y: st.piece.y + 1 }); return collides(st.board, p); };
+  function touch(st) { if (grounded(st) && st.lockResets < 15) { st.lockT = 0; st.lockResets++; } }
+  function move(st, dx) {
+    if (st.over || st.done) return false;
+    const p = Object.assign({}, st.piece, { x: st.piece.x + dx });
+    if (collides(st.board, p)) return false;
+    st.piece = p; touch(st); st.ev.push('move'); return true;
+  }
+  function rotate(st, dir) {
+    if (st.over || st.done || st.piece.t === 'O') return false;
+    const r = (st.piece.r + dir + 4) % 4;
+    const kicks = [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [-1, -1], [1, -1]];
+    if (st.piece.t === 'I') kicks.push([0, -2], [-1, -2], [1, -2]);
+    for (const [kx, ky] of kicks) {
+      const p = { t: st.piece.t, r, x: st.piece.x + kx, y: st.piece.y + ky };
+      if (!collides(st.board, p)) { st.piece = p; touch(st); st.ev.push('rotate'); return true; }
+    }
+    return false;
+  }
+  function ghostY(st) { const p = Object.assign({}, st.piece); while (!collides(st.board, Object.assign({}, p, { y: p.y + 1 }))) p.y++; return p.y; }
+  function lock(st) {
+    let over = false;
+    for (const [x, y] of cellsOf(st.piece)) { if (y < 0) over = true; else st.board[y * COLS + x] = NAMES.indexOf(st.piece.t) + 1; }
+    st.ev.push('lock');
+    let cleared = 0;
+    for (let y = ROWS - 1; y >= 0;) {
+      let full = true; for (let x = 0; x < COLS; x++) if (!st.board[y * COLS + x]) { full = false; break; }
+      if (full) { st.board.copyWithin(COLS, 0, y * COLS); st.board.fill(0, 0, COLS); cleared++; } else y--;
+    }
+    if (cleared) {
+      st.score += [0, 100, 300, 500, 800][cleared] * st.level + (st.combo ? 50 * st.combo * st.level : 0);
+      st.combo++; st.lines += cleared; st.level = 1 + Math.floor(st.lines / 10); st.ev.push('clear' + cleared);
+    } else st.combo = 0;
+    if (st.mode === 'sprint' && st.lines >= 40) { st.done = true; st.ev.push('done'); }
+    if (over) { st.over = true; st.ev.push('over'); return; }
+    if (!st.done) spawn(st);
+  }
+  function hardDrop(st) {
+    if (st.over || st.done) return;
+    let n = 0; while (!collides(st.board, Object.assign({}, st.piece, { y: st.piece.y + 1 }))) { st.piece.y++; n++; }
+    st.score += 2 * n; st.ev.push('drop'); lock(st);
+  }
+  function step(st, dt, soft) {
+    if (st.over || st.done) return;
+    st.t += dt;
+    if (st.mode === 'ultra' && st.t >= 120) { st.done = true; st.ev.push('done'); return; }
+    if (grounded(st)) {
+      st.lockT += dt;
+      if (st.lockT >= 0.5) lock(st);
+      return;
+    }
+    st.fall += dt;
+    const g = soft ? Math.min(gravity(st), 0.04) : gravity(st);
+    let guard = 0;
+    while (st.fall >= g && guard++ < 40) {
+      st.fall -= g;
+      const p = Object.assign({}, st.piece, { y: st.piece.y + 1 });
+      if (collides(st.board, p)) break;
+      st.piece = p; if (soft) st.score += 1;
+    }
+    if (grounded(st)) { st.lockT = 0; }
+  }
+  return { COLS, ROWS, NAMES, SHAPES, newGame, move, rotate, hardDrop, step, ghostY, cellsOf, collides, gravity };
+})();
+if (typeof module !== 'undefined') module.exports = TETRIS;
+</script>
+
+<script id="tetui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = TETRIS, KEY = 'tetris-fa-v1', view = $('tetView'), canvas = $('tCanvas'), g = canvas.getContext('2d'), nc = $('tNext'), ng = nc.getContext('2d');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('tetris.mode');
+  let best = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
+  const COL = ['#00c2d8', '#f2c200', '#a64bd6', '#2fbf5a', '#e6322b', '#2d6bff', '#ff8a1a'];
+  let st = null, phase = 'ready', raf = 0, last = 0, cs = 16, PAL = null;
+  const held = { l: false, r: false, d: false }, rep = { l: 0, r: 0 };
+  const mmss = s => { s = Math.max(0, Math.floor(s)); return fa(Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')); };
+
+  function pal() { if (PAL) return PAL; const c = getComputedStyle(document.documentElement), v = n => c.getPropertyValue(n).trim(); PAL = { bg: v('--cellbg'), line: v('--line'), ink: v('--ink'), soft: v('--ink-soft') }; return PAL; }
+  function veil(msg, label, fn) { const v = $('tvVeil'); if (!msg) { v.hidden = true; return; } $('tvMsg').textContent = msg; const b = $('tvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false; }
+  function hud() {
+    $('tScore').textContent = fa(st.score); $('tLines').textContent = fa(st.lines) + (mode() === 'sprint' ? '/۴۰' : ''); $('tLevel').textContent = fa(st.level);
+    $('tTime').textContent = mmss(mode() === 'ultra' ? 120 - st.t : st.t);
+    $('tPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+  function resize() {
+    const w = canvas.clientWidth; if (!w) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1); cs = Math.max(6, Math.floor(w * dpr / T.COLS));
+    canvas.width = cs * T.COLS; canvas.height = cs * T.ROWS;
+    const nw = nc.clientWidth; if (nw) { nc.width = Math.max(40, Math.round(nw * dpr)); nc.height = Math.round(nc.width * 1.9); }
+    if (st) draw();
+  }
+  function block(ctx, x, y, s, c, a) {
+    ctx.globalAlpha = a || 1; ctx.fillStyle = c; ctx.fillRect(x, y, s, s);
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(x, y, s, Math.max(1, s * 0.12)); ctx.fillRect(x, y, Math.max(1, s * 0.12), s);
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(x, y + s - Math.max(1, s * 0.12), s, Math.max(1, s * 0.12)); ctx.fillRect(x + s - Math.max(1, s * 0.12), y, Math.max(1, s * 0.12), s);
+    ctx.globalAlpha = 1;
+  }
+  function draw() {
+    const P = pal();
+    g.fillStyle = P.bg; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.strokeStyle = P.line; g.globalAlpha = 0.35; g.lineWidth = 1; g.beginPath();
+    for (let x = 1; x < T.COLS; x++) { g.moveTo(x * cs + 0.5, 0); g.lineTo(x * cs + 0.5, canvas.height); }
+    for (let y = 1; y < T.ROWS; y++) { g.moveTo(0, y * cs + 0.5); g.lineTo(canvas.width, y * cs + 0.5); }
+    g.stroke(); g.globalAlpha = 1;
+    for (let y = 0; y < T.ROWS; y++) for (let x = 0; x < T.COLS; x++) { const v = st.board[y * T.COLS + x]; if (v) block(g, x * cs, y * cs, cs, COL[v - 1]); }
+    if (!st.over && !st.done) {
+      const gy = T.ghostY(st), p = st.piece, ci = T.NAMES.indexOf(p.t);
+      T.cellsOf(Object.assign({}, p, { y: gy })).forEach(([x, y]) => { if (y >= 0) block(g, x * cs, y * cs, cs, COL[ci], 0.22); });
+      T.cellsOf(p).forEach(([x, y]) => { if (y >= 0) block(g, x * cs, y * cs, cs, COL[ci]); });
+    }
+    // next
+    ng.fillStyle = P.bg; ng.fillRect(0, 0, nc.width, nc.height);
+    const ns = Math.floor(nc.width / 5);
+    for (let i = 0; i < 3; i++) {
+      const t = st.queue[i]; if (!t) continue;
+      const cells = T.SHAPES[t][0], minx = Math.min.apply(null, cells.map(c => c[0])), maxx = Math.max.apply(null, cells.map(c => c[0])), miny = Math.min.apply(null, cells.map(c => c[1]));
+      const ox = Math.round((nc.width - (maxx - minx + 1) * ns) / 2), oy = Math.round(ns * 0.6 + i * ns * 3.1);
+      cells.forEach(([x, y]) => block(ng, ox + (x - minx) * ns, oy + (y - miny) * ns, ns, COL[T.NAMES.indexOf(t)]));
+    }
+  }
+  function newGame() {
+    cancelAnimationFrame(raf); st = T.newGame(mode(), Math.random); phase = 'ready'; last = 0; rep.l = rep.r = 0; resize(); draw(); hud();
+    veil(mode() === 'sprint' ? 'چهل خط را سریع پاک کنید.' : mode() === 'ultra' ? 'صد و بیست ثانیه امتیاز بگیرید.' : 'آماده‌اید؟', 'شروع', start);
+  }
+  function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
+  function pause() { if (phase !== 'run') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('مکث', 'ادامه', start); }
+  function toggle() { if (phase === 'run') pause(); else if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'over') newGame(); }
+  function finish() {
+    phase = 'over'; cancelAnimationFrame(raf); draw();
+    const m = mode(); let msg, rec = false;
+    if (m === 'sprint') {
+      if (st.done) { const tm = Math.round(st.t * 10) / 10; if (!best.sprint || tm < best.sprint) { best.sprint = tm; rec = true; save(); } msg = 'چهل خط در ' + fa(tm.toFixed(1)) + ' ثانیه' + (rec ? ' · رکورد جدید' : ' · رکورد: ' + fa(best.sprint)); fx('win'); }
+      else { msg = 'بازی تمام شد. ' + fa(st.lines) + ' خط'; fx('bad'); }
+    } else {
+      if (st.score > (best[m] || 0)) { best[m] = st.score; rec = true; save(); }
+      msg = (st.done ? 'زمان تمام شد. ' : 'بازی تمام شد. ') + 'امتیاز: ' + fa(st.score) + (rec ? ' · رکورد جدید' : ' · رکورد: ' + fa(best[m] || 0)); fx(st.done ? 'win' : 'bad');
+    }
+    hud(); veil(msg, 'بازی دوباره', newGame);
+  }
+  function act(fn) { if (phase !== 'run') return; fn(); }
+  function events() {
+    let h = false;
+    for (const e of st.ev) {
+      if (e === 'rotate') fx('click', 1.4); else if (e === 'move') fx('click', 0.8); else if (e === 'drop') fx('ok', 0.7); else if (e === 'lock') fx('click', 0.55);
+      else if (e.indexOf('clear') === 0) { fx(e === 'clear4' ? 'win' : 'coin', 1 + (+e[5] - 1) * 0.15); h = true; }
+    }
+    st.ev.length = 0; return h;
+  }
+  const DAS = 0.17, ARR = 0.05;
+  function loop(ts) {
+    if (phase !== 'run') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    ['l', 'r'].forEach(k => {
+      if (!held[k]) return;
+      rep[k] += dt;
+      while (rep[k] >= DAS) { rep[k] -= ARR; T.move(st, k === 'l' ? -1 : 1); }
+    });
+    const lines = st.lines;
+    T.step(st, dt, held.d); events(); hud(); draw();
+    if (st.over || st.done) return finish();
+    raf = requestAnimationFrame(loop);
+  }
+  function press(k) {
+    if (phase === 'ready') start();
+    if (phase !== 'run') return;
+    if (k === 'l' || k === 'r') { if (!held[k]) { held[k] = true; rep[k] = 0; T.move(st, k === 'l' ? -1 : 1); } }
+    else if (k === 'd') held.d = true;
+    else if (k === 'rot') T.rotate(st, 1); else if (k === 'rotc') T.rotate(st, -1); else if (k === 'drop') T.hardDrop(st);
+    events(); draw(); if (st.over || st.done) finish();
+  }
+  function release(k) { held[k] = false; }
+  const MAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowDown: 'd', ArrowUp: 'rot', KeyX: 'rot', KeyZ: 'rotc', Space: 'drop' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyP') { e.preventDefault(); toggle(); return; }
+    const k = MAP[e.code]; if (!k) return;
+    e.preventDefault(); if (e.repeat) return;
+    if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+    press(k);
+  });
+  document.addEventListener('keyup', e => { const k = MAP[e.code]; if (k && k.length === 1) release(k); });
+  window.addEventListener('blur', () => { held.l = held.r = held.d = false; });
+  [['tLeft', 'l'], ['tRight', 'r'], ['tDown', 'd'], ['tRot', 'rot'], ['tDrop', 'drop']].forEach(([id, k]) => {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); press(k); });
+    const off = () => { b.classList.remove('on'); if (k.length === 1) release(k); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, off));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  $('tNew').onclick = newGame; $('tPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('resize', resize);
+  SET.on(k => { if (k === 'tetris.mode') newGame(); if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  window.TETUI = { enter() { if (!st) newGame(); else resize(); }, leave() { pause(); }, _state: () => ({ st, phase }) };
+})();
+</script>
+
+<script id="pacore">
+/* ---------- پک‌من: منطق خالص ---------- */
+const PAC = (function () {
+  const MAZE = [
+    '###################',
+    '#........#........#',
+    '#o##.###.#.###.##o#',
+    '#.................#',
+    '#.##.#.#####.#.##.#',
+    '#....#...#...#....#',
+    '####.### # ###.####',
+    '####.#       #.####',
+    '####.# ##-## #.####',
+    '    .  #GGG#  .    ',
+    '####.# ##### #.####',
+    '####.#       #.####',
+    '####.# ##### #.####',
+    '#........#........#',
+    '#.##.###.#.###.##.#',
+    '#o.#.....P.....#.o#',
+    '##.#.#.#####.#.#.##',
+    '#....#...#...#....#',
+    '#.######.#.######.#',
+    '#.................#',
+    '###################'];
+  const W = 19, H = 21;
+  const DIRS = { U: [0, -1], L: [-1, 0], D: [0, 1], R: [1, 0] }, ORDER = ['U', 'L', 'D', 'R'];
+  const OPP = { U: 'D', D: 'U', L: 'R', R: 'L' };
+  const CFG = {
+    classic: { lives: 3, ghosts: 4, scatter: true, fright: 6, gs: 6.6, ps: 7.5 },
+    hard: { lives: 2, ghosts: 4, scatter: false, fright: 4, gs: 7.2, ps: 7.5 },
+    relax: { lives: 5, ghosts: 2, scatter: true, fright: 8, gs: 5.2, ps: 7.5 }
+  };
+  const CORNERS = [[17, 0], [1, 0], [1, 20], [17, 20]];
+  let startTile = null, door = null, pens = [];
+  MAZE.forEach((row, y) => { for (let x = 0; x < W; x++) { const c = row[x]; if (c === 'P') startTile = [x, y]; if (c === '-') door = [x, y]; if (c === 'G') pens.push([x, y]); } });
+  const out = [door[0], door[1] - 1];
+  const cell = (x, y) => { if (y < 0 || y >= H) return '#'; x = (x + W) % W; return MAZE[y][x]; };
+  const open = (x, y) => { const c = cell(x, y); return c !== '#' && c !== '-' && c !== 'G'; };
+  // wrap only allowed on rows where both edges are open
+  const canGo = (x, y, d) => { const nx = x + DIRS[d][0], ny = y + DIRS[d][1]; if ((nx < 0 || nx >= W) && !(open(0, y) && open(W - 1, y))) return false; return open(nx, ny); };
+  // distance map to the pen exit (for eyes)
+  const DM = (function () {
+    const dist = new Int16Array(W * H).fill(-1), q = [out]; dist[out[1] * W + out[0]] = 0;
+    for (let i = 0; i < q.length; i++) { const [x, y] = q[i]; for (const d of ORDER) if (canGo(x, y, d)) { const nx = (x + DIRS[d][0] + W) % W, ny = y + DIRS[d][1]; if (dist[ny * W + nx] < 0) { dist[ny * W + nx] = dist[y * W + x] + 1; q.push([nx, ny]); } } }
+    return dist;
+  })();
+  function totalPellets() { let n = 0; for (const r of MAZE) for (const c of r) if (c === '.' || c === 'o') n++; return n; }
+  function fillBoard(st) { st.pel = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = MAZE[y][x]; st.pel[y * W + x] = c === '.' ? 1 : c === 'o' ? 2 : 0; } st.left = totalPellets(); }
+  function resetActors(st) {
+    st.pac = { x: startTile[0], y: startTile[1], dir: null, next: null, prog: 0, face: 'L' };
+    st.gh = [];
+    for (let i = 0; i < st.cfg.ghosts; i++) {
+      const g = { i, x: out[0], y: out[1], dir: null, prog: 0, state: i === 0 ? 'on' : 'pen', timer: i === 0 ? 0 : 2 + 2.5 * (i - 1) };
+      if (i === 0) g.dir = 'L';
+      st.gh.push(g);
+    }
+    st.fright = 0; st.chain = 0; st.ready = 1.6; st.phaseT = 0;
+  }
+  function newGame(mode, rnd, opt) {
+    const cfg = Object.assign({}, CFG[mode] || CFG.classic, opt || {});
+    const st = { mode, cfg, rnd, score: 0, lives: cfg.lives, level: 1, over: false, dying: 0, t: 0, ev: [], extra: false };
+    fillBoard(st); resetActors(st); return st;
+  }
+  const mult = st => Math.min(1.45, 1 + 0.05 * (st.level - 1));
+  function flip(e) { if (!e.dir) return; const d = DIRS[e.dir]; if (e.prog > 0) { e.x = (e.x + d[0] + W) % W; e.y += d[1]; e.prog = 1 - e.prog; } e.dir = OPP[e.dir]; }
+  function setDir(st, d) {
+    const p = st.pac; p.next = d;
+    if (p.dir && d === OPP[p.dir] && p.prog > 0) { flip(p); p.face = p.dir; }
+    else if (p.prog === 0 && canGo(p.x, p.y, d)) { p.dir = d; p.face = d; }
+  }
+  function eatAt(st) {
+    const p = st.pac, i = p.y * W + p.x, v = st.pel[i];
+    if (!v) return;
+    st.pel[i] = 0; st.left--;
+    if (v === 1) { st.score += 10; st.ev.push('dot'); }
+    else { st.score += 50; st.fright = st.cfg.fright; st.chain = 0; st.ev.push('power'); st.gh.forEach(g => { if (g.state === 'on') flip(g); }); }
+    if (!st.extra && st.score >= 10000) { st.extra = true; st.lives++; st.ev.push('life'); }
+    if (st.left <= 0) { st.ev.push('clear'); st.level++; fillBoard(st); resetActors(st); }
+  }
+  function pacDecide(st) {
+    const p = st.pac;
+    if (p.next && canGo(p.x, p.y, p.next)) { p.dir = p.next; p.face = p.dir; }
+    else if (p.dir && canGo(p.x, p.y, p.dir)) { /* keep */ }
+    else p.dir = null;
+  }
+  function target(st, g) {
+    const p = st.pac, k = g.i;
+    if (st.cfg.scatter && st.scatter) return CORNERS[k];
+    const dd = p.dir ? DIRS[p.dir] : [0, 0];
+    if (k === 0) return [p.x, p.y];
+    if (k === 1) return [p.x + dd[0] * 4, p.y + dd[1] * 4];
+    if (k === 2) { const d = (g.x - p.x) ** 2 + (g.y - p.y) ** 2; return d > 36 ? [p.x, p.y] : CORNERS[2]; }
+    const b = st.gh[0], ax = p.x + dd[0] * 2, ay = p.y + dd[1] * 2;
+    return [ax * 2 - b.x, ay * 2 - b.y];
+  }
+  function ghostDecide(st, g) {
+    const opts = ORDER.filter(d => canGo(g.x, g.y, d) && (g.dir ? d !== OPP[g.dir] : true));
+    if (g.state === 'eyes') {
+      let best = null, bd = 1e9;
+      for (const d of ORDER) if (canGo(g.x, g.y, d)) { const nx = (g.x + DIRS[d][0] + W) % W, ny = g.y + DIRS[d][1], v = DM[ny * W + nx]; if (v >= 0 && v < bd) { bd = v; best = d; } }
+      g.dir = best; return;
+    }
+    if (!opts.length) { g.dir = g.dir ? OPP[g.dir] : null; if (g.dir && !canGo(g.x, g.y, g.dir)) g.dir = null; return; }
+    if (st.fright > 0) { g.dir = opts[Math.floor(st.rnd() * opts.length)]; return; }
+    const t = target(st, g); let best = opts[0], bd = 1e9;
+    for (const d of opts) { const nx = g.x + DIRS[d][0], ny = g.y + DIRS[d][1], v = (nx - t[0]) ** 2 + (ny - t[1]) ** 2; if (v < bd - 1e-9) { bd = v; best = d; } }
+    g.dir = best;
+  }
+  function adv(st, e, dist, isPac) {
+    let guard = 0;
+    while (dist > 1e-9 && guard++ < 20) {
+      if (!e.dir) { if (isPac) pacDecide(st); else ghostDecide(st, e); if (!e.dir) return; }
+      const rem = 1 - e.prog;
+      if (dist < rem) { e.prog += dist; return; }
+      dist -= rem; e.prog = 0;
+      const d = DIRS[e.dir]; e.x = (e.x + d[0] + W) % W; e.y += d[1];
+      if (isPac) { eatAt(st); if (st.pac !== e) return; pacDecide(st); } else ghostDecide(st, e);
+    }
+  }
+  const pos = e => { const d = e.dir ? DIRS[e.dir] : [0, 0]; return [e.x + d[0] * e.prog, e.y + d[1] * e.prog]; };
+  function die(st) { st.lives--; st.dying = 1.6; st.ev.push('die'); }
+  function sub(st, dt) {
+    st.t += dt;
+    if (st.dying > 0) { st.dying -= dt; if (st.dying <= 0) { if (st.lives <= 0) { st.over = true; st.ev.push('over'); } else resetActors(st); } return; }
+    if (st.ready > 0) { st.ready -= dt; return; }
+    const m = mult(st);
+    st.phaseT += dt;
+    st.scatter = st.cfg.scatter && ((st.phaseT % 27) < 7) && st.level < 5 ? true : false;
+    if (st.fright > 0) { st.fright -= dt; if (st.fright < 0) st.fright = 0; }
+    adv(st, st.pac, st.cfg.ps * dt, true);
+    for (const g of st.gh) {
+      if (g.state === 'pen') { g.timer -= dt; if (g.timer <= 0) { g.state = 'on'; g.x = out[0]; g.y = out[1]; g.prog = 0; g.dir = st.rnd() < 0.5 ? 'L' : 'R'; } continue; }
+      let sp = st.cfg.gs * m;
+      if (g.state === 'eyes') sp = 13; else if (st.fright > 0) sp = 4 * (st.cfg.gs / 6.6);
+      adv(st, g, sp * dt, false);
+      if (g.state === 'eyes' && g.x === out[0] && g.y === out[1] && g.prog === 0) { g.state = 'pen'; g.timer = 1.5; g.dir = null; }
+    }
+    const [px, py] = pos(st.pac);
+    for (const g of st.gh) {
+      if (g.state === 'pen' || g.state === 'eyes') continue;
+      const [gx, gy] = pos(g);
+      let dx = Math.abs(gx - px); if (dx > W / 2) dx = W - dx;
+      if (dx * dx + (gy - py) ** 2 < 0.45 * 0.45 * 2) {
+        if (st.fright > 0) { st.chain++; st.score += 100 * (1 << st.chain); g.state = 'eyes'; st.ev.push('eatghost'); }
+        else { die(st); return; }
+      }
+    }
+  }
+  function step(st, dt) { if (st.over) return; let r = dt; while (r > 1e-9) { const s = Math.min(r, 0.02); sub(st, s); r -= s; if (st.over) return; } }
+  return { W, H, MAZE, DIRS, ORDER, OPP, CFG, CORNERS, startTile, door, pens, out, cell, open, canGo, newGame, step, setDir, pos, totalPellets, DM };
+})();
+if (typeof module !== 'undefined') module.exports = PAC;
+</script>
+
+<script id="pacui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const P = PAC, KEY = 'pac-fa-v1', view = $('pacView'), canvas = $('pCanvas'), g = canvas.getContext('2d');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('pacman.mode');
+  let best = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
+  const GC = ['#e6322b', '#ff9ad5', '#2bd0e6', '#ff9a1a'];
+  let st = null, phase = 'ready', raf = 0, last = 0, T = 16, PAL = null, dots = 0;
+
+  function pal() { if (PAL) return PAL; const c = getComputedStyle(document.documentElement), v = n => c.getPropertyValue(n).trim(); PAL = { bg: v('--cellbg'), wall: v('--pen'), ink: v('--ink'), soft: v('--ink-soft'), yel: v('--yellow') }; return PAL; }
+  function veil(msg, label, fn) { const v = $('pvVeil'); if (!msg) { v.hidden = true; return; } $('pvMsg').textContent = msg; const b = $('pvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false; }
+  function hud() {
+    $('pScore').textContent = fa(st.score); $('pLives').textContent = fa(Math.max(0, st.lives)); $('pLevel').textContent = fa(st.level);
+    $('pPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
+  }
+  function resize() {
+    const w = canvas.clientWidth; if (!w) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1); T = Math.max(8, Math.floor(w * dpr / P.W));
+    canvas.width = T * P.W; canvas.height = T * P.H; if (st) draw();
+  }
+  const wall = (x, y) => P.cell(x, y) === '#' && y >= 0 && y < P.H && x >= 0 && x < P.W;
+  function drawGhost(gh, now) {
+    const [x, y] = P.pos(gh), cx = (x + 0.5) * T, cy = (y + 0.5) * T, r = T * 0.42;
+    const eyes = gh.state === 'eyes', fr = st.fright > 0 && gh.state === 'on', flash = fr && st.fright < 2 && Math.floor(now / 200) % 2;
+    if (!eyes) {
+      g.fillStyle = fr ? (flash ? '#ffffff' : '#2d4bff') : GC[gh.i % 4];
+      g.beginPath(); g.arc(cx, cy - r * 0.1, r, Math.PI, 0); g.lineTo(cx + r, cy + r * 0.9);
+      const n = 3, w = 2 * r / n;
+      for (let i = 0; i < n; i++) { const x0 = cx + r - i * w; g.lineTo(x0 - w / 2, cy + r * (Math.floor(now / 150) % 2 ? 0.5 : 0.7)); g.lineTo(x0 - w, cy + r * 0.9); }
+      g.closePath(); g.fill();
+    }
+    g.fillStyle = '#fff';
+    [-1, 1].forEach(s => { g.beginPath(); g.arc(cx + s * r * 0.4, cy - r * 0.2, r * 0.28, 0, 6.2832); g.fill(); });
+    g.fillStyle = fr && !eyes ? '#ffcf9a' : '#102060';
+    const d = gh.dir ? P.DIRS[gh.dir] : [0, 0];
+    [-1, 1].forEach(s => { g.beginPath(); g.arc(cx + s * r * 0.4 + d[0] * r * 0.12, cy - r * 0.2 + d[1] * r * 0.12, r * 0.13, 0, 6.2832); g.fill(); });
+  }
+  function draw(now) {
+    now = now || performance.now();
+    const p = pal();
+    g.fillStyle = p.bg; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = p.wall;
+    const m = Math.max(1, Math.round(T * 0.12));
+    for (let y = 0; y < P.H; y++) for (let x = 0; x < P.W; x++) {
+      if (P.MAZE[y][x] === '#') g.fillRect(x * T + m, y * T + m, T - 2 * m, T - 2 * m), [[1, 0], [0, 1]].forEach(([dx, dy]) => { if (x + dx < P.W && y + dy < P.H && P.MAZE[y + dy][x + dx] === '#') g.fillRect(x * T + (dx ? T - m : m), y * T + (dy ? T - m : m), dx ? 2 * m : T - 2 * m, dy ? 2 * m : T - 2 * m); });
+      else if (P.MAZE[y][x] === '-') { g.fillStyle = '#ff9ad5'; g.fillRect(x * T, y * T + T * 0.4, T, T * 0.2); g.fillStyle = p.wall; }
+    }
+    for (let y = 0; y < P.H; y++) for (let x = 0; x < P.W; x++) {
+      const v = st.pel[y * P.W + x]; if (!v) continue;
+      g.fillStyle = p.ink; g.beginPath();
+      if (v === 1) g.arc((x + 0.5) * T, (y + 0.5) * T, T * 0.1, 0, 6.2832);
+      else if (Math.floor(now / 250) % 2 || phase !== 'run') g.arc((x + 0.5) * T, (y + 0.5) * T, T * 0.28, 0, 6.2832);
+      g.fill();
+    }
+    const [px, py] = P.pos(st.pac), cx = (px + 0.5) * T, cy = (py + 0.5) * T, r = T * 0.44;
+    const ang = { R: 0, D: Math.PI / 2, L: Math.PI, U: -Math.PI / 2 }[st.pac.face] || 0;
+    let mouth = st.dying > 0 ? Math.min(Math.PI, (1.6 - st.dying) * 2.2) : (phase === 'run' && st.pac.dir ? Math.abs(Math.sin(now / 70)) * 0.7 : 0.35);
+    g.fillStyle = p.yel; g.beginPath();
+    if (mouth >= Math.PI - 0.01) { /* gone */ } else { g.moveTo(cx, cy); g.arc(cx, cy, r, ang + mouth, ang + 2 * Math.PI - mouth); g.closePath(); g.fill(); }
+    if (st.dying <= 0) st.gh.forEach(gh => { if (gh.state !== 'pen') drawGhost(gh, now); else { /* in pen */ const pp = P.pens[gh.i % 3 || 0]; const f = { x: pp[0], y: pp[1], dir: null, prog: 0, state: 'on', i: gh.i }; drawGhost(f, now); } });
+    if (st.ready > 0 && st.dying <= 0 && phase === 'run') { g.fillStyle = p.yel; g.font = 'bold ' + Math.round(T * 0.9) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('آماده!', canvas.width / 2, 11 * T + T * 0.3); }
+  }
+  function newGame() {
+    cancelAnimationFrame(raf); st = P.newGame(mode(), Math.random); phase = 'ready'; last = 0; dots = 0; resize(); draw(); hud();
+    veil('همه نقطه‌ها را بخورید و از روح‌ها فرار کنید.', 'شروع', start);
+  }
+  function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
+  function pause() { if (phase !== 'run') return; phase = 'pause'; cancelAnimationFrame(raf); hud(); draw(); veil('مکث', 'ادامه', start); }
+  function toggle() { if (phase === 'run') pause(); else if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'over') newGame(); }
+  function finish() {
+    phase = 'over'; cancelAnimationFrame(raf); draw();
+    const m = mode(); let rec = false;
+    if (st.score > (best[m] || 0)) { best[m] = st.score; rec = true; save(); }
+    hud(); veil('بازی تمام شد. امتیاز: ' + fa(st.score) + (rec ? ' · رکورد جدید' : ' · رکورد: ' + fa(best[m] || 0)), 'بازی دوباره', newGame);
+  }
+  function loop(ts) {
+    if (phase !== 'run') return;
+    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    P.step(st, dt);
+    let h = false;
+    for (const e of st.ev) {
+      if (e === 'dot') { if ((dots++ % 3) === 0) fx('click', 2); h = true; } else if (e === 'power') { fx('spring', 1.2); h = true; }
+      else if (e === 'eatghost') { fx('ring'); h = true; } else if (e === 'die') { fx('bad'); h = true; }
+      else if (e === 'clear') { fx('win'); h = true; } else if (e === 'life') { fx('ding'); h = true; }
+    }
+    st.ev.length = 0; if (h) hud();
+    draw(ts);
+    if (st.over) return finish();
+    raf = requestAnimationFrame(loop);
+  }
+  function dir(d) { if (phase === 'ready') start(); if (phase === 'pause') start(); if (phase !== 'run') return; P.setDir(st, d); }
+  const MAP = { ArrowLeft: 'L', KeyA: 'L', ArrowRight: 'R', KeyD: 'R', ArrowUp: 'U', KeyW: 'U', ArrowDown: 'D', KeyS: 'D' };
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (MAP[e.code]) { e.preventDefault(); if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur(); dir(MAP[e.code]); }
+    else if (e.code === 'KeyP') { e.preventDefault(); toggle(); }
+  });
+  let sx = 0, sy = 0, sid = -1;
+  canvas.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; sid = e.pointerId; if (phase === 'ready') start(); });
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerId !== sid) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    dir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U')); sx = e.clientX; sy = e.clientY;
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { sid = -1; }));
+  [['pU', 'U'], ['pL', 'L'], ['pD', 'D'], ['pR', 'R']].forEach(([id, d]) => $(id).addEventListener('pointerdown', e => { e.preventDefault(); dir(d); }));
+  $('pNew').onclick = newGame; $('pPause').onclick = toggle;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
+  window.addEventListener('resize', resize);
+  SET.on(k => { if (k === 'pacman.mode') newGame(); if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  window.PACUI = { enter() { if (!st) newGame(); else resize(); }, _state: () => ({ st, phase }) };
+})();
+</script>
+
+<script id="checkcore">
+/* ---------- چکرز (دما): منطق خالص ---------- */
+const CHECKERS = (function () {
+  /* خانه‌ها: r*8+c. مهره‌ها: ۱ سرباز بازیکن (پایین، رو به بالا)، ۲ شاه بازیکن، ۱- و ۲- برای حریف */
+  const sideOf = p => (p > 0 ? 1 : p < 0 ? -1 : 0);
+  const UP = [[-1, -1], [-1, 1]], DN = [[1, -1], [1, 1]], ALL = UP.concat(DN);
+  const dirsFor = p => (Math.abs(p) === 2 ? ALL : p > 0 ? UP : DN);
+  function newBoard() {
+    const b = new Array(64).fill(0);
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) { if (r < 3) b[r * 8 + c] = -1; else if (r > 4) b[r * 8 + c] = 1; }
+    return b;
+  }
+  function jumps(b, i, p, caps, path, out, start) {
+    const r = (i / 8) | 0, c = i % 8; let any = false;
+    for (const [dr, dc] of dirsFor(p)) {
+      const lr = r + 2 * dr, lc = c + 2 * dc;
+      if (lr < 0 || lr > 7 || lc < 0 || lc > 7) continue;
+      const m = (r + dr) * 8 + c + dc, l = lr * 8 + lc;
+      if (sideOf(b[m]) !== -sideOf(p) || caps.indexOf(m) >= 0) continue;
+      if (b[l] !== 0 && l !== start) continue;
+      any = true;
+      const crown = Math.abs(p) === 1 && ((p > 0 && lr === 0) || (p < 0 && lr === 7));
+      const ncaps = caps.concat(m), npath = path.concat(l);
+      if (crown) out.push({ from: start, path: npath, caps: ncaps });
+      else jumps(b, l, p, ncaps, npath, out, start);
+    }
+    if (!any && caps.length) out.push({ from: start, path, caps });
+  }
+  function moves(b, side) {
+    const caps = [], simple = [];
+    for (let i = 0; i < 64; i++) {
+      const p = b[i]; if (sideOf(p) !== side) continue;
+      jumps(b, i, p, [], [], caps, i);
+      if (caps.length) continue;
+      const r = (i / 8) | 0, c = i % 8;
+      for (const [dr, dc] of dirsFor(p)) { const nr = r + dr, nc = c + dc; if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue; if (b[nr * 8 + nc] === 0) simple.push({ from: i, path: [nr * 8 + nc], caps: [] }); }
+    }
+    return caps.length ? caps : simple;
+  }
+  function apply(b, m) {
+    const nb = b.slice(); let p = nb[m.from]; nb[m.from] = 0; m.caps.forEach(x => { nb[x] = 0; });
+    const dest = m.path[m.path.length - 1], r = (dest / 8) | 0;
+    if (Math.abs(p) === 1 && ((p > 0 && r === 0) || (p < 0 && r === 7))) p *= 2;
+    nb[dest] = p; return nb;
+  }
+  const crowned = (b, m) => Math.abs(b[m.from]) === 1 && Math.abs(apply(b, m)[m.path[m.path.length - 1]]) === 2;
+  function evalBoard(b) {
+    let s = 0;
+    for (let i = 0; i < 64; i++) {
+      const p = b[i]; if (!p) continue;
+      const r = (i / 8) | 0, c = i % 8, sd = sideOf(p), cen = 3.5 - Math.abs(c - 3.5);
+      let v;
+      if (Math.abs(p) === 2) v = 175 + cen * 3;
+      else { const adv = sd > 0 ? 7 - r : r; v = 100 + adv * 5 + cen * 2 + ((sd > 0 && r === 7) || (sd < 0 && r === 0) ? 8 : 0); }
+      s += sd * v;
+    }
+    return s;
+  }
+  function negamax(b, side, depth, alpha, beta, ply) {
+    const ms = moves(b, side);
+    if (!ms.length) return -100000 + ply;
+    if (depth <= 0 && (ply > 12 || !ms[0].caps.length)) return side * evalBoard(b);
+    let best = -Infinity;
+    for (const m of ms) {
+      const v = -negamax(apply(b, m), -side, depth - 1, -beta, -alpha, ply + 1);
+      if (v > best) best = v;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+  const LEVEL = { easy: { depth: 2, noise: 60 }, medium: { depth: 5, noise: 8 }, hard: { depth: 7, noise: 0 } };
+  function pick(b, side, level, rnd) {
+    const ms = moves(b, side); if (!ms.length) return null;
+    if (ms.length === 1) return ms[0];
+    const L = LEVEL[level] || LEVEL.medium; let best = null, bv = -Infinity;
+    for (const m of ms) {
+      const v = -negamax(apply(b, m), -side, L.depth - 1, -Infinity, Infinity, 1) + rnd() * L.noise;
+      if (v > bv) { bv = v; best = m; }
+    }
+    return best;
+  }
+  const count = (b, side) => { let n = 0; for (const p of b) if (sideOf(p) === side) n++; return n; };
+  return { newBoard, moves, apply, pick, count, sideOf, crowned, evalBoard };
+})();
+if (typeof module !== 'undefined') module.exports = CHECKERS;
+</script>
+
+<script id="checkui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const C = CHECKERS, KEY = 'check-fa-v1', view = $('chkView'), grid = $('cGrid');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('checkers.mode');
+  let rec = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') rec = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} };
+  let gen = 0, animating = false, b = null, side = 1, legal = [], sel = -1, prefix = [], cands = [], over = false, thinking = false, last = [], noProg = 0, timer = 0, cells = [];
+
+  function veil(msg, label, fn) { const v = $('cvVeil'); if (!msg) { v.hidden = true; return; } $('cvMsg').textContent = msg; const x = $('cvBtn'); x.textContent = label; x.onclick = fn; v.hidden = false; }
+  function build() {
+    grid.innerHTML = ''; cells = [];
+    for (let i = 0; i < 64; i++) {
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'ck ' + (((i / 8 | 0) + i % 8) % 2 ? 'dk' : 'lt'); d.dataset.i = i;
+      d.setAttribute('aria-label', 'خانه ' + fa((i / 8 | 0) + 1) + '،' + fa(i % 8 + 1));
+      if (((i / 8 | 0) + i % 8) % 2 === 0) d.tabIndex = -1;
+      d.addEventListener('click', () => tap(i)); grid.appendChild(d); cells.push(d);
+    }
+  }
+  function targets() {
+    const t = new Set();
+    if (sel < 0) return t;
+    cands.forEach(m => t.add(m.path[prefix.length]));
+    return t;
+  }
+  function paint() {
+    const movable = new Set(legal.map(m => m.from)), tg = targets();
+    for (let i = 0; i < 64; i++) {
+      const p = b[i], d = cells[i];
+      d.className = d.className.replace(/ (sel|tg|mv|lm|cap)\b/g, '');
+      if (p) {
+        let pc = d.firstChild; if (!pc) { pc = document.createElement('span'); d.appendChild(pc); }
+        pc.className = 'pc ' + (p > 0 ? 'me' : 'op') + (Math.abs(p) === 2 ? ' king' : '');
+      } else if (d.firstChild) d.removeChild(d.firstChild);
+      if (i === sel) d.className += ' sel';
+      if (tg.has(i)) d.className += ' tg';
+      if (!over && !thinking && movable.has(i) && sel < 0 && humanTurn()) d.className += ' mv';
+      if (last.indexOf(i) >= 0) d.className += ' lm';
+    }
+    const n1 = C.count(b, 1), n2 = C.count(b, -1);
+    $('cMe').textContent = fa(n1); $('cOp').textContent = fa(n2);
+    $('cTurn').textContent = over ? '—' : thinking ? 'فکر می‌کند…' : side === 1 ? (mode() === 'duo' ? 'قرمز' : 'شما') : (mode() === 'duo' ? 'آبی' : 'حریف');
+  }
+  const humanTurn = () => mode() === 'duo' || side === 1;
+  function newGame() {
+    if (!cells.length) build();
+    clearTimeout(timer); gen++; animating = false; thinking = false; b = C.newBoard(); side = 1; sel = -1; prefix = []; cands = []; over = false; last = []; noProg = 0;
+    legal = C.moves(b, side); veil(''); paint();
+  }
+  function finish(winner) {
+    over = true; paint(); const m = mode(); let msg;
+    if (winner === 0) { msg = 'مساوی شد.'; fx('ok'); if (m !== 'duo') { rec[m] = rec[m] || { w: 0, l: 0, d: 0 }; rec[m].d++; save(); } }
+    else if (m === 'duo') { msg = (winner === 1 ? 'قرمز' : 'آبی') + ' برنده شد!'; fx('win'); }
+    else { rec[m] = rec[m] || { w: 0, l: 0, d: 0 }; if (winner === 1) { rec[m].w++; msg = 'شما بردید!'; fx('win'); } else { rec[m].l++; msg = 'حریف برد.'; fx('bad'); } save(); }
+    if (m !== 'duo' && rec[m]) msg += ' · برد ' + fa(rec[m].w) + '، باخت ' + fa(rec[m].l) + '، مساوی ' + fa(rec[m].d);
+    veil(msg, 'بازی دوباره', newGame);
+  }
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* پرش مهره از خانه‌ای به خانه بعدی؛ مهره‌های گرفته‌شده هنگام رسیدن محو می‌شوند */
+  function play(m) {
+    const src = cells[m.from], pc = src && src.firstChild;
+    if (reduce || !pc || !view || view.hidden) return commit(m);
+    const my = gen, r0 = src.getBoundingClientRect(); let k = 0;
+    animating = true; sel = -1; prefix = []; cands = []; paint();
+    src.classList.add('anim'); pc.classList.add('slide');
+    const stepFn = () => {
+      if (my !== gen) return;
+      if (k >= m.path.length) { animating = false; src.classList.remove('anim'); return commit(m); }
+      const to = cells[m.path[k]].getBoundingClientRect();
+      pc.style.transform = 'translate(' + (to.left - r0.left) + 'px,' + (to.top - r0.top) + 'px)';
+      const cap = m.caps[k]; if (cap !== undefined && cells[cap].firstChild) { const cp = cells[cap].firstChild; setTimeout(() => { cp.style.transition = 'opacity .15s, transform .15s'; cp.style.opacity = '0'; cp.style.transform = 'scale(.4)'; }, 120); fx('click', 1.5); }
+      k++; setTimeout(stepFn, 260);
+    };
+    requestAnimationFrame(stepFn);
+  }
+  function commit(m) {
+    const man = Math.abs(b[m.from]) === 1, crown = C.crowned(b, m);
+    b = C.apply(b, m); last = [m.from].concat(m.path); sel = -1; prefix = []; cands = [];
+    noProg = (m.caps.length || man) ? 0 : noProg + 1;
+    fx(crown ? 'ring' : m.caps.length ? 'coin' : 'ok', m.caps.length > 1 ? 1.2 : 1);
+    side = -side; legal = C.moves(b, side);
+    if (!legal.length) return finish(-side);
+    if (noProg >= 80) return finish(0);
+    paint();
+    if (mode() !== 'duo' && side === -1) {
+      thinking = true; paint();
+      timer = setTimeout(() => {
+        thinking = false;
+        if (over) return;
+        const mv = C.pick(b, -1, mode(), Math.random); if (!mv) return finish(1);
+        play(mv);
+      }, 350);
+    }
+  }
+  function tap(i) {
+    if (over || thinking || animating || !humanTurn()) return;
+    if (sel >= 0 && targets().has(i)) {
+      prefix.push(i); cands = cands.filter(m => m.path[prefix.length - 1] === i);
+      const fin = cands.find(m => m.path.length === prefix.length);
+      if (fin) return play(fin);
+      fx('click', 1.3); paint(); return;
+    }
+    if (prefix.length) return;  // وسط پرش چندتایی فقط ادامه مسیر
+    const mine = legal.filter(m => m.from === i);
+    if (mine.length) { sel = i; cands = mine; prefix = []; fx('click'); paint(); }
+    else { if (sel >= 0) { sel = -1; cands = []; paint(); } else if (b[i] && C.sideOf(b[i]) === side) { fx('bad', 0.7); } }
+  }
+  $('cNew').onclick = newGame;
+  SET.on(k => { if (k === 'checkers.mode') newGame(); });
+  window.CHECKUI = { enter() { if (!b) newGame(); }, _state: () => ({ b, side, over }) };
+})();
+</script>
+
 <script id="modes">
 (function () {
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.seg.mode[data-set]'));
@@ -3547,7 +5491,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -3569,6 +5513,13 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     if (n === 'bounce') window.BOUNCE.enter();
     if (n === 'dino') window.DINO.enter();
     if (n === 'race') window.RACE.enter();
+    if (n === 'wordle') window.WORDLE.enter();
+    if (n === 'g2048') window.G2048UI.enter();
+    if (n === 'mem') window.MEMUI.enter();
+    if (n === 'brk') window.BREAKUI.enter();
+    if (n === 'tet') window.TETUI.enter();
+    if (n === 'pac') window.PACUI.enter();
+    if (n === 'chk') window.CHECKUI.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -3617,7 +5568,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
   $('setBack').addEventListener('click', () => { if (!busy) show(prev && prev !== 'settings' ? prev : 'menu'); });
   document.addEventListener('keydown', e => {
     if (views.menu.hidden || busy || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'race', Digit7: 'settings', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'race', Numpad7: 'settings' }[e.code];
+    const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'race', Digit7: 'wordle', Digit8: 'g2048', Digit9: 'mem', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'race', Numpad7: 'wordle', Numpad8: 'g2048', Numpad9: 'mem' }[e.code];
     if (k) choose(k);
   });
   show('menu');
