@@ -1,6 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>کاباره گیرت</title>
-<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. سیزده بازی دارد: سودوکو، مین‌روب ویندوز ۷، مار، بونس (توپ نوکیا)، دایناسور آفلاین کروم، رعد (مسابقه ماشین شبیه Raging Thunder)، وردل فارسی روزانه، ۲۰۴۸، حافظه (پیدا کردن جفت‌ها، دو نفره)، آجرشکن، تتریس، پک‌من و چکرز (دما، با کامپیوتر یا دو نفره). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
+<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. سیزده بازی (چکرز و حافظه آنلاین با دوست) دارد: سودوکو، مین‌روب ویندوز ۷، مار، بونس (توپ نوکیا)، دایناسور آفلاین کروم، رعد (مسابقه ماشین شبیه Raging Thunder)، وردل فارسی روزانه، ۲۰۴۸، حافظه (پیدا کردن جفت‌ها، دو نفره)، آجرشکن، تتریس، پک‌من و چکرز (دما، با کامپیوتر یا دو نفره). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -143,6 +142,12 @@
     background:var(--cellbg);border:0.25rem solid #000;border-radius:0.375rem;text-align:center;padding:1rem;box-shadow:0 0 0 0.125rem var(--rim);
   }
   .veil p{margin:0;font-weight:800;font-size:1.25rem;color:var(--yellow)}
+  .onl{display:flex;flex-direction:column;gap:0.5rem;background:var(--hintbg);border:0.1875rem solid #000;border-radius:0.5rem;padding:0.625rem 0.75rem;box-shadow:0 0.25rem 0 #000}
+  .onl-st{margin:0;font-size:.875rem;text-align:center;line-height:1.5;min-height:1.5em}
+  .onl-lobby,.onl-code,.onl-lv{display:flex;gap:0.5rem;align-items:center;justify-content:center;flex-wrap:wrap}
+  .onl-or{color:var(--ink-soft);font-size:.8125rem}
+  .onl-in{width:5.5rem;min-width:0;text-align:center;font:inherit;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:0.375rem 0.5rem;border:0.1875rem solid #000;border-radius:0.375rem;background:var(--cellbg);color:var(--ink)}
+  .onl-code b{font-size:1.5rem;letter-spacing:.25em;color:var(--yellow)}
 
   .hintbox{
     display:flex;flex-direction:column;gap:0.75rem;background:var(--hintbg);border:0.1875rem solid #000;border-radius:0.5rem;
@@ -576,6 +581,14 @@
     body.fs #g2048View .tpad{width:10rem;flex-direction:row;flex-wrap:wrap}
   }
   @media (prefers-reduced-motion:no-preference){body.fs .view:not([hidden]){animation:fsin .18s ease-out}@keyframes fsin{from{opacity:.4}to{opacity:1}}}
+
+  /* ---------- تنظیمات داخل هر بازی ---------- */
+  .gset-body{display:flex;flex-direction:column;gap:1rem;padding:0.25rem 0 0.5rem}
+  .gset-body .seg.opt{box-shadow:0 0.1875rem 0 #000}
+  .gset .shint{display:block}
+  @media (max-width:360px){#musicLbl{display:none}.audio{gap:0.5rem;padding-inline:0.5rem}.audio .btn{padding:0.375rem 0.5rem}.audio input[type=range]{min-width:3rem}}
+  .view.hc .wtile.c,.view.hc .wkey.c{background:#ff8a1a;border-color:#ff8a1a;color:#1a0c00}
+  .view.hc .wtile.p,.view.hc .wkey.p{background:#59b4ff;border-color:#59b4ff;color:#001428}
 </style>
 
 <main class="app">
@@ -583,7 +596,7 @@
     <button class="btn small" id="homeBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg><span>منو</span></button>
     <button class="btn small" id="fsBtn" type="button" aria-label="تمام‌صفحه" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="btn small" id="setBtn" type="button" aria-label="تنظیمات" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    <button class="btn small" id="musicBtn" type="button" aria-pressed="true">
+    <button class="btn small" id="musicBtn" type="button" aria-label="موسیقی" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span id="musicLbl">صدا روشن</span>
     </button>
@@ -727,6 +740,28 @@
 
   <div class="pad" id="pad"></div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="srow">
+        <span class="slabel">سقف اشتباه</span>
+        <div class="seg opt" data-set="sudoku.maxMistakes" style="--n:4">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="10">۱۰</button>
+          <button type="button" data-v="0">نامحدود</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">ارقام فارسی</span><button class="sw" type="button" role="switch" data-bool="sudoku.persian" aria-checked="false" aria-label="ارقام فارسی"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش ردیف، ستون و مربع خانه انتخابی</span><button class="sw" type="button" role="switch" data-bool="sudoku.hlPeers" aria-checked="true" aria-label="نمایش ردیف، ستون و مربع"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش ارقام هم‌شکل</span><button class="sw" type="button" role="switch" data-bool="sudoku.hlSame" aria-checked="true" aria-label="نمایش ارقام هم‌شکل"></button></div>
+      <div class="stoggle"><span class="slabel">پاک شدن خودکار یادداشت‌ها</span><button class="sw" type="button" role="switch" data-bool="sudoku.autoNotes" aria-checked="true" aria-label="پاک شدن خودکار یادداشت‌ها"></button></div>
+          <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
   <details class="rules">
     <summary>قوانین و راهنمای بازی</summary>
     <h2>قوانین</h2>
@@ -807,6 +842,25 @@
       <label class="chk"><input type="checkbox" id="mMarks"> نشان سؤال (؟)</label>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="stoggle"><span class="slabel">اولین کلیک امن</span><button class="sw" type="button" role="switch" data-bool="mine.safeFirst" aria-checked="true" aria-label="اولین کلیک امن"></button></div>
+      <div class="stoggle"><span class="slabel">نشان سؤال (؟)</span><button class="sw" type="button" role="switch" data-bool="mine.marks" aria-checked="false" aria-label="نشان سؤال"></button></div>
+      <div class="srow">
+        <span class="slabel">مدت نگه داشتن انگشت برای پرچم</span>
+        <div class="seg opt" data-set="mine.longPress" style="--n:3">
+          <button type="button" data-v="250">کوتاه</button>
+          <button type="button" data-v="380">متوسط</button>
+          <button type="button" data-v="550">بلند</button>
+        </div>
+      </div>
+          <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای مین‌روب</summary>
       <h2>هدف</h2>
@@ -881,6 +935,34 @@
       <label class="chk"><input type="checkbox" id="sWrap"> عبور از دیوار</label>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="snake.level" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="mid">متوسط</button>
+          <button type="button" data-v="fast">سریع</button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="slabel">اندازه زمین</span>
+        <div class="seg opt" data-set="snake.cells" style="--n:3">
+          <button type="button" data-v="15">کوچک</button>
+          <button type="button" data-v="20">متوسط</button>
+          <button type="button" data-v="25">بزرگ</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">عبور از دیوار</span><button class="sw" type="button" role="switch" data-bool="snake.wrap" aria-checked="false" aria-label="عبور از دیوار"></button></div>
+      <div class="stoggle"><span class="slabel">نمایش دکمه‌های جهت</span><button class="sw" type="button" role="switch" data-bool="snake.dpad" aria-checked="true" aria-label="نمایش دکمه‌های جهت"></button></div>
+      <span class="shint">تغییر سرعت، اندازه زمین یا دیوار، بازی مار فعلی را از نو شروع می‌کند.</span>
+          <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای مار</summary>
       <h2>هدف</h2>
@@ -1052,6 +1134,77 @@
         </div>
       </div>
       <span class="shint">مسیر و حالت بازی را بالای خود بازی عوض کنید. تغییر دور، مسابقه را از نو شروع می‌کند.</span>
+      <div class="stoggle"><span class="slabel">صدای موتور ماشین</span><button class="sw" type="button" role="switch" data-bool="race.engine" aria-checked="true" aria-label="صدای موتور ماشین"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>۲۰۴۸</h2>
+      <div class="stoggle"><span class="slabel">انیمیشن کاشی‌ها</span><button class="sw" type="button" role="switch" data-bool="g2048.anim" aria-checked="true" aria-label="انیمیشن کاشی‌ها"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>حافظه</h2>
+      <div class="stoggle"><span class="slabel">نمایش کوتاه همه کارت‌ها در شروع</span><button class="sw" type="button" role="switch" data-bool="memory.peek" aria-checked="false" aria-label="نمایش کوتاه همه کارت‌ها در شروع"></button></div>
+      <div class="srow">
+        <span class="slabel">اندازه</span>
+        <div class="seg opt" data-set="memory.size" style="--n:3">
+          <button type="button" data-v="small">کوچک</button>
+          <button type="button" data-v="medium">متوسط</button>
+          <button type="button" data-v="large">بزرگ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sgroup">
+      <h2>آجرشکن</h2>
+      <div class="srow">
+        <span class="slabel">تعداد جان</span>
+        <div class="seg opt" data-set="breakout.lives" style="--n:3">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="9">۹</button>
+        </div>
+      </div>
+      <span class="shint">تغییر تعداد جان، بازی را از نو شروع می‌کند.</span>
+    </section>
+
+    <section class="sgroup">
+      <h2>تتریس</h2>
+      <div class="stoggle"><span class="slabel">نمایش سایه قطعه</span><button class="sw" type="button" role="switch" data-bool="tetris.ghost" aria-checked="true" aria-label="نمایش سایه قطعه"></button></div>
+      <div class="srow">
+        <span class="slabel">مرحله شروع</span>
+        <div class="seg opt" data-set="tetris.level" style="--n:3">
+          <button type="button" data-v="1">۱</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="10">۱۰</button>
+        </div>
+      </div>
+      <span class="shint">مرحله بالاتر یعنی قطعه‌ها از اول تندتر می‌افتند.</span>
+    </section>
+
+    <section class="sgroup">
+      <h2>پک‌من</h2>
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="pacman.speed" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="normal">معمولی</button>
+          <button type="button" data-v="fast">تند</button>
+        </div>
+      </div>
+      <span class="shint">تغییر سرعت، بازی را از نو شروع می‌کند.</span>
+      <div class="stoggle"><span class="slabel">نمایش دکمه‌های جهت</span><button class="sw" type="button" role="switch" data-bool="pacman.dpad" aria-checked="true" aria-label="نمایش دکمه‌های جهت"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>چکرز</h2>
+      <div class="stoggle"><span class="slabel">راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد</span><button class="sw" type="button" role="switch" data-bool="checkers.hints" aria-checked="true" aria-label="راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد"></button></div>
+      <div class="stoggle"><span class="slabel">انیمیشن حرکت مهره‌ها</span><button class="sw" type="button" role="switch" data-bool="checkers.anim" aria-checked="true" aria-label="انیمیشن حرکت مهره‌ها"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>وردل</h2>
+      <div class="stoggle"><span class="slabel">رنگ‌های پرکنتراست (برای کم‌دیدن رنگ‌ها)</span><button class="sw" type="button" role="switch" data-bool="wordle.contrast" aria-checked="false" aria-label="رنگ‌های پرکنتراست (برای کم‌دیدن رنگ‌ها)"></button></div>
     </section>
 
     <button class="btn" id="setReset" type="button">بازنشانی همه تنظیمات</button>
@@ -1094,6 +1247,24 @@
       <button class="cbtn jump" id="bJump" type="button" aria-label="پرش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>پرش</span></button>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="srow">
+        <span class="slabel">تعداد جان</span>
+        <div class="seg opt" data-set="bounce.lives" style="--n:3">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="9">۹</button>
+        </div>
+      </div>
+      <span class="shint">تغییر تعداد جان، بازی بونس را از مرحله اول شروع می‌کند.</span>
+          <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای بونس</summary>
       <h2>هدف</h2>
@@ -1154,6 +1325,24 @@
       <button class="cbtn jump" id="dJump" type="button" aria-label="پرش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>پرش</span></button>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="dino.speed" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="normal">معمولی</button>
+          <button type="button" data-v="fast">سریع</button>
+        </div>
+      </div>
+      <span class="shint">تغییر سرعت، بازی دایناسور را از نو شروع می‌کند.</span>
+          <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای دایناسور</summary>
       <h2>هدف</h2>
@@ -1220,6 +1409,25 @@
       </div>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+
+      <div class="srow">
+        <span class="slabel">تعداد دور مسابقه</span>
+        <div class="seg opt" data-set="race.laps" style="--n:3">
+          <button type="button" data-v="2">۲</button>
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+        </div>
+      </div>
+      <span class="shint">مسیر و حالت بازی را بالای خود بازی عوض کنید. تغییر دور، مسابقه را از نو شروع می‌کند.</span>
+          <div class="stoggle"><span class="slabel">صدای موتور ماشین</span><button class="sw" type="button" role="switch" data-bool="race.engine" aria-checked="true" aria-label="صدای موتور ماشین"></button></div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای رعد</summary>
       <h2>هدف</h2>
@@ -1284,6 +1492,15 @@
       <div class="wdist" id="wDist"></div>
     </div>
 
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">رنگ‌های پرکنتراست (برای کم‌دیدن رنگ‌ها)</span><button class="sw" type="button" role="switch" data-bool="wordle.contrast" aria-checked="false" aria-label="رنگ‌های پرکنتراست (برای کم‌دیدن رنگ‌ها)"></button></div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای وردل</summary>
       <h2>هدف</h2>
@@ -1331,6 +1548,15 @@
     <div class="tpad two arrows">
       <button class="cbtn" id="gL" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="gU" type="button" aria-label="بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="cbtn" id="gD" type="button" aria-label="پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button><button class="cbtn" id="gR" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">انیمیشن کاشی‌ها</span><button class="sw" type="button" role="switch" data-bool="g2048.anim" aria-checked="true" aria-label="انیمیشن کاشی‌ها"></button></div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای ۲۰۴۸</summary>
       <h2>هدف</h2>
@@ -1354,12 +1580,14 @@
       <div class="top-actions"><button class="btn small primary" id="mNew" type="button">بازی جدید</button></div>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <div class="seg opt mode" data-set="memory.mode" style="--n:3" role="group" aria-label="حالت بازی">
+    <div class="seg opt mode" data-set="memory.mode" style="--n:4" role="group" aria-label="حالت بازی">
       <button type="button" data-v="classic" data-note="جفت‌ها را با کمترین حرکت پیدا کنید.">کلاسیک</button>
       <button type="button" data-v="timed" data-note="ساعت معکوس. قبل از تمام شدن زمان همه جفت‌ها را پیدا کنید.">زمان‌دار</button>
       <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. هر که جفت پیدا کند دوباره نوبت دارد.">دو نفره</button>
+      <button type="button" data-v="online" data-note="آنلاین با دوست. اتاق بسازید یا با کد وارد شوید؛ نوبتی بازی می‌کنید.">آنلاین</button>
     </div>
     <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="mOnl" hidden></div>
     <div class="seg opt" data-set="memory.size" style="--n:3" role="group" aria-label="اندازه">
       <button type="button" data-v="small">کوچک</button>
       <button type="button" data-v="medium">متوسط</button>
@@ -1375,6 +1603,23 @@
       <div class="mgrid" id="mGrid"></div>
       <div class="veil" id="mvVeil" hidden><p id="mvMsg"></p><button class="btn primary" id="mvBtn" type="button">شروع</button></div>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">نمایش کوتاه همه کارت‌ها در شروع</span><button class="sw" type="button" role="switch" data-bool="memory.peek" aria-checked="false" aria-label="نمایش کوتاه همه کارت‌ها در شروع"></button></div>
+      <div class="srow">
+        <span class="slabel">اندازه</span>
+        <div class="seg opt" data-set="memory.size" style="--n:3">
+          <button type="button" data-v="small">کوچک</button>
+          <button type="button" data-v="medium">متوسط</button>
+          <button type="button" data-v="large">بزرگ</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای حافظه</summary>
       <h2>هدف</h2>
@@ -1413,6 +1658,23 @@
       <div class="tpad-move"><button class="cbtn" id="kLeft" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="kRight" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
       <button class="cbtn jump" id="kLaunch" type="button"><span>پرتاب</span></button>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="srow">
+        <span class="slabel">تعداد جان</span>
+        <div class="seg opt" data-set="breakout.lives" style="--n:3">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="9">۹</button>
+        </div>
+      </div>
+      <span class="shint">تغییر تعداد جان، بازی را از نو شروع می‌کند.</span>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای آجرشکن</summary>
       <h2>هدف</h2>
@@ -1462,6 +1724,24 @@
       <button class="cbtn" id="tRot" type="button" aria-label="چرخش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></button>
       <button class="cbtn jump" id="tDrop" type="button" aria-label="رها کردن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg></button>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">نمایش سایه قطعه</span><button class="sw" type="button" role="switch" data-bool="tetris.ghost" aria-checked="true" aria-label="نمایش سایه قطعه"></button></div>
+      <div class="srow">
+        <span class="slabel">مرحله شروع</span>
+        <div class="seg opt" data-set="tetris.level" style="--n:3">
+          <button type="button" data-v="1">۱</button>
+          <button type="button" data-v="5">۵</button>
+          <button type="button" data-v="10">۱۰</button>
+        </div>
+      </div>
+      <span class="shint">مرحله بالاتر یعنی قطعه‌ها از اول تندتر می‌افتند.</span>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای تتریس</summary>
       <h2>هدف</h2>
@@ -1504,6 +1784,24 @@
     <div class="dpad" role="group" aria-label="جهت">
       <span></span><button class="cbtn" id="pU" type="button" aria-label="بالا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><span></span><button class="cbtn" id="pL" type="button" aria-label="چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="pD" type="button" aria-label="پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button><button class="cbtn" id="pR" type="button" aria-label="راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="srow">
+        <span class="slabel">سرعت</span>
+        <div class="seg opt" data-set="pacman.speed" style="--n:3">
+          <button type="button" data-v="slow">آهسته</button>
+          <button type="button" data-v="normal">معمولی</button>
+          <button type="button" data-v="fast">تند</button>
+        </div>
+      </div>
+      <span class="shint">تغییر سرعت، بازی را از نو شروع می‌کند.</span>
+      <div class="stoggle"><span class="slabel">نمایش دکمه‌های جهت</span><button class="sw" type="button" role="switch" data-bool="pacman.dpad" aria-checked="true" aria-label="نمایش دکمه‌های جهت"></button></div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای پک‌من</summary>
       <h2>هدف</h2>
@@ -1526,13 +1824,15 @@
       <div class="top-actions"><button class="btn small primary" id="cNew" type="button">بازی جدید</button></div>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <div class="seg opt mode" data-set="checkers.mode" style="--n:4" role="group" aria-label="حالت بازی">
+    <div class="seg opt mode" data-set="checkers.mode" style="--n:5" role="group" aria-label="حالت بازی">
       <button type="button" data-v="easy" data-note="حریف ساده؛ گاهی اشتباه می‌کند.">آسان</button>
       <button type="button" data-v="medium" data-note="حریف چند حرکت جلوتر را می‌بیند.">متوسط</button>
       <button type="button" data-v="hard" data-note="حریف قوی و دقیق. شکستش سخت است.">سخت</button>
       <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. قرمز اول بازی می‌کند.">دو نفره</button>
+      <button type="button" data-v="online" data-note="آنلاین با دوست. سازنده اتاق قرمز است و اول بازی می‌کند.">آنلاین</button>
     </div>
     <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="cOnl" hidden></div>
 
     <div class="stats">
       <div class="stat"><span class="k">نوبت</span><span class="v" id="cTurn">شما</span></div>
@@ -1543,6 +1843,16 @@
       <div class="ckgrid" id="cGrid" role="grid" aria-label="صفحه چکرز"></div>
       <div class="veil" id="cvVeil" hidden><p id="cvMsg"></p><button class="btn primary" id="cvBtn" type="button">شروع</button></div>
     </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد</span><button class="sw" type="button" role="switch" data-bool="checkers.hints" aria-checked="true" aria-label="راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد"></button></div>
+      <div class="stoggle"><span class="slabel">انیمیشن حرکت مهره‌ها</span><button class="sw" type="button" role="switch" data-bool="checkers.anim" aria-checked="true" aria-label="انیمیشن حرکت مهره‌ها"></button></div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
     <details class="rules">
       <summary>قوانین و راهنمای چکرز</summary>
       <h2>هدف</h2>
@@ -1719,7 +2029,9 @@ const SET = (function () {
     'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
     'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3,
     'wordle.mode': 'daily',
-    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium'
+    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium',
+    'g2048.anim': true, 'memory.peek': false, 'breakout.lives': 3, 'tetris.ghost': true, 'tetris.level': 1, 'pacman.speed': 'normal', 'pacman.dpad': true,
+    'checkers.hints': true, 'checkers.anim': true, 'wordle.contrast': false, 'race.engine': true
   };
   const OPTS = {
     skin: ['atari', 'neon', 'gameboy', 'light'], uiScale: [0.9, 1, 1.15, 1.3], boardW: [1, 0.88, 0.76],
@@ -1731,8 +2043,9 @@ const SET = (function () {
     'dino.mode': ['classic', 'cactus', 'birds', 'night'],
     'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
     'wordle.mode': ['daily', 'practice'],
-    'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo'], 'memory.size': ['small', 'medium', 'large'],
-    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo']
+    'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'memory.size': ['small', 'medium', 'large'],
+    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'],
+    'breakout.lives': [3, 5, 9], 'tetris.level': [1, 5, 10], 'pacman.speed': ['slow', 'normal', 'fast']
   };
   let cur = Object.assign({}, DEF);
   try {
@@ -2021,7 +2334,22 @@ const SND = (function () {
     eng.o1.frequency.setTargetAtTime(hz, t, 0.05); eng.o2.frequency.setTargetAtTime(hz * 1.5, t, 0.05);
     eng.f.frequency.setTargetAtTime(380 + v * 900, t, 0.05); eng.g.gain.setTargetAtTime(0.035 + v * 0.03, t, 0.08);
   }
-  return { fx, engine };
+  /* جیغ لاستیک در پیچ‌های تند: v بین ۰ و ۱؛ صفر یعنی خاموش */
+  let sk = null;
+  function skid(v) {
+    if (!v || !wantFx() || !ctx || ctx.state !== 'running') {
+      if (sk) { const e = sk; sk = null; try { e.g.gain.setTargetAtTime(0, ctx.currentTime, 0.04); setTimeout(() => { try { e.o.stop(); e.o2.stop(); } catch (x) {} }, 220); } catch (x) {} }
+      return;
+    }
+    if (!sk) {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = 620; o2.frequency.value = 941; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 2; g.gain.value = 0.0001;
+      o.connect(f); o2.connect(f); f.connect(g); g.connect(fxGain); o.start(); o2.start(); sk = { o, o2, g };
+    }
+    const t = ctx.currentTime;
+    sk.o.frequency.setTargetAtTime(560 + v * 160 + Math.random() * 30, t, 0.03); sk.o2.frequency.setTargetAtTime(870 + v * 200, t, 0.03); sk.g.gain.setTargetAtTime(0.012 + v * 0.02, t, 0.05);
+  }
+  return { fx, engine, skid };
 })();
 </script>
 
@@ -3833,6 +4161,8 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     for (let x = 0; x <= W; x += 8) g.lineTo(x, H / 2 - 8 - 9 * Math.sin((x + off) / 24 + 2) - 5 * Math.sin((x + off) / 9));
     g.lineTo(W, H / 2 + 6); g.closePath(); g.fill();
   }
+  /* حس پیچ: lean بین ۱- و ۱ (مثبت یعنی پیچ به راست)، و دود لاستیک */
+  let lean = 0; const puffs = [];
   function drawCar(cx, by, wd, color, o) {
     o = o || {};
     if (wd < 3) { g.fillStyle = color; g.fillRect(Math.round(cx - wd / 2), Math.round(by - wd * 0.6), Math.max(1, Math.round(wd)), Math.max(1, Math.round(wd * 0.6))); return; }
@@ -3849,6 +4179,10 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
   }
 
   function render() {
+    const c0 = R.segAt(w, w.z).curve, spd = Math.min(1, w.speed / R.MAXV);
+    const tl = Math.max(-1, Math.min(1, w.steerV * 0.5 + (c0 / 6) * spd * 1.1));
+    lean += (tl - lean) * 0.16; if (w.crash > 0) lean *= 0.8;
+    g.save(); g.translate(W / 2, H); g.rotate(lean * 0.022); g.scale(1.05, 1.05); g.translate(-W / 2 - lean * 3, -H);
     const P = PAL[trackName()] || PAL.coast;
     const sg = g.createLinearGradient(0, 0, 0, H / 2); sg.addColorStop(0, P.top); sg.addColorStop(1, P.bot);
     g.fillStyle = sg; g.fillRect(0, 0, W, H / 2 + 4);
@@ -3908,9 +4242,19 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     /* ماشین بازیکن */
     if (!(w.crash > 0 && Math.floor(tick / 3) % 2)) {
       const bob = w.speed > 0 ? ((tick >> 1) & 1) : 0, shake = w.crash > 0 ? ((tick & 1) ? 2 : -2) : 0;
-      drawCar(W / 2 + w.steerV * 3 + shake, H - 12 + bob, 62, '#e6322b', { player: true, flame: w.nitroOn, brake: keys.brake || touch.brake });
+      if (Math.abs(lean) > 0.55 && spd > 0.45 && w.crash <= 0 && (tick & 1) === 0) puffs.push({ x: W / 2 + (lean > 0 ? -1 : 1) * 24 + (Math.random() - 0.5) * 8, y: H - 12, vx: (Math.random() - 0.5) * 0.6 - lean * 0.6, vy: -0.4 - Math.random() * 0.5, r: 3, a: 0.5 });
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i]; p.x += p.vx; p.y += p.vy; p.r += 0.35; p.a -= 0.025;
+        if (p.a <= 0) { puffs.splice(i, 1); continue; }
+        g.fillStyle = 'rgba(225,225,225,' + p.a.toFixed(3) + ')'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832); g.fill();
+      }
+      const pcx = W / 2 + w.steerV * 3 + shake - lean * 5, pby = H - 12 + bob;
+      g.save(); g.translate(pcx, pby); g.rotate(-lean * 0.09); g.translate(-pcx, -pby);
+      drawCar(pcx, pby, 62, '#e6322b', { player: true, flame: w.nitroOn, brake: keys.brake || touch.brake });
+      g.restore();
     }
     if (w.nitroOn) { g.fillStyle = 'rgba(255,200,80,.14)'; g.fillRect(0, 0, W, H); }
+    g.restore();
     /* نوشته‌ها */
     g.textAlign = 'center'; g.font = "bold 22px 'Press Start 2P','Courier New',monospace";
     const shadowText = (t, y) => { g.fillStyle = '#000'; g.fillText(t, W / 2 + 2, y + 2); g.fillStyle = '#ffc20e'; g.fillText(t, W / 2, y); };
@@ -3939,6 +4283,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
 
   function newGame() {
     cancelAnimationFrame(raf);
+    lean = 0; puffs.length = 0;
     w = R.create({ track: trackName(), mode: mode(), laps: SET.get('race.laps') });
     phase = 'ready'; flashT = 0; acc = 0; bgOff = 0;
     render(); hud();
@@ -3951,10 +4296,10 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     veil(null); last = 0; hud();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
-  function pause() { if (phase !== 'run' && phase !== 'count') return; try { SND.engine(null); } catch (e) {} phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
+  function pause() { if (phase !== 'run' && phase !== 'count') return; try { SND.engine(null); SND.skid(0); } catch (e) {} phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
   function toggle() { if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run' || phase === 'count') pause(); else if (phase === 'over') newGame(); }
   function finish() {
-    phase = 'over'; cancelAnimationFrame(raf); try { SND.engine(null); } catch (e) {}
+    phase = 'over'; cancelAnimationFrame(raf); try { SND.engine(null); SND.skid(0); } catch (e) {}
     const key = w.mode + '-' + trackName() + (w.mode === 'race' ? '-' + w.laps : '');
     let msg, rec = false;
     if (w.mode === 'race') {
@@ -3997,7 +4342,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     });
     if (w.over) { render(); return finish(); }
     render();
-    if (tick % 3 === 0) { try { SND.engine(Math.min(1, w.speed / R.MAXV)); } catch (e) {} }
+    if (tick % 3 === 0) { try { SND.engine(SET.get('race.engine') ? Math.min(1, w.speed / R.MAXV) : null); SND.skid(Math.abs(lean) > 0.6 && w.speed > R.MAXV * 0.45 && w.crash <= 0 ? Math.min(1, (Math.abs(lean) - 0.6) * 2.5) : 0); } catch (e) {} }
     if (tick % 4 === 0) hud();
     raf = requestAnimationFrame(loop);
   }
@@ -4366,7 +4711,7 @@ if (typeof module !== 'undefined') module.exports = G2048;
   const G = G2048, KEY = 'g2048-fa-v1', view = $('g2048View'), grid = $('gGrid');
   const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
-  const mode = () => SET.get('g2048.mode');
+  const mode = () => SET.get('g2048.mode'), anim = () => SET.get('g2048.anim');
   let best = {};
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
@@ -4387,7 +4732,7 @@ if (typeof module !== 'undefined') module.exports = G2048;
   function paint() {
     st.cells.forEach((v, i) => {
       const d = tiles[i];
-      d.className = 'g48t' + (v ? ' has' : '') + (st.fresh.includes(i) ? ' fresh' : '') + (st.merged.includes(i) ? ' pop' : '') + (v >= 1000 ? ' small' : '') + (v >= 10000 ? ' tiny' : '');
+      d.className = 'g48t' + (v ? ' has' : '') + (anim() && st.fresh.includes(i) ? ' fresh' : '') + (anim() && st.merged.includes(i) ? ' pop' : '') + (v >= 1000 ? ' small' : '') + (v >= 10000 ? ' tiny' : '');
       d.textContent = v ? fa(v) : '';
       d.style.cssText = v ? color(v) : '';
     });
@@ -4434,6 +4779,118 @@ if (typeof module !== 'undefined') module.exports = G2048;
   SET.on(k => { if (k === 'g2048.mode') newGame(); });
   window.G2048UI = { enter() { if (!st) newGame(); }, _state: () => st };
 })();
+</script>
+
+<script id="net">
+/* ---------- بازی آنلاین: اتصال مستقیم دو دستگاه با PeerJS ---------- */
+const NET = (function () {
+  const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PRE = 'kgr1-';
+  let peer = null, conn = null, h = null, role = '', pingT = 0, joinT = 0, lastRx = 0, up = false;
+  const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
+  function load(cb) {
+    if (typeof Peer !== 'undefined') return cb(true);
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+    s.onload = () => cb(typeof Peer !== 'undefined'); s.onerror = () => cb(false);
+    document.head.appendChild(s);
+  }
+  function teardown() {
+    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false;
+    try { if (conn) conn.close(); } catch (e) {}
+    try { if (peer) peer.destroy(); } catch (e) {}
+    conn = null; peer = null;
+  }
+  function reset() { const x = h, was = up, had = !!(peer || conn); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
+  function fail(msg) { const x = h; teardown(); if (x && x.error) x.error(msg); }
+  function drop() { if (!conn && !up) return; const was = up, x = h; teardown(); if (x && x.closed) x.closed(was); }
+  function wire(c) {
+    if (conn) { try { c.close(); } catch (e) {} return; }
+    conn = c;
+    c.on('open', () => {
+      clearTimeout(joinT); up = true; lastRx = Date.now();
+      pingT = setInterval(() => { if (!conn) return; try { conn.send({ t: '~' }); } catch (e) {} if (Date.now() - lastRx > 15000) drop(); }, 4000);
+      if (h && h.connected) h.connected(role);
+    });
+    c.on('data', d => { lastRx = Date.now(); if (d && d.t === '~') return; if (h && h.msg) h.msg(d); });
+    c.on('close', drop); c.on('error', drop);
+  }
+  function errText(e) {
+    const t = e && e.type;
+    if (t === 'peer-unavailable') return 'اتاقی با این کد پیدا نشد. کد را دوباره بررسی کنید.';
+    return 'به سرور اتصال برقرار نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
+  }
+  function start(handlers, mk) {
+    reset(); h = handlers;
+    if (h.status) h.status('در حال اتصال…');
+    load(ok => {
+      if (h !== handlers) return;
+      if (!ok) return fail('آنلاین در این صفحه در دسترس نیست. این بخش فقط روی سایت اصلی کار می‌کند.');
+      mk();
+    });
+  }
+  function host(handlers) {
+    start(handlers, function open(tries) {
+      tries = tries || 0;
+      const c = rc();
+      try { peer = new Peer(PRE + c, { debug: 0 }); } catch (e) { return fail(errText(e)); }
+      const me = peer; role = 'host';
+      me.on('open', () => { if (peer === me && h && h.code) h.code(c); });
+      me.on('connection', wire);
+      me.on('disconnected', () => { if (peer === me && !up) { try { me.reconnect(); } catch (e) {} } });
+      me.on('error', e => {
+        if (peer !== me) return;
+        if (e && e.type === 'unavailable-id' && tries < 4) { try { me.destroy(); } catch (x) {} peer = null; return open(tries + 1); }
+        if (up) return;
+        fail(errText(e));
+      });
+    });
+  }
+  function join(code, handlers) {
+    code = String(code || '').trim().toUpperCase();
+    start(handlers, () => {
+      try { peer = new Peer({ debug: 0 }); } catch (e) { return fail(errText(e)); }
+      const me = peer; role = 'guest';
+      me.on('open', () => { if (peer !== me) return; wire(me.connect(PRE + code, { reliable: true })); joinT = setTimeout(() => { if (!up) fail('اتصال برقرار نشد. مطمئن شوید دوستتان اتاق را ساخته و منتظر است.'); }, 15000); });
+      me.on('error', e => { if (peer !== me || up) return; fail(errText(e)); });
+    });
+  }
+  function send(o) { if (conn && up) { try { conn.send(o); return true; } catch (e) {} } return false; }
+
+  /* پنل ساخت اتاق / پیوستن */
+  function panel(root, ctrl) {
+    const id = root.id;
+    root.innerHTML = '<p class="onl-st" aria-live="polite"></p>' +
+      '<div class="onl-lobby"><button class="btn small primary" type="button" data-a="host">ساخت اتاق</button><span class="onl-or">یا</span>' +
+      '<input class="onl-in" id="' + id + 'In" maxlength="5" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="کد" aria-label="کد اتاق دوست">' +
+      '<button class="btn small" type="button" data-a="join">پیوستن</button></div>' +
+      '<div class="onl-code" hidden><span>کد اتاق:</span><b dir="ltr"></b><button class="btn small" type="button" data-a="copy">کپی</button></div>' +
+      '<div class="onl-lv" hidden><button class="btn small" type="button" data-a="leave">قطع اتصال</button></div>';
+    const q = s => root.querySelector(s), st = q('.onl-st'), lobby = q('.onl-lobby'), box = q('.onl-code'), lv = q('.onl-lv'), inp = q('.onl-in');
+    let curCode = '';
+    const idle = text => { lobby.hidden = false; box.hidden = true; lv.hidden = true; st.textContent = text || 'یک نفر اتاق می‌سازد و کد را به دوستش می‌دهد. دوست کد را وارد می‌کند.'; };
+    const hs = {
+      status(t) { st.textContent = t; lobby.hidden = true; lv.hidden = false; },
+      code(c) { curCode = c; q('.onl-code b').textContent = c; box.hidden = false; st.textContent = 'کد را به دوستتان بدهید و منتظر بمانید…'; },
+      connected(r) { box.hidden = true; lobby.hidden = true; lv.hidden = false; const t = ctrl.connected && ctrl.connected(r); st.textContent = t || 'متصل شد.'; },
+      msg(m) { if (ctrl.msg) ctrl.msg(m); },
+      closed(was) { idle(was ? 'اتصال قطع شد.' : ''); if (ctrl.closed) ctrl.closed(was); },
+      error(t) { idle(t); }
+    };
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'host') host(hs);
+      else if (a === 'join') { const c = inp.value.trim().toUpperCase(); if (c.length !== 5) { st.textContent = 'کد پنج‌حرفی دوست را وارد کنید.'; return; } join(c, hs); }
+      else if (a === 'copy') { try { navigator.clipboard.writeText(curCode).then(() => { b.textContent = 'کپی شد'; setTimeout(() => { b.textContent = 'کپی'; }, 1500); }, () => {}); } catch (x) {} }
+      else if (a === 'leave') reset();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = q('[data-a=join]'); b.click(); } });
+    idle();
+    return { idle };
+  }
+  return { host, join, send, close: reset, panel, active: () => up };
+})();
+if (typeof module !== 'undefined') module.exports = NET;
 </script>
 
 <script id="memcore">
@@ -4492,19 +4949,22 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
     ICON[n] = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
   });
   const mode = () => SET.get('memory.mode'), size = () => SET.get('memory.size');
+  const online = () => mode() === 'online', two = () => mode() === 'duo' || mode() === 'online';
+  const NST = { on: false, me: 0 };
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   let best = {};
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') best = s; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} };
-  let st = null, btns = [], t0 = 0, elapsed = 0, left = 0, timer = 0, running = false, lock = 0, finished = false;
+  let peeking = false, peekT = 0, st = null, btns = [], t0 = 0, elapsed = 0, left = 0, timer = 0, running = false, lock = 0, finished = false;
   const mmss = s => { s = Math.max(0, Math.floor(s)); return fa(Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')); };
 
   function veil(msg, label, fn) {
     const v = $('mvVeil'); if (!msg) { v.hidden = true; return; }
-    $('mvMsg').textContent = msg; const b = $('mvBtn'); b.textContent = label; b.onclick = fn; v.hidden = false;
+    $('mvMsg').textContent = msg; const b = $('mvBtn'); b.textContent = label; b.hidden = !label; b.onclick = fn; v.hidden = false;
   }
   function stopTimer() { clearInterval(timer); timer = 0; running = false; }
   function startTimer() {
-    if (running || mode() === 'duo') return;
+    if (running || two()) return;
     running = true; t0 = Date.now() - elapsed * 1000;
     timer = setInterval(() => {
       if (view.hidden || document.visibilityState !== 'visible') { stopTimer(); return; }
@@ -4515,10 +4975,10 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
   }
   function hud() {
     const m = mode();
-    $('mMovesK').textContent = m === 'duo' ? (st.player === 0 ? 'نوبت: ۱' : 'نوبت: ۲') : 'حرکت';
-    $('mMoves').textContent = m === 'duo' ? fa(st.scores[0]) + ' : ' + fa(st.scores[1]) : fa(st.moves);
+    $('mMovesK').textContent = m === 'online' ? (NST.on ? (st.player === NST.me ? 'نوبت شما' : 'نوبت حریف') : 'آنلاین') : m === 'duo' ? (st.player === 0 ? 'نوبت: ۱' : 'نوبت: ۲') : 'حرکت';
+    $('mMoves').textContent = m === 'online' ? fa(st.scores[NST.me]) + ' : ' + fa(st.scores[1 - NST.me]) : m === 'duo' ? fa(st.scores[0]) + ' : ' + fa(st.scores[1]) : fa(st.moves);
     $('mTimeK').textContent = m === 'timed' ? 'مانده' : 'زمان';
-    $('mTime').textContent = m === 'duo' ? '—' : mmss(m === 'timed' ? left : elapsed);
+    $('mTime').textContent = two() ? '—' : mmss(m === 'timed' ? left : elapsed);
     $('mPairs').textContent = fa(st.matched) + '/' + fa(st.cfg.pairs);
   }
   function build() {
@@ -4537,35 +4997,67 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
       f.innerHTML = c.s !== 0 ? ICON[c.sym] || '' : '';
     });
   }
-  function newGame() {
+  function newGame(remote) {
     stopTimer(); clearTimeout(lock); lock = 0;
-    st = M.newState(size(), Math.random); elapsed = 0; finished = false; left = mode() === 'timed' ? st.cfg.time : 0;
+    let rnd = Math.random, sz = size();
+    if (online() && NST.on) {
+      let seed, rsz;
+      if (remote && remote.seed !== undefined) { seed = remote.seed | 0; rsz = remote.size; } else { seed = (Math.random() * 4294967296) | 0; rsz = sz; NET.send({ t: 'start', seed, size: sz }); }
+      rnd = mulberry(seed); if (M.SIZES[rsz]) sz = rsz;
+    }
+    st = M.newState(sz, rnd); elapsed = 0; finished = false; left = mode() === 'timed' ? st.cfg.time : 0;
     build(); paint(); hud(); veil('');
+    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    clearTimeout(peekT); peeking = false;
+    if (SET.get('memory.peek') && !online()) {
+      peeking = true;
+      st.cards.forEach((c, i) => { btns[i].classList.add('up'); btns[i].querySelector('.mfr').innerHTML = ICON[c.sym] || ''; });
+      peekT = setTimeout(() => { peeking = false; paint(); }, 1700);
+    }
   }
   function end(win) {
     if (finished) return; finished = true; stopTimer(); clearTimeout(lock); lock = 0; st.done = true; hud();
     let msg;
-    if (mode() === 'duo') { const [a, b] = st.scores; msg = a === b ? 'مساوی شد! ' + fa(a) + ' : ' + fa(b) : 'بازیکن ' + (a > b ? '۱' : '۲') + ' برنده شد! ' + fa(a) + ' : ' + fa(b); fx('win'); }
+    if (online()) { const a = st.scores[NST.me], b = st.scores[1 - NST.me]; msg = a === b ? 'مساوی شد! ' + fa(a) + ' : ' + fa(b) : (a > b ? 'شما بردید! ' : 'حریف برد. ') + fa(a) + ' : ' + fa(b); fx(a >= b ? 'win' : 'bad'); }
+    else if (mode() === 'duo') { const [a, b] = st.scores; msg = a === b ? 'مساوی شد! ' + fa(a) + ' : ' + fa(b) : 'بازیکن ' + (a > b ? '۱' : '۲') + ' برنده شد! ' + fa(a) + ' : ' + fa(b); fx('win'); }
     else if (!win) { msg = 'زمان تمام شد. ' + fa(st.matched) + ' جفت از ' + fa(st.cfg.pairs); fx('bad'); }
     else {
       const k = mode() + size(), val = mode() === 'timed' ? Math.round(left) : st.moves, better = mode() === 'timed' ? val > (best[k] || 0) : (!best[k] || val < best[k]);
       if (better) { best[k] = val; save(); }
       msg = 'همه جفت‌ها پیدا شد! ' + fa(st.moves) + ' حرکت' + (better ? ' · رکورد جدید' : (best[k] ? ' · رکورد: ' + fa(best[k]) + (mode() === 'timed' ? ' ثانیه مانده' : ' حرکت') : '')); fx('win');
     }
-    veil(msg, 'بازی دوباره', newGame);
+    veil(msg, 'بازی دوباره', () => newGame());
   }
-  function pick(i) {
-    if (!st || st.done || st.pending) return;
+  function pick(i, remote) {
+    if (!st || st.done || st.pending || peeking) return;
+    if (online() && (!NST.on || (!remote && st.player !== NST.me))) return;
     const r = M.flip(st, i); if (!r) return;
+    if (online() && !remote) NET.send({ t: 'flip', i });
     startTimer(); paint(); hud(); fx('click', 1 + (r === 'first' ? 0 : 0.2));
     if (r === 'match') { fx('coin'); paint(); if (st.done) end(true); }
-    else if (r === 'miss') { lock = setTimeout(() => { lock = 0; M.resolve(st, mode() === 'duo'); paint(); hud(); }, 850); }
+    else if (r === 'miss') { lock = setTimeout(() => { lock = 0; M.resolve(st, two()); paint(); hud(); }, 850); }
   }
-  $('mNew').onclick = newGame;
+  $('mNew').onclick = () => newGame();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') stopTimer(); });
-  SET.on(k => { if (k === 'memory.mode' || k === 'memory.size') newGame(); });
+  const onl = $('mOnl');
+  NET.panel(onl, {
+    connected(role) { NST.on = true; NST.me = role === 'host' ? 0 : 1; if (role === 'host') newGame(); else { st = M.newState(size(), Math.random); build(); paint(); hud(); veil(''); } return 'متصل شد · شما بازیکن ' + (NST.me === 0 ? 'اول' : 'دوم') + ' هستید.'; },
+    msg(m) { if (!m) return; if (m.t === 'start') newGame(m); else if (m.t === 'flip' && st && !st.done && st.player !== NST.me) pick(m.i | 0, true); },
+    closed(was) {
+      NST.on = false; if (!online()) return;
+      if (was && st && !finished) { finished = true; stopTimer(); clearTimeout(lock); lock = 0; st.done = true; hud(); veil('اتصال قطع شد.', 'تمام', () => newGame()); }
+      else newGame();
+    }
+  });
+  const sync = () => { onl.hidden = !online(); };
+  SET.on(k => {
+    if (k === 'memory.mode' && NST.on && !online()) NET.close();
+    if (k === 'memory.mode') sync();
+    if (k === 'memory.mode' || k === 'memory.size' || k === 'memory.peek') newGame();
+  });
+  sync();
   // timer resumes on the next flip after a pause
-  window.MEMUI = { enter() { if (!st) newGame(); }, _state: () => st };
+  window.MEMUI = { enter() { sync(); if (!st) newGame(); }, _state: () => st };
 })();
 </script>
 
@@ -4729,7 +5221,7 @@ if (typeof module !== 'undefined') module.exports = BREAK;
     if (st.stuck && phase === 'run') { g.fillStyle = P.soft; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText('پرتاب: Space یا لمس', B.W / 2, B.PY - 22); }
   }
   function newGame() {
-    cancelAnimationFrame(raf); st = B.newState(mode(), Math.random, 3); phase = 'ready'; last = 0; resize(); draw(); hud();
+    cancelAnimationFrame(raf); st = B.newState(mode(), Math.random, SET.get('breakout.lives')); phase = 'ready'; last = 0; resize(); draw(); hud();
     veil('آماده‌اید؟ پدال را با انگشت یا ← → حرکت دهید.', 'شروع', start);
   }
   function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
@@ -4787,7 +5279,7 @@ if (typeof module !== 'undefined') module.exports = BREAK;
   $('kNew').onclick = newGame; $('kPause').onclick = toggle;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
   window.addEventListener('resize', resize);
-  SET.on(key => { if (key === 'breakout.mode') newGame(); if (key === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  SET.on(key => { if (key === 'breakout.mode' || key === 'breakout.lives') newGame(); if (key === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
   window.BREAKUI = { enter() { if (!st) newGame(); else { resize(); } }, leave() { pause(); }, _state: () => ({ st, phase }) };
 })();
 </script>
@@ -4820,8 +5312,9 @@ const TETRIS = (function () {
     st.lockT = 0; st.lockResets = 0; st.fall = 0;
     if (collides(st.board, st.piece)) { st.over = true; st.ev.push('over'); }
   }
-  function newGame(mode, rnd) {
+  function newGame(mode, rnd, startLevel) {
     const st = { mode, rnd, board: new Uint8Array(COLS * ROWS), queue: [], piece: null, score: 0, lines: 0, level: 1, over: false, done: false, t: 0, fall: 0, lockT: 0, lockResets: 0, ev: [], combo: 0 };
+    st.base = startLevel || 1; st.level = st.base;
     spawn(st); return st;
   }
   const gravity = st => Math.max(0.02, Math.pow(0.8 - (st.level - 1) * 0.007, st.level - 1));
@@ -4856,7 +5349,7 @@ const TETRIS = (function () {
     }
     if (cleared) {
       st.score += [0, 100, 300, 500, 800][cleared] * st.level + (st.combo ? 50 * st.combo * st.level : 0);
-      st.combo++; st.lines += cleared; st.level = 1 + Math.floor(st.lines / 10); st.ev.push('clear' + cleared);
+      st.combo++; st.lines += cleared; st.level = (st.base || 1) + Math.floor(st.lines / 10); st.ev.push('clear' + cleared);
     } else st.combo = 0;
     if (st.mode === 'sprint' && st.lines >= 40) { st.done = true; st.ev.push('done'); }
     if (over) { st.over = true; st.ev.push('over'); return; }
@@ -4937,7 +5430,7 @@ if (typeof module !== 'undefined') module.exports = TETRIS;
     for (let y = 0; y < T.ROWS; y++) for (let x = 0; x < T.COLS; x++) { const v = st.board[y * T.COLS + x]; if (v) block(g, x * cs, y * cs, cs, COL[v - 1]); }
     if (!st.over && !st.done) {
       const gy = T.ghostY(st), p = st.piece, ci = T.NAMES.indexOf(p.t);
-      T.cellsOf(Object.assign({}, p, { y: gy })).forEach(([x, y]) => { if (y >= 0) block(g, x * cs, y * cs, cs, COL[ci], 0.22); });
+      if (SET.get('tetris.ghost')) T.cellsOf(Object.assign({}, p, { y: gy })).forEach(([x, y]) => { if (y >= 0) block(g, x * cs, y * cs, cs, COL[ci], 0.22); });
       T.cellsOf(p).forEach(([x, y]) => { if (y >= 0) block(g, x * cs, y * cs, cs, COL[ci]); });
     }
     // next
@@ -4951,7 +5444,7 @@ if (typeof module !== 'undefined') module.exports = TETRIS;
     }
   }
   function newGame() {
-    cancelAnimationFrame(raf); st = T.newGame(mode(), Math.random); phase = 'ready'; last = 0; rep.l = rep.r = 0; resize(); draw(); hud();
+    cancelAnimationFrame(raf); st = T.newGame(mode(), Math.random, SET.get('tetris.level')); phase = 'ready'; last = 0; rep.l = rep.r = 0; resize(); draw(); hud();
     veil(mode() === 'sprint' ? 'چهل خط را سریع پاک کنید.' : mode() === 'ultra' ? 'صد و بیست ثانیه امتیاز بگیرید.' : 'آماده‌اید؟', 'شروع', start);
   }
   function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
@@ -5023,7 +5516,7 @@ if (typeof module !== 'undefined') module.exports = TETRIS;
   $('tNew').onclick = newGame; $('tPause').onclick = toggle;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
   window.addEventListener('resize', resize);
-  SET.on(k => { if (k === 'tetris.mode') newGame(); if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  SET.on(k => { if (k === 'tetris.mode' || k === 'tetris.level') newGame(); if (k === 'tetris.ghost' && st) draw(); if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
   window.TETUI = { enter() { if (!st) newGame(); else resize(); }, leave() { pause(); }, _state: () => ({ st, phase }) };
 })();
 </script>
@@ -5250,7 +5743,8 @@ if (typeof module !== 'undefined') module.exports = PAC;
     if (st.ready > 0 && st.dying <= 0 && phase === 'run') { g.fillStyle = p.yel; g.font = 'bold ' + Math.round(T * 0.9) + 'px sans-serif'; g.textAlign = 'center'; g.fillText('آماده!', canvas.width / 2, 11 * T + T * 0.3); }
   }
   function newGame() {
-    cancelAnimationFrame(raf); st = P.newGame(mode(), Math.random); phase = 'ready'; last = 0; dots = 0; resize(); draw(); hud();
+    cancelAnimationFrame(raf); const k = { slow: 0.85, normal: 1, fast: 1.15 }[SET.get('pacman.speed')] || 1, cf = P.CFG[mode()];
+    st = P.newGame(mode(), Math.random, { ps: cf.ps * k, gs: cf.gs * k }); phase = 'ready'; last = 0; dots = 0; resize(); draw(); hud();
     veil('همه نقطه‌ها را بخورید و از روح‌ها فرار کنید.', 'شروع', start);
   }
   function start() { if (phase === 'over') return newGame(); phase = 'run'; veil(''); last = 0; hud(); raf = requestAnimationFrame(loop); }
@@ -5297,7 +5791,9 @@ if (typeof module !== 'undefined') module.exports = PAC;
   $('pNew').onclick = newGame; $('pPause').onclick = toggle;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
   window.addEventListener('resize', resize);
-  SET.on(k => { if (k === 'pacman.mode') newGame(); if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
+  const dp = () => { $('pacView').querySelector('.dpad').hidden = !SET.get('pacman.dpad'); };
+  dp();
+  SET.on(k => { if (k === 'pacman.mode' || k === 'pacman.speed') newGame(); if (k === 'pacman.dpad') { dp(); resize(); } if (k === 'skin') { PAL = null; if (st && !view.hidden) draw(); } });
   window.PACUI = { enter() { if (!st) newGame(); else resize(); }, _state: () => ({ st, phase }) };
 })();
 </script>
@@ -5397,19 +5893,23 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
   const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   const mode = () => SET.get('checkers.mode');
+  const online = () => mode() === 'online', aiMode = () => ['easy', 'medium', 'hard'].indexOf(mode()) >= 0;
+  const NST = { on: false, me: 1 };
+  let flipped = false;
   let rec = {};
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') rec = s; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} };
   let gen = 0, animating = false, b = null, side = 1, legal = [], sel = -1, prefix = [], cands = [], over = false, thinking = false, last = [], noProg = 0, timer = 0, cells = [];
 
-  function veil(msg, label, fn) { const v = $('cvVeil'); if (!msg) { v.hidden = true; return; } $('cvMsg').textContent = msg; const x = $('cvBtn'); x.textContent = label; x.onclick = fn; v.hidden = false; }
+  function veil(msg, label, fn) { const v = $('cvVeil'); if (!msg) { v.hidden = true; return; } $('cvMsg').textContent = msg; const x = $('cvBtn'); x.textContent = label; x.hidden = !label; x.onclick = fn; v.hidden = false; }
   function build() {
     grid.innerHTML = ''; cells = [];
-    for (let i = 0; i < 64; i++) {
+    for (let k = 0; k < 64; k++) {
+      const i = flipped ? 63 - k : k;
       const d = document.createElement('button'); d.type = 'button'; d.className = 'ck ' + (((i / 8 | 0) + i % 8) % 2 ? 'dk' : 'lt'); d.dataset.i = i;
       d.setAttribute('aria-label', 'خانه ' + fa((i / 8 | 0) + 1) + '،' + fa(i % 8 + 1));
       if (((i / 8 | 0) + i % 8) % 2 === 0) d.tabIndex = -1;
-      d.addEventListener('click', () => tap(i)); grid.appendChild(d); cells.push(d);
+      d.addEventListener('click', () => tap(i)); grid.appendChild(d); cells[i] = d;
     }
   }
   function targets() {
@@ -5428,33 +5928,42 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
         pc.className = 'pc ' + (p > 0 ? 'me' : 'op') + (Math.abs(p) === 2 ? ' king' : '');
       } else if (d.firstChild) d.removeChild(d.firstChild);
       if (i === sel) d.className += ' sel';
-      if (tg.has(i)) d.className += ' tg';
-      if (!over && !thinking && movable.has(i) && sel < 0 && humanTurn()) d.className += ' mv';
+      if (tg.has(i) && hints()) d.className += ' tg';
+      if (hints() && !over && !thinking && movable.has(i) && sel < 0 && humanTurn()) d.className += ' mv';
       if (last.indexOf(i) >= 0) d.className += ' lm';
     }
     const n1 = C.count(b, 1), n2 = C.count(b, -1);
     $('cMe').textContent = fa(n1); $('cOp').textContent = fa(n2);
-    $('cTurn').textContent = over ? '—' : thinking ? 'فکر می‌کند…' : side === 1 ? (mode() === 'duo' ? 'قرمز' : 'شما') : (mode() === 'duo' ? 'آبی' : 'حریف');
+    $('cTurn').textContent = over ? '—' : thinking ? 'فکر می‌کند…' : online() ? (side === NST.me ? 'شما' : 'حریف') : side === 1 ? (mode() === 'duo' ? 'قرمز' : 'شما') : (mode() === 'duo' ? 'آبی' : 'حریف');
   }
-  const humanTurn = () => mode() === 'duo' || side === 1;
-  function newGame() {
-    if (!cells.length) build();
+  const hints = () => SET.get('checkers.hints');
+  const humanTurn = () => online() ? (NST.on && side === NST.me) : (mode() === 'duo' || side === 1);
+  function newGame(remote) {
+    if (online() && NST.on && !remote) NET.send({ t: 'new' });
+    const wantFlip = online() && NST.on && NST.me === -1;
+    if (!cells.length || wantFlip !== flipped) { flipped = wantFlip; build(); }
     clearTimeout(timer); gen++; animating = false; thinking = false; b = C.newBoard(); side = 1; sel = -1; prefix = []; cands = []; over = false; last = []; noProg = 0;
-    legal = C.moves(b, side); veil(''); paint();
+    legal = C.moves(b, side); veil('');
+    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    paint();
   }
   function finish(winner) {
     over = true; paint(); const m = mode(); let msg;
+    if (m === 'online') {
+      if (winner === 0) { msg = 'مساوی شد.'; fx('ok'); } else if (winner === NST.me) { msg = 'شما بردید!'; fx('win'); } else { msg = 'حریف برد.'; fx('bad'); }
+      return veil(msg, 'بازی دوباره', () => newGame());
+    }
     if (winner === 0) { msg = 'مساوی شد.'; fx('ok'); if (m !== 'duo') { rec[m] = rec[m] || { w: 0, l: 0, d: 0 }; rec[m].d++; save(); } }
     else if (m === 'duo') { msg = (winner === 1 ? 'قرمز' : 'آبی') + ' برنده شد!'; fx('win'); }
     else { rec[m] = rec[m] || { w: 0, l: 0, d: 0 }; if (winner === 1) { rec[m].w++; msg = 'شما بردید!'; fx('win'); } else { rec[m].l++; msg = 'حریف برد.'; fx('bad'); } save(); }
     if (m !== 'duo' && rec[m]) msg += ' · برد ' + fa(rec[m].w) + '، باخت ' + fa(rec[m].l) + '، مساوی ' + fa(rec[m].d);
-    veil(msg, 'بازی دوباره', newGame);
+    veil(msg, 'بازی دوباره', () => newGame());
   }
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* پرش مهره از خانه‌ای به خانه بعدی؛ مهره‌های گرفته‌شده هنگام رسیدن محو می‌شوند */
   function play(m) {
     const src = cells[m.from], pc = src && src.firstChild;
-    if (reduce || !pc || !view || view.hidden) return commit(m);
+    if (reduce || !SET.get('checkers.anim') || !pc || !view || view.hidden) return commit(m);
     const my = gen, r0 = src.getBoundingClientRect(); let k = 0;
     animating = true; sel = -1; prefix = []; cands = []; paint();
     src.classList.add('anim'); pc.classList.add('slide');
@@ -5477,7 +5986,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
     if (!legal.length) return finish(-side);
     if (noProg >= 80) return finish(0);
     paint();
-    if (mode() !== 'duo' && side === -1) {
+    if (aiMode() && side === -1) {
       thinking = true; paint();
       timer = setTimeout(() => {
         thinking = false;
@@ -5492,7 +6001,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
     if (sel >= 0 && targets().has(i)) {
       prefix.push(i); cands = cands.filter(m => m.path[prefix.length - 1] === i);
       const fin = cands.find(m => m.path.length === prefix.length);
-      if (fin) return play(fin);
+      if (fin) { if (online()) NET.send({ t: 'move', from: fin.from, path: fin.path, caps: fin.caps }); return play(fin); }
       fx('click', 1.3); paint(); return;
     }
     if (prefix.length) return;  // وسط پرش چندتایی فقط ادامه مسیر
@@ -5500,9 +6009,41 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
     if (mine.length) { sel = i; cands = mine; prefix = []; fx('click'); paint(); }
     else { if (sel >= 0) { sel = -1; cands = []; paint(); } else if (b[i] && C.sideOf(b[i]) === side) { fx('bad', 0.7); } }
   }
-  $('cNew').onclick = newGame;
-  SET.on(k => { if (k === 'checkers.mode') newGame(); });
-  window.CHECKUI = { enter() { if (!b) newGame(); }, _state: () => ({ b, side, over }) };
+  $('cNew').onclick = () => newGame();
+  const onl = $('cOnl');
+  NET.panel(onl, {
+    connected(role) { NST.on = true; NST.me = role === 'host' ? 1 : -1; newGame(true); return 'متصل شد · شما ' + (NST.me === 1 ? 'قرمز هستید و اول بازی می‌کنید.' : 'آبی هستید.'); },
+    msg(m) {
+      if (!m) return;
+      if (m.t === 'new') newGame(true);
+      else if (m.t === 'move' && b && !over && !animating && side === -NST.me) {
+        const key = [].concat(m.path).join(), mv = legal.find(x => x.from === m.from && x.path.join() === key);
+        if (mv) play(mv);
+      }
+    },
+    closed(was) {
+      NST.on = false; if (!online()) return;
+      if (was && !over) { clearTimeout(timer); over = true; paint(); veil('اتصال قطع شد.', 'تمام', () => newGame()); }
+      else newGame(true);
+    }
+  });
+  const sync = () => { onl.hidden = !online(); };
+  SET.on(k => {
+    if (k === 'checkers.mode' && NST.on && !online()) NET.close();
+    if (k === 'checkers.mode') { sync(); newGame(); }
+    if (k === 'checkers.hints' && b) paint();
+  });
+  sync();
+  window.CHECKUI = { enter() { sync(); if (!b) newGame(); }, _state: () => ({ b, side, over }) };
+})();
+</script>
+
+<script id="gset">
+/* حالت‌های دیداری که فقط یک کلاس روی صفحه بازی می‌گذارند */
+(function () {
+  const wv = document.getElementById('wordleView');
+  const ap = () => wv.classList.toggle('hc', !!SET.get('wordle.contrast'));
+  ap(); SET.on(k => { if (k === 'wordle.contrast') ap(); });
 })();
 </script>
 
@@ -5665,5 +6206,3 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
   show('menu');
 })();
 </script>
-
-</body></html>
