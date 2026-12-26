@@ -1,5 +1,5 @@
 <title>کاباره گیرت</title>
-<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. سیزده بازی (چکرز و حافظه آنلاین با دوست) دارد: سودوکو، مین‌روب ویندوز ۷، مار، بونس (توپ نوکیا)، دایناسور آفلاین کروم، رعد (مسابقه ماشین شبیه Raging Thunder)، وردل فارسی روزانه، ۲۰۴۸، حافظه (پیدا کردن جفت‌ها، دو نفره)، آجرشکن، تتریس، پک‌من و چکرز (دما، با کامپیوتر یا دو نفره). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
+<meta name="claude:search" content="کاباره گیرت: سالن بازی ریترو به سبک آتاری با منوی انتخاب. چهارده بازی (شطرنج، چکرز و حافظه آنلاین با دوست) دارد: سودوکو، مین‌روب ویندوز ۷، مار، بونس (توپ نوکیا)، دایناسور آفلاین کروم، رعد (مسابقه ماشین شبیه Raging Thunder)، وردل فارسی روزانه، ۲۰۴۸، حافظه (پیدا کردن جفت‌ها، دو نفره)، آجرشکن، تتریس، پک‌من و چکرز (دما)، شطرنج (با کامپیوتر، دو نفره یا آنلاین). هر بازی چند حالت دارد. با انتخاب یک بازی، دکمه‌های دیگر مثل ماریو با صدا می‌افتند. تنظیمات: چهار تم رنگی، اندازه، صدا و موسیقی ۸ بیتی.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Lalezar&family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -105,7 +105,7 @@
 
   /* ---- board in a wood-trimmed set ---- */
   .board-wrap{
-    position:relative;width:calc(100% * var(--board-w,1));margin-inline:auto;padding:0.75rem;border:0.1875rem solid #000;border-radius:0.625rem;
+    position:relative;width:calc(100% * var(--board-w,1) * var(--fit,1));margin-inline:auto;padding:0.75rem;border:0.1875rem solid #000;border-radius:0.625rem;
     background:var(--wood);box-shadow:0 0.4375rem 0 #000;
   }
   .board{
@@ -589,6 +589,33 @@
   @media (max-width:360px){#musicLbl{display:none}.audio{gap:0.5rem;padding-inline:0.5rem}.audio .btn{padding:0.375rem 0.5rem}.audio input[type=range]{min-width:3rem}}
   .view.hc .wtile.c,.view.hc .wkey.c{background:#ff8a1a;border-color:#ff8a1a;color:#1a0c00}
   .view.hc .wtile.p,.view.hc .wkey.p{background:#59b4ff;border-color:#59b4ff;color:#001428}
+
+  /* ---------- شطرنج ---------- */
+  .chgrid{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;direction:ltr;border:0.125rem solid #000}
+  .hc{padding:0;border:0;border-radius:0;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;touch-action:manipulation;overflow:visible}
+  .hc.lt{background:#ecd9b0}
+  .hc.dk{background:#a8703f}
+  .hc .hp{width:94%;height:94%;display:block;position:relative;pointer-events:none;z-index:2}
+  .hc .hp svg{width:100%;height:100%;display:block}
+  .hc .hp.slide{transition:transform .22s ease;z-index:6}
+  .hc.anim{z-index:6}
+  .hc .co{position:absolute;font:700 .5625rem/1 var(--font);pointer-events:none;opacity:.75;z-index:1}
+  .hc .co.f{right:.1875rem;bottom:.125rem}
+  .hc .co.r{left:.1875rem;top:.125rem}
+  .hc.lt .co{color:#8a5a2b}
+  .hc.dk .co{color:#ecd9b0}
+  .hc.sel{box-shadow:inset 0 0 0 0.25rem #ffc20e}
+  .hc.lm{box-shadow:inset 0 0 0 9999px rgba(255,194,14,.32)}
+  .hc.sel.lm{box-shadow:inset 0 0 0 0.25rem #ffc20e}
+  .hc.chk::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(230,50,43,.9) 0,rgba(230,50,43,0) 74%);z-index:1;pointer-events:none}
+  .hc.tg::before{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#2fbf5a;border:0.125rem solid #000;z-index:3;pointer-events:none}
+  .hc.cp::before{content:"";position:absolute;inset:3%;border-radius:50%;border:0.25rem solid rgba(47,191,90,.95);z-index:3;pointer-events:none}
+  .promo-row{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center}
+  .pbtn{display:flex;flex-direction:column;align-items:center;gap:0.125rem;padding:0.375rem 0.5rem;font-size:.75rem;min-width:3.5rem}
+  .pbtn svg{width:2.25rem;height:2.25rem;display:block}
+  .pbtn:disabled,#hUndo:disabled{opacity:.5}
+  #hTurn,#hSt,#hLast,#cTurn{letter-spacing:0}
+  @media (max-height:760px){ .app{gap:0.625rem} .app > .view .orn{display:none} }
 </style>
 
 <main class="app">
@@ -661,6 +688,10 @@
       <button class="cart wide" id="cartChk" data-game="chk" type="button" style="--c:#c4452d;--ce:#6e1d10;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="4.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><rect x="12" y="4.5" width="3" height="3.5" fill="currentColor"/><circle cx="6.2" cy="11.5" r="2.4" fill="#ffc20e"/><circle cx="12" cy="11.5" r="2.4" fill="#2d6bff"/></svg>
         <span><b>چکرز</b><small>دمای دو نفره یا با کامپیوتر</small></span>
+      </button>
+      <button class="cart wide" id="cartChs" data-game="chs" type="button" style="--c:#2d6a4f;--ce:#12392a;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="8" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="4.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><rect x="11.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><path d="M6.5 14V12.4h3V14zM7 12.4c0-1.6.9-2 .9-3.4C7 8.8 6.6 8 6.6 7c0-1 .6-1.7 1.4-1.7S9.4 6 9.4 7c0 1-.4 1.8-1.3 2 0 1.4.9 1.8.9 3.4z" fill="#ffc20e"/></svg>
+        <span><b>شطرنج</b><small>با کامپیوتر، دو نفره یا آنلاین</small></span>
       </button>
       <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -1200,6 +1231,19 @@
       <h2>چکرز</h2>
       <div class="stoggle"><span class="slabel">راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد</span><button class="sw" type="button" role="switch" data-bool="checkers.hints" aria-checked="true" aria-label="راهنما: نمایش مهره‌های قابل حرکت و خانه‌های مقصد"></button></div>
       <div class="stoggle"><span class="slabel">انیمیشن حرکت مهره‌ها</span><button class="sw" type="button" role="switch" data-bool="checkers.anim" aria-checked="true" aria-label="انیمیشن حرکت مهره‌ها"></button></div>
+    </section>
+
+    <section class="sgroup">
+      <h2>شطرنج</h2>
+      <div class="stoggle"><span class="slabel">راهنما: نمایش خانه‌های مجاز برای حرکت</span><button class="sw" type="button" role="switch" data-bool="chess.hints" aria-checked="true" aria-label="راهنما: نمایش خانه‌های مجاز برای حرکت"></button></div>
+      <div class="stoggle"><span class="slabel">انیمیشن حرکت مهره‌ها</span><button class="sw" type="button" role="switch" data-bool="chess.anim" aria-checked="true" aria-label="انیمیشن حرکت مهره‌ها"></button></div>
+      <div class="srow">
+        <span class="slabel">رنگ شما در بازی با کامپیوتر</span>
+        <div class="seg opt" data-set="chess.side" style="--n:2" role="group" aria-label="رنگ شما">
+          <button type="button" data-v="w">سفید</button>
+          <button type="button" data-v="b">سیاه</button>
+        </div>
+      </div>
     </section>
 
     <section class="sgroup">
@@ -1870,6 +1914,68 @@
       <div class="end"></div>
     </details>
   </section>
+  <section class="view" id="chsView" hidden>
+    <header class="top">
+      <h1>شطرنج</h1>
+      <div class="top-actions"><button class="btn small" id="hUndo" type="button">برگشت</button><button class="btn small primary" id="hNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="chess.mode" style="--n:5" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="easy" data-note="حریف ساده؛ گاهی اشتباه می‌کند و مهره‌ها را می‌دهد.">آسان</button>
+      <button type="button" data-v="medium" data-note="حریف چند حرکت جلوتر را می‌بیند.">متوسط</button>
+      <button type="button" data-v="hard" data-note="حریف قوی که چند ثانیه فکر می‌کند. شکستش سخت است.">سخت</button>
+      <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. سفید اول بازی می‌کند.">دو نفره</button>
+      <button type="button" data-v="online" data-note="آنلاین با دوست. سازنده اتاق سفید است و اول بازی می‌کند.">آنلاین</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="hOnl" hidden></div>
+    <div class="stats">
+      <div class="stat"><span class="k">نوبت</span><span class="v" id="hTurn">شما</span></div>
+      <div class="stat"><span class="k">وضعیت</span><span class="v" id="hSt">عادی</span></div>
+      <div class="stat"><span class="k">آخرین حرکت</span><span class="v" id="hLast">—</span></div>
+    </div>
+    <div class="board-wrap" id="hFrame">
+      <div class="chgrid" id="hGrid" role="grid" aria-label="صفحه شطرنج"></div>
+      <div class="veil" id="hvVeil" hidden><p id="hvMsg"></p><button class="btn primary" id="hvBtn" type="button">شروع</button></div>
+      <div class="veil" id="hPromo" hidden><p>پیاده به چه تبدیل شود؟</p><div class="promo-row" id="hPromoRow"></div><button class="btn small" id="hPromoCancel" type="button">لغو</button></div>
+    </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">راهنما: نمایش خانه‌های مجاز برای حرکت</span><button class="sw" type="button" role="switch" data-bool="chess.hints" aria-checked="true" aria-label="راهنما: نمایش خانه‌های مجاز برای حرکت"></button></div>
+      <div class="stoggle"><span class="slabel">انیمیشن حرکت مهره‌ها</span><button class="sw" type="button" role="switch" data-bool="chess.anim" aria-checked="true" aria-label="انیمیشن حرکت مهره‌ها"></button></div>
+      <div class="srow">
+        <span class="slabel">رنگ شما در بازی با کامپیوتر</span>
+        <div class="seg opt" data-set="chess.side" style="--n:2" role="group" aria-label="رنگ شما">
+          <button type="button" data-v="w">سفید</button>
+          <button type="button" data-v="b">سیاه</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
+    <details class="rules">
+      <summary>قوانین و راهنمای شطرنج</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>شاه حریف را «مات» کنید: یعنی شاه زیر حمله باشد (کیش) و هیچ حرکت قانونی برای نجاتش نمانده باشد.</li>
+        <li>پیاده یک خانه جلو می‌رود (از خانه‌ی اول دو خانه هم می‌شود) و اریب می‌گیرد. رخ صاف، فیل اریب، وزیر هر دو، اسب به شکل L (و می‌پرد) و شاه یک خانه می‌رود.</li>
+        <li>نمی‌توانید حرکتی بکنید که شاه خودتان در کیش بماند.</li>
+        <li><b>رخ‌دادن:</b> اگر شاه و رخ تکان نخورده باشند، خانه‌های بینشان خالی باشد و شاه در کیش یا مسیر حمله نباشد، شاه دو خانه کنار رخ می‌رود و رخ از رویش می‌پرد.</li>
+        <li><b>آن‌پاسان:</b> اگر پیاده‌ی حریف دو خانه‌ای بیاید و کنار پیاده‌ی شما بایستد، همان لحظه می‌توانید آن را مثل یک‌خانه‌ای بگیرید.</li>
+        <li><b>ارتقا:</b> پیاده‌ای که به ردیف آخر برسد به وزیر، رخ، فیل یا اسب تبدیل می‌شود.</li>
+        <li>مساوی: شاه در امان ولی حرکتی نمانده (پات)، تکرار سه‌باره‌ی یک وضعیت، پنجاه حرکت بدون گرفتن و بدون حرکت پیاده، یا مهره‌ی کافی برای مات نباشد.</li>
+      </ol>
+      <h2>کنترل</h2>
+      <ul>
+        <li>روی مهره بزنید، سپس خانه‌ی مقصد (نقطه‌ی سبز). گرفتن مهره با حلقه‌ی سبز نشان داده می‌شود.</li>
+        <li>«برگشت» حرکت شما و پاسخ کامپیوتر را پس می‌گیرد.</li>
+      </ul>
+      <div class="end"></div>
+    </details>
+  </section>
 </main>
 <button class="btn small fs-exit" id="fsExit" type="button" hidden aria-label="خروج از تمام‌صفحه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>خروج</span></button>
 
@@ -2029,7 +2135,7 @@ const SET = (function () {
     'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
     'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3,
     'wordle.mode': 'daily',
-    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium',
+    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium', 'chess.mode': 'medium', 'chess.hints': true, 'chess.anim': true, 'chess.side': 'w',
     'g2048.anim': true, 'memory.peek': false, 'breakout.lives': 3, 'tetris.ghost': true, 'tetris.level': 1, 'pacman.speed': 'normal', 'pacman.dpad': true,
     'checkers.hints': true, 'checkers.anim': true, 'wordle.contrast': false, 'race.engine': true
   };
@@ -2044,7 +2150,7 @@ const SET = (function () {
     'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
     'wordle.mode': ['daily', 'practice'],
     'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'memory.size': ['small', 'medium', 'large'],
-    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'],
+    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.side': ['w', 'b'],
     'breakout.lives': [3, 5, 9], 'tetris.level': [1, 5, 10], 'pacman.speed': ['slow', 'normal', 'fast']
   };
   let cur = Object.assign({}, DEF);
@@ -6074,6 +6180,531 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
 })();
 </script>
 
+<script id="chesscore">
+/* ---------- شطرنج: منطق خالص ---------- */
+const CHESS = (function () {
+  /* خانه‌ها ۰ تا ۶۳: ردیف ۰ بالا (ردیف هشتم، سیاه)، ستون ۰ چپ (a). مهره‌ها: سفید مثبت، سیاه منفی. ۱ پیاده ۲ اسب ۳ فیل ۴ رخ ۵ وزیر ۶ شاه */
+  const P = 1, N = 2, B = 3, R = 4, Q = 5, K = 6;
+  const VAL = [0, 100, 320, 330, 500, 900, 0];
+  const KN = [], KG = [], RAY = [];
+  const KD = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+  const GD = [[-1, 0], [1, 0], [0, 1], [0, -1], [-1, 1], [-1, -1], [1, 1], [1, -1]];
+  for (let sq = 0; sq < 64; sq++) {
+    const r = sq >> 3, c = sq & 7; KN[sq] = []; KG[sq] = []; RAY[sq] = [];
+    KD.forEach(([dr, dc]) => { const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) KN[sq].push(nr * 8 + nc); });
+    GD.forEach(([dr, dc]) => {
+      const nr = r + dr, nc = c + dc; if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) KG[sq].push(nr * 8 + nc);
+      const ray = []; let rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { ray.push(rr * 8 + cc); rr += dr; cc += dc; }
+      RAY[sq].push(ray);
+    });
+  }
+  const CR = new Int8Array(64).fill(15);
+  CR[60] = 15 & ~3; CR[56] = 15 & ~2; CR[63] = 15 & ~1; CR[4] = 15 & ~12; CR[0] = 15 & ~8; CR[7] = 15 & ~4;
+  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const TYPE = { p: P, n: N, b: B, r: R, q: Q, k: K };
+
+  function fromFEN(fen) {
+    const f = fen.split(' '), st = { b: new Int8Array(64), side: 1, cast: 0, ep: -1, half: 0, full: 1, ks: [0, 0], stk: [] };
+    let i = 0;
+    f[0].split('/').forEach(row => { for (const ch of row) { if (/\d/.test(ch)) i += +ch; else { const t = TYPE[ch.toLowerCase()], s = ch === ch.toUpperCase() ? 1 : -1; st.b[i] = s * t; if (t === K) st.ks[s > 0 ? 0 : 1] = i; i++; } } });
+    st.side = f[1] === 'b' ? -1 : 1;
+    for (const ch of f[2] || '-') st.cast |= ch === 'K' ? 1 : ch === 'Q' ? 2 : ch === 'k' ? 4 : ch === 'q' ? 8 : 0;
+    if (f[3] && f[3] !== '-') st.ep = (8 - +f[3][1]) * 8 + (f[3].charCodeAt(0) - 97);
+    st.half = +f[4] || 0; st.full = +f[5] || 1;
+    return st;
+  }
+  const newState = () => fromFEN(START);
+  function clone(st) { return { b: st.b.slice(), side: st.side, cast: st.cast, ep: st.ep, half: st.half, full: st.full, ks: st.ks.slice(), stk: [] }; }
+
+  function attacked(st, sq, by) {
+    const b = st.b, r = sq >> 3, c = sq & 7;
+    const pr = r + (by > 0 ? 1 : -1);
+    if (pr >= 0 && pr < 8) { if (c > 0 && b[pr * 8 + c - 1] === by * P) return true; if (c < 7 && b[pr * 8 + c + 1] === by * P) return true; }
+    const kn = KN[sq]; for (let i = 0; i < kn.length; i++) if (b[kn[i]] === by * N) return true;
+    const kg = KG[sq]; for (let i = 0; i < kg.length; i++) if (b[kg[i]] === by * K) return true;
+    const rays = RAY[sq];
+    for (let d = 0; d < 8; d++) {
+      const ray = rays[d];
+      for (let i = 0; i < ray.length; i++) {
+        const p = b[ray[i]]; if (!p) continue;
+        if (p === by * Q || p === by * (d < 4 ? R : B)) return true;
+        break;
+      }
+    }
+    return false;
+  }
+  const inCheck = (st, side) => attacked(st, st.ks[side > 0 ? 0 : 1], -side);
+  const mk = (f, t, pr, fl) => f | (t << 6) | (pr << 12) | (fl << 15);
+
+  /* همه حرکت‌های شبه‌قانونی. caps: فقط گرفتن و ارتقا */
+  function pseudo(st, caps) {
+    const out = [], b = st.b, s = st.side;
+    for (let f = 0; f < 64; f++) {
+      const p = b[f]; if (!p || (p > 0 ? 1 : -1) !== s) continue;
+      const ty = p > 0 ? p : -p, r = f >> 3, c = f & 7;
+      if (ty === P) {
+        const dir = s > 0 ? -1 : 1, nr = r + dir, last = s > 0 ? 0 : 7, start = s > 0 ? 6 : 1;
+        if (nr < 0 || nr > 7) continue;
+        const t1 = nr * 8 + c;
+        if (!b[t1]) {
+          if (nr === last) { out.push(mk(f, t1, Q, 0), mk(f, t1, R, 0), mk(f, t1, B, 0), mk(f, t1, N, 0)); }
+          else if (!caps) { out.push(mk(f, t1, 0, 0)); if (r === start && !b[t1 + dir * 8]) out.push(mk(f, t1 + dir * 8, 0, 4)); }
+        }
+        for (let dc = -1; dc <= 1; dc += 2) {
+          const nc = c + dc; if (nc < 0 || nc > 7) continue;
+          const t = nr * 8 + nc, q = b[t];
+          if (q && (q > 0 ? 1 : -1) === -s) { if (nr === last) out.push(mk(f, t, Q, 0), mk(f, t, R, 0), mk(f, t, B, 0), mk(f, t, N, 0)); else out.push(mk(f, t, 0, 0)); }
+          else if (t === st.ep) out.push(mk(f, t, 0, 1));
+        }
+      } else if (ty === N || ty === K) {
+        const list = ty === N ? KN[f] : KG[f];
+        for (let i = 0; i < list.length; i++) { const t = list[i], q = b[t]; if (!q) { if (!caps) out.push(mk(f, t, 0, 0)); } else if ((q > 0 ? 1 : -1) === -s) out.push(mk(f, t, 0, 0)); }
+      } else {
+        const d0 = ty === B ? 4 : 0, d1 = ty === R ? 4 : 8, rays = RAY[f];
+        for (let d = d0; d < d1; d++) {
+          const ray = rays[d];
+          for (let i = 0; i < ray.length; i++) {
+            const t = ray[i], q = b[t];
+            if (!q) { if (!caps) out.push(mk(f, t, 0, 0)); continue; }
+            if ((q > 0 ? 1 : -1) === -s) out.push(mk(f, t, 0, 0));
+            break;
+          }
+        }
+      }
+    }
+    if (!caps) {
+      if (s > 0 && b[60] === K) {
+        if ((st.cast & 1) && b[63] === R && !b[61] && !b[62] && !attacked(st, 60, -1) && !attacked(st, 61, -1) && !attacked(st, 62, -1)) out.push(mk(60, 62, 0, 2));
+        if ((st.cast & 2) && b[56] === R && !b[59] && !b[58] && !b[57] && !attacked(st, 60, -1) && !attacked(st, 59, -1) && !attacked(st, 58, -1)) out.push(mk(60, 58, 0, 2));
+      } else if (s < 0 && b[4] === -K) {
+        if ((st.cast & 4) && b[7] === -R && !b[5] && !b[6] && !attacked(st, 4, 1) && !attacked(st, 5, 1) && !attacked(st, 6, 1)) out.push(mk(4, 6, 0, 2));
+        if ((st.cast & 8) && b[0] === -R && !b[3] && !b[2] && !b[1] && !attacked(st, 4, 1) && !attacked(st, 3, 1) && !attacked(st, 2, 1)) out.push(mk(4, 2, 0, 2));
+      }
+    }
+    return out;
+  }
+  function make(st, m) {
+    const f = m & 63, t = (m >> 6) & 63, pr = (m >> 12) & 7, fl = m >> 15, b = st.b, p = b[f], s = p > 0 ? 1 : -1, ty = p > 0 ? p : -p;
+    let capSq = t, cap = b[t];
+    if (fl & 1) { capSq = t + (s > 0 ? 8 : -8); cap = b[capSq]; b[capSq] = 0; }
+    st.stk.push(cap, st.cast, st.ep, st.half, capSq);
+    b[t] = pr ? s * pr : p; b[f] = 0;
+    if (fl & 2) { if (t === 62) { b[61] = b[63]; b[63] = 0; } else if (t === 58) { b[59] = b[56]; b[56] = 0; } else if (t === 6) { b[5] = b[7]; b[7] = 0; } else { b[3] = b[0]; b[0] = 0; } }
+    if (ty === K) st.ks[s > 0 ? 0 : 1] = t;
+    st.cast &= CR[f] & CR[t];
+    st.ep = (fl & 4) ? (f + t) >> 1 : -1;
+    st.half = (ty === P || cap) ? 0 : st.half + 1;
+    if (s < 0) st.full++;
+    st.side = -s;
+  }
+  function unmake(st, m) {
+    const f = m & 63, t = (m >> 6) & 63, pr = (m >> 12) & 7, fl = m >> 15, b = st.b, k = st.stk;
+    st.side = -st.side; const s = st.side;
+    const capSq = k.pop(), half = k.pop(), ep = k.pop(), cast = k.pop(), cap = k.pop();
+    st.half = half; st.ep = ep; st.cast = cast; if (s < 0) st.full--;
+    const p = pr ? s * P : b[t];
+    b[f] = p; b[t] = 0;
+    if (fl & 1) b[capSq] = cap; else b[t] = cap;
+    if (fl & 2) { if (t === 62) { b[63] = b[61]; b[61] = 0; } else if (t === 58) { b[56] = b[59]; b[59] = 0; } else if (t === 6) { b[7] = b[5]; b[5] = 0; } else { b[0] = b[3]; b[3] = 0; } }
+    if ((p > 0 ? p : -p) === K) st.ks[s > 0 ? 0 : 1] = f;
+  }
+  function legal(st) {
+    const ps = pseudo(st, false), out = [], me = st.side;
+    for (let i = 0; i < ps.length; i++) { make(st, ps[i]); if (!attacked(st, st.ks[me > 0 ? 0 : 1], -me)) out.push(ps[i]); unmake(st, ps[i]); }
+    return out;
+  }
+  function perft(st, d) {
+    if (d === 0) return 1;
+    const ms = legal(st); if (d === 1) return ms.length;
+    let n = 0; for (const m of ms) { make(st, m); n += perft(st, d - 1); unmake(st, m); } return n;
+  }
+  function apply(st, m) { const n = clone(st); make(n, m); return n; }
+  const key = st => { let s = ''; for (let i = 0; i < 64; i++) s += String.fromCharCode(70 + st.b[i]); return s + st.side + st.cast + ',' + (st.ep >= 0 && epUsable(st) ? st.ep : -1); };
+  function epUsable(st) { return pseudo(st, true).some(m => (m >> 15) & 1); }
+  function insufficient(st) {
+    let minors = 0, bishopsSq = [];
+    for (let i = 0; i < 64; i++) { const p = Math.abs(st.b[i]); if (!p || p === K) continue; if (p === P || p === R || p === Q) return false; minors++; if (p === B) bishopsSq.push(((i >> 3) + (i & 7)) & 1); }
+    if (minors <= 1) return true;
+    return minors === bishopsSq.length && bishopsSq.every(x => x === bishopsSq[0]);
+  }
+  /* خروجی: {over, result:'mate'|'stalemate'|'fifty'|'material', winner, check, moves} (تکرار سه‌باره در رابط بررسی می‌شود) */
+  function status(st) {
+    const ms = legal(st), chk = inCheck(st, st.side);
+    if (!ms.length) return chk ? { over: true, result: 'mate', winner: -st.side, check: true, moves: ms } : { over: true, result: 'stalemate', winner: 0, check: false, moves: ms };
+    if (st.half >= 100) return { over: true, result: 'fifty', winner: 0, check: chk, moves: ms };
+    if (insufficient(st)) return { over: true, result: 'material', winner: 0, check: chk, moves: ms };
+    return { over: false, check: chk, moves: ms };
+  }
+  const sqName = sq => 'abcdefgh'[sq & 7] + (8 - (sq >> 3));
+  const info = m => ({ f: m & 63, t: (m >> 6) & 63, pr: (m >> 12) & 7, fl: m >> 15 });
+  const moveName = m => { const i = info(m); return sqName(i.f) + '–' + sqName(i.t) + (i.pr ? '=' + '؟؟NBRQ'[i.pr] : ''); };
+
+  /* ---------- ارزیابی و جست‌وجو ---------- */
+  const PST = [null,
+    [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+    [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+    [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+    [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+    [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+    [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]];
+  const KEG = [-50,-40,-30,-20,-20,-30,-40,-50, -30,-20,-10,0,0,-10,-20,-30, -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30, -30,-30,0,0,0,0,-30,-30, -50,-30,-30,-30,-30,-30,-30,-50];
+  function evaluate(st) {   /* از دید سفید */
+    const b = st.b; let s = 0, mat = 0;
+    for (let i = 0; i < 64; i++) { const p = b[i]; if (p) { const t = p > 0 ? p : -p; if (t !== P && t !== K) mat += VAL[t]; } }
+    const eg = mat < 2600;
+    for (let i = 0; i < 64; i++) {
+      const p = b[i]; if (!p) continue;
+      const t = p > 0 ? p : -p, w = p > 0, idx = w ? i : i ^ 56;
+      const v = VAL[t] + (t === K && eg ? KEG[idx] : PST[t][idx]);
+      s += w ? v : -v;
+    }
+    return s;
+  }
+  const MATE = 100000;
+  function search(st0, opt) {
+    const st = clone(st0), rnd = opt.rnd || Math.random, deadline = Date.now() + opt.time;
+    let stop = false, nodes = 0; const killers = [];
+    const order = (ms, ply, first) => {
+      const b = st.b, sc = ms.map(m => {
+        const f = m & 63, t = (m >> 6) & 63, pr = (m >> 12) & 7, cap = b[t] || ((m >> 15) & 1 ? P : 0);
+        let v = 0; if (m === first) v = 1e6; else if (cap) v = 10000 + 10 * VAL[Math.abs(cap)] - VAL[Math.abs(b[f])] / 10; else if (killers[ply] && (killers[ply][0] === m || killers[ply][1] === m)) v = 5000;
+        if (pr) v += 8000 + VAL[pr]; return v;
+      });
+      const idx = ms.map((_, i) => i).sort((a, c) => sc[c] - sc[a]); return idx.map(i => ms[i]);
+    };
+    const ev = () => { const e = evaluate(st); return st.side > 0 ? e : -e; };
+    function qs(alpha, beta, ply) {
+      if ((++nodes & 2047) === 0 && Date.now() > deadline) stop = true;
+      if (stop) return 0;
+      const stand = ev(); if (stand >= beta) return beta; if (stand > alpha) alpha = stand;
+      if (ply > 24) return alpha;
+      const me = st.side, ms = order(pseudo(st, true), 99, 0);
+      for (const m of ms) {
+        make(st, m);
+        if (attacked(st, st.ks[me > 0 ? 0 : 1], -me)) { unmake(st, m); continue; }
+        const v = -qs(-beta, -alpha, ply + 1); unmake(st, m);
+        if (stop) return 0; if (v >= beta) return beta; if (v > alpha) alpha = v;
+      }
+      return alpha;
+    }
+    function nm(d, alpha, beta, ply) {
+      if ((++nodes & 2047) === 0 && Date.now() > deadline) stop = true;
+      if (stop) return 0;
+      if (st.half >= 100) return 0;
+      const me = st.side, chk = attacked(st, st.ks[me > 0 ? 0 : 1], -me);
+      if (chk && ply < 30) d++;
+      if (d <= 0) return qs(alpha, beta, ply);
+      const ms = order(pseudo(st, false), ply, 0); let n = 0;
+      for (const m of ms) {
+        make(st, m);
+        if (attacked(st, st.ks[me > 0 ? 0 : 1], -me)) { unmake(st, m); continue; }
+        n++; const v = -nm(d - 1, -beta, -alpha, ply + 1); unmake(st, m);
+        if (stop) return 0;
+        if (v >= beta) { if (!(b4(m, st))) { const k = killers[ply] || (killers[ply] = [0, 0]); if (k[0] !== m) { k[1] = k[0]; k[0] = m; } } return beta; }
+        if (v > alpha) alpha = v;
+      }
+      if (!n) return chk ? -MATE + ply : 0;
+      return alpha;
+    }
+    const b4 = (m, s) => false;
+    const root = legal(st); if (!root.length) return 0; if (root.length === 1) return root[0];
+    let best = root[0], scores = null, ordered = order(root, 0, 0);
+    for (let d = 1; d <= opt.depth; d++) {
+      const sc = []; let alpha = -Infinity, bm = ordered[0], bv = -Infinity;
+      for (const m of ordered) {
+        make(st, m);
+        const v = -nm(d - 1, opt.noise ? -Infinity : -Infinity, opt.noise ? Infinity : -alpha, 1);
+        unmake(st, m);
+        if (stop) break;
+        sc.push([m, v]);
+        if (v > bv) { bv = v; bm = m; }
+        if (!opt.noise && v > alpha) alpha = v;
+      }
+      if (stop) break;
+      best = bm; scores = sc;
+      ordered = order(root, 0, bm);
+      if (bv > MATE - 100) break;
+    }
+    if (opt.noise && scores) { let bv = -Infinity; for (const [m, v] of scores) { const w = v + rnd() * opt.noise; if (w > bv) { bv = w; best = m; } } }
+    return best;
+  }
+  const LEVEL = { easy: { depth: 2, time: 400, noise: 140 }, medium: { depth: 4, time: 900, noise: 10 }, hard: { depth: 8, time: 1800, noise: 0 } };
+  function pick(st, level, rnd, scale) {
+    const L = LEVEL[level] || LEVEL.medium;
+    return search(st, { depth: L.depth, time: L.time * (scale || 1), noise: L.noise, rnd });
+  }
+  return { P, N, B, R, Q, K, VAL, START, fromFEN, newState, clone, legal, make, unmake, apply, status, inCheck, attacked, perft, key, info, sqName, moveName, pick, evaluate, search, insufficient, mk };
+})();
+if (typeof module !== 'undefined') module.exports = CHESS;
+</script>
+
+<script id="chessui">
+(function () {
+  const $ = id => document.getElementById(id);
+  const C = CHESS, KEY = 'chess-fa-v1', view = $('chsView'), grid = $('hGrid');
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('chess.mode');
+  const online = () => mode() === 'online', aiMode = () => ['easy', 'medium', 'hard'].indexOf(mode()) >= 0;
+  const myAI = () => (SET.get('chess.side') === 'b' ? -1 : 1);
+  const NST = { on: false, me: 1 };
+  let rec = {};
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') rec = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} };
+  let gen = 0, animating = false, g = null, ms = [], hist = [], keys = [], sel = -1, over = false, thinking = false, last = 0, hasLast = false, timer = 0, cells = [], stt = null, pend = null, flipped = false;
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- مهره‌ها: پیکسل‌آرت ۱۴×۱۴ با نور از چپ و دورخط خودکار ----------
+     f پر، h روشن، d سایه، x جزئیات تیره. مهره‌های متقارن فقط نیمه‌ی چپ را دارند. */
+  const HALF = {
+    1: ['.....ff', '....hff', '....hff', '....fff', '.....ff', '...ffff', '....fff', '.....ff', '....hff', '...hfff', '..hffff', '.hfffff', 'hffffff'],
+    3: ['......f', '.....ff', '....hff', '...hfff', '...hffx', '...hffx', '...hfff', '....fff', '..ffffff'.slice(0, 7), '....hff', '...hfff', '..hffff', '.hfffff', 'hffffff'],
+    4: ['.hff..f', '.hff..f', '.hfffff', '.hfffff', '..hffff', '..hffff', '..hffff', '..hffff', '.hfffff', '.hfffff', 'hffffff', 'hffffff', 'hffffff'],
+    5: ['......f', '.....ff', 'f.f.fff', 'hffffff', '.hfffff', '..xxxxx', '...hfff', '....hff', '....hff', '...hfff', '..hffff', '.hfffff', 'hffffff', 'hffffff'],
+    6: ['......f', '...ffff', '...hfff', '......f', '....hff', '..hffff', '.hfffff', '..xxxxx', '...hfff', '....hff', '..hffff', '.hfffff', 'hffffff', 'hffffff']
+  };
+  const FULL = {
+    2: ['....ff........', '...hfff.......', '..hffffff.....', '.hfxffffff....', 'hffffffffff...', 'hffffffffffd..', 'hxfffffffffffd', '.hfffffffffffd', '..ffffffffffdd', '...fffffffffdd', '....ffffffffdd', '...hffffffffdd', '..hfffffffffdd', '.hffffffffffdd']
+  };
+  const mir = s => s.split('').reverse().map(c => (c === 'h' ? 'd' : c)).join('');
+  const SPR = {};
+  Object.keys(HALF).forEach(t => { SPR[t] = HALF[t].map(r => r + mir(r)); });
+  SPR[2] = FULL[2];
+  const cache = {};
+  function sprite(t, side) {
+    const k = t + ':' + side; if (cache[k]) return cache[k];
+    const pal = side > 0 ? { f: '#f6efd9', h: '#ffffff', d: '#c2b085', x: '#5a4626' } : { f: '#3d3d58', h: '#7676a0', d: '#242433', x: '#d8d8f0' }, line = '#0d0d14';
+    const rows = SPR[t], H = rows.length, m = []; for (let y = 0; y < 16; y++) m.push(new Array(16).fill(null));
+    rows.forEach((row, y) => { for (let x = 0; x < 14; x++) { const c = row[x]; if (c && c !== '.') m[y + 15 - H][x + 1] = pal[c]; } });
+    let r = '';
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      let col = m[y][x];
+      if (!col) { const nb = [[0, 1], [1, 0], [0, -1], [-1, 0]].some(([dy, dx]) => (m[y + dy] || [])[x + dx]); if (nb) col = line; }
+      if (col) r += '<rect x="' + x + '" y="' + y + '" width="1.04" height="1.04" fill="' + col + '"/>';
+    }
+    return (cache[k] = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>');
+  }
+  const PNAME = ['', 'پیاده', 'اسب', 'فیل', 'رخ', 'وزیر', 'شاه'];
+
+  function veil(msg, label, fn) { const v = $('hvVeil'); if (!msg) { v.hidden = true; return; } $('hvMsg').textContent = msg; const x = $('hvBtn'); x.textContent = label; x.hidden = !label; x.onclick = fn; v.hidden = false; }
+  function build() {
+    grid.innerHTML = ''; cells = [];
+    for (let k = 0; k < 64; k++) {
+      const i = flipped ? 63 - k : k, d = document.createElement('button'); d.type = 'button';
+      d.className = 'hc ' + (((i >> 3) + (i & 7)) % 2 ? 'dk' : 'lt'); d.dataset.i = i;
+      d.setAttribute('aria-label', 'خانه ' + C.sqName(i));
+      const hp = document.createElement('span'); hp.className = 'hp'; d.appendChild(hp);
+      if ((k >> 3) === 7) { const f = document.createElement('b'); f.className = 'co f'; f.textContent = 'abcdefgh'[i & 7]; d.appendChild(f); }
+      if ((k & 7) === 0) { const r = document.createElement('b'); r.className = 'co r'; r.textContent = String(8 - (i >> 3)); d.appendChild(r); }
+      d.addEventListener('click', () => tap(i)); grid.appendChild(d); cells[i] = d;
+    }
+  }
+  const hints = () => SET.get('chess.hints');
+  const humanTurn = () => online() ? (NST.on && g.side === NST.me) : aiMode() ? g.side === myAI() : true;
+  function targets() {
+    const t = new Map(); if (sel < 0) return t;
+    ms.forEach(m => { const i = C.info(m); if (i.f === sel) t.set(i.t, !!(g.b[i.t] || (i.fl & 1))); });
+    return t;
+  }
+  function paint() {
+    const tg = targets(), lm = hasLast ? C.info(last) : null, kingSq = stt && stt.check ? g.ks[g.side > 0 ? 0 : 1] : -1;
+    for (let i = 0; i < 64; i++) {
+      const p = g.b[i], d = cells[i], hp = d.firstChild;
+      if (hp._p !== p) { hp._p = p; hp.innerHTML = p ? sprite(Math.abs(p), p > 0 ? 1 : -1) : ''; }
+      d.className = d.className.replace(/ (sel|tg|cp|lm|chk)\b/g, '');
+      if (i === sel) d.className += ' sel';
+      if (hints() && tg.has(i)) d.className += tg.get(i) ? ' cp' : ' tg';
+      if (lm && (i === lm.f || i === lm.t)) d.className += ' lm';
+      if (i === kingSq) d.className += ' chk';
+    }
+    $('hTurn').textContent = over ? '—' : online() ? (!NST.on ? '—' : thinking ? '…' : g.side === NST.me ? 'شما' : 'حریف') : thinking ? 'فکر می‌کند…' : aiMode() ? (g.side === myAI() ? 'شما' : 'حریف') : (g.side > 0 ? 'سفید' : 'سیاه');
+    $('hSt').textContent = over ? (stt && stt.result === 'mate' ? 'مات' : 'مساوی') : stt && stt.check ? 'کیش!' : 'عادی';
+    const lv = $('hLast'); lv.textContent = hasLast ? C.moveName(last) : '—'; lv.dir = 'ltr';
+    $('hUndo').hidden = online();
+    $('hUndo').disabled = !hist.length || animating;
+  }
+  function maybeAI() {
+    if (!aiMode() || over || g.side === myAI()) return;
+    thinking = true; paint(); const my = gen;
+    timer = setTimeout(() => {
+      if (my !== gen) return;
+      const mv = C.pick(g, mode(), Math.random);
+      thinking = false; if (my !== gen) return;
+      if (mv) play(mv); else paint();
+    }, 80);
+  }
+  function newGame(remote) {
+    if (online() && NST.on && !remote) NET.send({ t: 'new' });
+    clearTimeout(timer); gen++; animating = false; thinking = false; pend = null; $('hPromo').hidden = true;
+    const wantFlip = online() ? (NST.on && NST.me === -1) : (aiMode() && myAI() === -1);
+    if (!cells.length || wantFlip !== flipped) { flipped = wantFlip; build(); }
+    g = C.newState(); hist = []; keys = [C.key(g)]; sel = -1; over = false; hasLast = false; last = 0;
+    stt = C.status(g); ms = stt.moves; veil('');
+    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    paint(); maybeAI();
+  }
+  function finish(s) {
+    over = true; thinking = false; stt = s === 'rep' ? Object.assign({}, stt, { over: true, result: 'rep', winner: 0 }) : s; paint();
+    const res = stt.result, w = stt.winner, m = mode(); let msg, snd = 'ok';
+    if (res === 'mate') {
+      if (online()) { msg = w === NST.me ? 'مات! شما بردید!' : 'مات! حریف برد.'; snd = w === NST.me ? 'win' : 'bad'; }
+      else if (aiMode()) { msg = w === myAI() ? 'مات! شما بردید!' : 'مات! حریف برد.'; snd = w === myAI() ? 'win' : 'bad'; }
+      else { msg = (w > 0 ? 'سفید' : 'سیاه') + ' مات کرد و برد!'; snd = 'win'; }
+    } else msg = { stalemate: 'پات؛ شاه در امان است ولی حرکتی نمانده. مساوی شد.', fifty: 'قانون پنجاه حرکت؛ مساوی شد.', material: 'مهره‌ی کافی برای مات نیست؛ مساوی شد.', rep: 'تکرار سه‌باره؛ مساوی شد.' }[res];
+    if (aiMode()) {
+      rec[m] = rec[m] || { w: 0, l: 0, d: 0 };
+      if (res !== 'mate') rec[m].d++; else if (w === myAI()) rec[m].w++; else rec[m].l++;
+      save(); msg += ' · برد ' + fa(rec[m].w) + '، باخت ' + fa(rec[m].l) + '، مساوی ' + fa(rec[m].d);
+    }
+    fx(snd); veil(msg, 'بازی دوباره', () => newGame());
+  }
+  function play(m) {
+    const i = C.info(m), src = cells[i.f], pc = src && src.firstChild;
+    if (reduce || !SET.get('chess.anim') || !pc || view.hidden) return commit(m);
+    const my = gen; animating = true; sel = -1; paint();
+    const a = src.getBoundingClientRect(), b = cells[i.t].getBoundingClientRect();
+    src.classList.add('anim'); pc.classList.add('slide');
+    requestAnimationFrame(() => { pc.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px)'; });
+    setTimeout(() => {
+      if (my !== gen) return;
+      animating = false; src.classList.remove('anim'); pc.classList.remove('slide'); pc.style.transform = ''; commit(m);
+    }, 240);
+  }
+  function commit(m) {
+    const i = C.info(m), cap = !!(g.b[i.t] || (i.fl & 1)), castle = !!(i.fl & 2);
+    hist.push({ s: C.clone(g), last, hasLast });
+    C.make(g, m); g.stk = []; last = m; hasLast = true; sel = -1;
+    const k = C.key(g); keys.push(k);
+    const s = C.status(g); stt = s; ms = s.moves;
+    fx(s.check ? 'ring' : cap ? 'coin' : castle ? 'ok' : 'click', cap ? 1.1 : 1);
+    if (s.over) return finish(s);
+    if (keys.filter(x => x === k).length >= 3) return finish('rep');
+    paint(); maybeAI();
+  }
+  function doMove(m) { if (online()) NET.send({ t: 'move', m }); play(m); }
+  function askPromo(list) {
+    pend = list; const row = $('hPromoRow'); row.innerHTML = '';
+    [5, 4, 3, 2].forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn pbtn'; b.setAttribute('aria-label', PNAME[t]);
+      b.innerHTML = sprite(t, g.side) + '<span>' + PNAME[t] + '</span>';
+      b.onclick = () => { const mv = list.find(x => C.info(x).pr === t); pend = null; $('hPromo').hidden = true; if (mv) doMove(mv); };
+      row.appendChild(b);
+    });
+    $('hPromo').hidden = false;
+  }
+  $('hPromoCancel').onclick = () => { pend = null; $('hPromo').hidden = true; sel = -1; paint(); };
+  function tap(i) {
+    if (!g || over || thinking || animating || pend || !humanTurn()) return;
+    if (sel >= 0) {
+      const mv = ms.filter(m => { const x = C.info(m); return x.f === sel && x.t === i; });
+      if (mv.length) { if (mv.length > 1) return askPromo(mv); return doMove(mv[0]); }
+    }
+    const p = g.b[i], own = p && (p > 0 ? 1 : -1) === g.side;
+    if (own && ms.some(m => (m & 63) === i)) { sel = i; fx('click'); paint(); }
+    else if (sel >= 0) { sel = -1; paint(); }
+    else if (own) fx('bad', 0.7);
+  }
+  function undo() {
+    if (!hist.length || animating || online()) return;
+    clearTimeout(timer); gen++; thinking = false; pend = null; $('hPromo').hidden = true;
+    do { const h = hist.pop(); g = h.s; last = h.last; hasLast = h.hasLast; keys.pop(); } while (hist.length && aiMode() && g.side !== myAI());
+    over = false; sel = -1; stt = C.status(g); ms = stt.moves; veil(''); paint(); fx('click', 0.8); maybeAI();
+  }
+  $('hNew').onclick = () => newGame();
+  $('hUndo').onclick = undo;
+  const onl = $('hOnl');
+  NET.panel(onl, {
+    connected(role) { NST.on = true; NST.me = role === 'host' ? 1 : -1; newGame(true); return 'متصل شد · شما ' + (NST.me === 1 ? 'سفید هستید و اول بازی می‌کنید.' : 'سیاه هستید.'); },
+    msg(m) {
+      if (!m || !g) return;
+      if (m.t === 'new') newGame(true);
+      else if (m.t === 'move' && !over && !animating && g.side === -NST.me) {
+        const x = C.info(m.m | 0), mv = ms.find(y => { const z = C.info(y); return z.f === x.f && z.t === x.t && z.pr === x.pr; });
+        if (mv !== undefined) play(mv);
+      }
+    },
+    closed(was) {
+      NST.on = false; if (!online()) return;
+      if (was && !over) { clearTimeout(timer); over = true; paint(); veil('اتصال قطع شد.', 'تمام', () => newGame()); }
+      else newGame(true);
+    }
+  });
+  const sync = () => { onl.hidden = !online(); };
+  SET.on(k => {
+    if (k === 'chess.mode' && NST.on && !online()) NET.close();
+    if (k === 'chess.mode') { sync(); newGame(); }
+    if (k === 'chess.side' && aiMode()) newGame();
+    if ((k === 'chess.hints') && g) paint();
+  });
+  sync();
+  window.CHESSUI = { _load(fen) { g = C.fromFEN(fen); hist = []; keys = [C.key(g)]; sel = -1; over = false; hasLast = false; stt = C.status(g); ms = stt.moves; veil(''); paint(); maybeAI(); }, enter() { sync(); if (!g) newGame(); }, _state: () => ({ g, over, stt, sel, thinking, hist: hist.length, flipped }) };
+})();
+</script>
+
+<script id="bfit">
+/* ---------- اندازه‌ی صفحه‌ی بازی‌های خانه‌ای: همیشه کامل داخل صفحه ---------- */
+(function () {
+  const IDS = ['sudokuView', 'mineView', 'chkView', 'chsView', 'g2048View', 'memView'];
+  const MIN = 272;          /* کوچک‌ترین اندازه‌ی صفحه‌ی بازی؛ کمتر از این صفحه اسکرول می‌شود */
+  let raf = 0, memo = '';
+  const vh = () => Math.min(window.innerHeight || 1e9, document.documentElement.clientHeight || 1e9);
+  let inFit = false;
+  /* بعضی بازی‌ها (مین‌روب) اندازه‌ی خانه را با رویداد resize حساب می‌کنند */
+  const poke = () => { inFit = true; try { window.dispatchEvent(new Event('resize')); } finally { inFit = false; } };
+  function fitOne(v, openNow) {
+    const w = v.querySelector('.board-wrap'); if (!w) return;
+    const setW = (W, full) => { w.style.setProperty('--fit', String(Math.round(W / full * 1000) / 1000)); poke(); }
+    const measure = () => {
+      const r = w.getBoundingClientRect(); let last = w;
+      for (let s = w.nextElementSibling; s; s = s.nextElementSibling) {
+        if (s.tagName === 'DETAILS') break;
+        if (s.hidden || !s.offsetHeight) continue;
+        last = s;
+      }
+      return { r, below: last !== w ? last.getBoundingClientRect().bottom - r.bottom : 0 };
+    };
+    w.style.setProperty('--fit', '1'); poke();
+    const m0 = measure(), full = m0.r.width; if (!full) return;
+    const top = m0.r.top + window.scrollY, H = vh();
+    if (top + m0.r.height + m0.below + 16 <= H) { if (openNow) window.scrollTo(0, 0); return; }
+    /* با هدر جا نمی‌شود: صفحه‌ی بازی را کوچک می‌کنیم تا همراه دکمه‌هایش کامل در یک صفحه بیاید و صفحه را روی آن اسکرول می‌کنیم */
+    const lo = Math.min(MIN, full); let W = full;
+    for (let i = 0; i < 6; i++) {
+      const m = measure(), over = m.r.height + m.below + 24 - H;
+      if (over <= 1) break;
+      W = Math.max(lo, m.r.width - over / Math.max(m.r.height / m.r.width, 0.3));
+      setW(W, full);
+      if (W <= lo) break;
+    }
+    if (openNow) window.scrollTo(0, Math.max(0, top - 8));
+  }
+  let openFlag = false;
+  function fit() {
+    raf = 0;
+    const open = openFlag; openFlag = false;
+    if (document.body.classList.contains('fs')) return;
+    const v = document.querySelector('.app .view:not([hidden])');
+    if (!v || IDS.indexOf(v.id) < 0) return;
+    fitOne(v, open);
+  }
+  const later = () => { if (!raf) raf = requestAnimationFrame(fit); };
+  const laterOpen = () => { openFlag = true; setTimeout(() => { if (!raf) raf = requestAnimationFrame(fit); }, 60); };
+  window.addEventListener('resize', () => { if (!inFit) later(); });
+  window.addEventListener('orientationchange', laterOpen);
+  new MutationObserver(later).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('.app .view').forEach(v => {
+    new MutationObserver(() => { if (!v.hidden) laterOpen(); }).observe(v, { attributes: true, attributeFilter: ['hidden'] });
+    if (window.ResizeObserver && IDS.indexOf(v.id) >= 0) {
+      const part = v.querySelector('header,.stats,.seg');
+      const ro = new ResizeObserver(later); [v.querySelector('header'), v.querySelector('.stats'), v.querySelector('.mode-note'), v.querySelector('.onl')].forEach(e => { if (e) ro.observe(e); });
+    }
+  });
+  window.BFIT = { fit: later };
+  later();
+})();
+</script>
+
 <script id="modes">
 (function () {
   const boxes = Array.prototype.slice.call(document.querySelectorAll('.seg.mode[data-set]'));
@@ -6148,7 +6779,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -6179,6 +6810,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
     if (n === 'tet') window.TETUI.enter();
     if (n === 'pac') window.PACUI.enter();
     if (n === 'chk') window.CHECKUI.enter();
+    if (n === 'chs') window.CHESSUI.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
