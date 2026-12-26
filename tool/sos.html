@@ -4782,87 +4782,106 @@ if (typeof module !== 'undefined') module.exports = G2048;
 </script>
 
 <script id="net">
-/* ---------- بازی آنلاین: اتصال مستقیم دو دستگاه با PeerJS ---------- */
+/* ---------- بازی آنلاین: پیام‌رسانی از طریق کارگزار عمومی MQTT (بدون نیاز به اتصال مستقیم) ---------- */
 const NET = (function () {
-  const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PRE = 'kgr1-';
-  let peer = null, conn = null, h = null, role = '', pingT = 0, joinT = 0, lastRx = 0, up = false;
-  const ICE = { iceServers: [
-    { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' },
-    /* سرور واسطه برای وقتی که دو دستگاه روی شبکه‌های جدا هستند (سرور عمومی و رایگان؛ اگر ناپایدار بود، اطلاعات سرور خودتان را اینجا بگذارید) */
-    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
-  ] };
+  const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  /* هر پیام روی هر دو کارگزار فرستاده می‌شود؛ اگر یکی از کار افتاد، دیگری کافی است */
+  const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+  let cls = [], h = null, role = '', room = '', me = '', seq = 0, up = false, peerId = '', pingT = 0, joinT = 0, lastRx = 0, seen = {}, seenN = 0;
   const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
+  const rid = () => Math.random().toString(36).slice(2, 10);
+  const topic = () => 'kgr1/' + room + '/m';
   function load(cb) {
-    if (typeof Peer !== 'undefined') return cb(true);
+    if (typeof mqtt !== 'undefined') return cb(true);
     const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-    s.onload = () => cb(typeof Peer !== 'undefined'); s.onerror = () => cb(false);
+    s.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+    s.onload = () => cb(typeof mqtt !== 'undefined'); s.onerror = () => cb(false);
     document.head.appendChild(s);
   }
   function teardown() {
-    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false;
-    try { if (conn) conn.close(); } catch (e) {}
-    try { if (peer) peer.destroy(); } catch (e) {}
-    conn = null; peer = null;
+    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false; peerId = ''; seen = {}; seenN = 0;
+    const old = cls; cls = [];
+    setTimeout(() => old.forEach(c => { try { c.end(true); } catch (e) {} }), 300);
   }
-  function reset() { const x = h, was = up, had = !!(peer || conn); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
+  function pub(o) {
+    o.f = me; o.n = ++seq; const s = JSON.stringify(o);
+    cls.forEach(c => { if (c._sub) { try { c.publish(topic(), s, { qos: 0 }); } catch (e) {} } });
+  }
+  function reset() { const x = h, was = up, had = !!(cls.length); if (up) pub({ t: 'bye' }); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
   function fail(msg) { const x = h; teardown(); if (x && x.error) x.error(msg); }
-  function drop() { if (!conn && !up) return; const was = up, x = h; teardown(); if (x && x.closed) x.closed(was); }
-  function wire(c) {
-    if (conn) { try { c.close(); } catch (e) {} return; }
-    conn = c;
-    const markUp = () => {
-      if (up || conn !== c) return;
-      clearTimeout(joinT); up = true; lastRx = Date.now();
-      pingT = setInterval(() => { if (!conn) return; try { conn.send({ t: '~' }); } catch (e) {} if (Date.now() - lastRx > 15000) drop(); }, 4000);
-      if (h && h.connected) h.connected(role);
-    };
-    c.on('open', markUp);
-    /* اگر پیام قبل از رویداد open رسید، اول اتصال را کامل می‌کنیم تا ترتیب به‌هم نریزد */
-    c.on('data', d => { markUp(); lastRx = Date.now(); if (d && d.t === '~') return; if (h && h.msg) h.msg(d); });
-    c.on('close', drop); c.on('error', drop);
+  function drop() { if (!up) return; const x = h; teardown(); if (x && x.closed) x.closed(true); }
+  function markUp() {
+    if (up) return;
+    up = true; clearTimeout(joinT); lastRx = Date.now();
+    pingT = setInterval(() => { pub({ t: '~' }); if (Date.now() - lastRx > 15000) drop(); }, 4000);
+    if (h && h.connected) h.connected(role);
   }
-  function errText(e) {
-    const t = e && e.type;
-    if (t === 'peer-unavailable') return 'اتاقی با این کد پیدا نشد. کد را دوباره بررسی کنید.';
-    return 'به سرور اتصال برقرار نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
+  function rx(c, payload) {
+    if (cls.indexOf(c) < 0) return;
+    let o; try { o = JSON.parse(String(payload)); } catch (e) { return; }
+    if (!o || o.f === me || typeof o.t !== 'string') return;
+    const key = o.f + ':' + o.n; if (seen[key]) return;
+    seen[key] = 1; if (++seenN > 400) { seen = {}; seenN = 0; seen[key] = 1; }
+    if (role === 'host') {
+      if (o.t === 'join') {
+        if (!peerId || peerId === o.f) { peerId = o.f; pub({ t: 'accept', to: o.f }); markUp(); }
+        else pub({ t: 'full', to: o.f });
+        return;
+      }
+    } else if (o.to === me) {
+      if (o.t === 'accept') { peerId = o.f; markUp(); return; }
+      if (o.t === 'full') return fail('این اتاق پر است.');
+    }
+    if (!up || o.f !== peerId) return;
+    lastRx = Date.now();
+    if (o.t === '~') return;
+    if (o.t === 'bye') return drop();
+    if (o.t === 'd' && h && h.msg) h.msg(o.d);
   }
-  function start(handlers, mk) {
-    reset(); h = handlers;
+  /* اتصال به کارگزارها؛ وقتی اولین اشتراک آماده شد cb صدا زده می‌شود */
+  function connect(handlers, cb) {
+    let started = false;
+    const to = setTimeout(() => { if (!started && h === handlers) fail('به سرور اتصال برقرار نشد. اینترنت (یا VPN) را بررسی کنید و دوباره امتحان کنید.'); }, 12000);
+    BROKERS.forEach(url => {
+      let c;
+      try { c = mqtt.connect(url, { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 2000, connectTimeout: 8000, keepalive: 30 }); } catch (e) { return; }
+      cls.push(c);
+      c.on('connect', () => {
+        c.subscribe(topic(), { qos: 0 }, err => {
+          if (err || cls.indexOf(c) < 0) return;
+          c._sub = true;
+          if (!started && h === handlers) { started = true; clearTimeout(to); cb(); }
+        });
+      });
+      c.on('message', (t, p) => rx(c, p));
+      c.on('close', () => { c._sub = false; });
+      c.on('error', () => {});
+    });
+    if (!cls.length) { clearTimeout(to); fail('به سرور اتصال برقرار نشد.'); }
+  }
+  function start(handlers, code, r, go) {
+    reset(); h = handlers; role = r; room = code; me = rid() + rid();
     if (h.status) h.status('در حال اتصال…');
     load(ok => {
       if (h !== handlers) return;
       if (!ok) return fail('آنلاین در این صفحه در دسترس نیست. این بخش فقط روی سایت اصلی کار می‌کند.');
-      mk();
+      connect(handlers, go);
     });
   }
-  function host(handlers) {
-    start(handlers, function open(tries) {
-      tries = tries || 0;
-      const c = rc();
-      try { peer = new Peer(PRE + c, { debug: 0, config: ICE }); } catch (e) { return fail(errText(e)); }
-      const me = peer; role = 'host';
-      me.on('open', () => { if (peer === me && h && h.code) h.code(c); });
-      me.on('connection', wire);
-      me.on('disconnected', () => { if (peer === me && !up) { try { me.reconnect(); } catch (e) {} } });
-      me.on('error', e => {
-        if (peer !== me) return;
-        if (e && e.type === 'unavailable-id' && tries < 4) { try { me.destroy(); } catch (x) {} peer = null; return open(tries + 1); }
-        if (up) return;
-        fail(errText(e));
-      });
-    });
-  }
+  function host(handlers) { const c = rc(); start(handlers, c, 'host', () => { if (h === handlers && h.code) h.code(c); }); }
   function join(code, handlers) {
     code = String(code || '').trim().toUpperCase();
-    start(handlers, () => {
-      try { peer = new Peer({ debug: 0, config: ICE }); } catch (e) { return fail(errText(e)); }
-      const me = peer; role = 'guest';
-      me.on('open', () => { if (peer !== me) return; wire(me.connect(PRE + code, { reliable: true })); joinT = setTimeout(() => { if (!up) fail('اتصال برقرار نشد. مطمئن شوید دوستتان اتاق را ساخته و منتظر است.'); }, 15000); });
-      me.on('error', e => { if (peer !== me || up) return; fail(errText(e)); });
+    start(handlers, code, 'guest', () => {
+      let tries = 0;
+      const ask = () => {
+        if (up || h !== handlers) return;
+        if (++tries > 6) return fail('اتاقی با این کد پیدا نشد یا دوستتان هنوز منتظر نیست.');
+        pub({ t: 'join' }); joinT = setTimeout(ask, 1500);
+      };
+      ask();
     });
   }
-  function send(o) { if (conn && up) { try { conn.send(o); return true; } catch (e) {} } return false; }
+  function send(o) { if (up) { pub({ t: 'd', d: o }); return true; } return false; }
 
   /* پنل ساخت اتاق / پیوستن */
   function panel(root, ctrl) {
