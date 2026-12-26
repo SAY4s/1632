@@ -616,6 +616,14 @@
   .pbtn:disabled,#hUndo:disabled{opacity:.5}
   #hTurn,#hSt,#hLast,#cTurn{letter-spacing:0}
   @media (max-height:760px){ .app{gap:0.625rem} .app > .view .orn{display:none} }
+  /* خانه‌ها هرگز با محتوایشان بزرگ نشوند: همه‌ی ردیف و ستون‌ها مساوی */
+  .board{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr))}
+  .cell{min-height:0;overflow:hidden}
+  .notes{font-size:3.2cqw;line-height:.95;min-height:0}
+  .ckgrid,.chgrid{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}
+  .ck,.hc{min-height:0}
+  .hc .hp{position:absolute;inset:3%;width:auto;height:auto}
+  .g48{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));grid-template-rows:repeat(var(--n,4),minmax(0,1fr))}
 </style>
 
 <main class="app">
