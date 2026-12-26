@@ -4786,6 +4786,11 @@ if (typeof module !== 'undefined') module.exports = G2048;
 const NET = (function () {
   const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PRE = 'kgr1-';
   let peer = null, conn = null, h = null, role = '', pingT = 0, joinT = 0, lastRx = 0, up = false;
+  const ICE = { iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' },
+    /* سرور واسطه برای وقتی که دو دستگاه روی شبکه‌های جدا هستند (سرور عمومی و رایگان؛ اگر ناپایدار بود، اطلاعات سرور خودتان را اینجا بگذارید) */
+    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
+  ] };
   const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
   function load(cb) {
     if (typeof Peer !== 'undefined') return cb(true);
@@ -4806,12 +4811,15 @@ const NET = (function () {
   function wire(c) {
     if (conn) { try { c.close(); } catch (e) {} return; }
     conn = c;
-    c.on('open', () => {
+    const markUp = () => {
+      if (up || conn !== c) return;
       clearTimeout(joinT); up = true; lastRx = Date.now();
       pingT = setInterval(() => { if (!conn) return; try { conn.send({ t: '~' }); } catch (e) {} if (Date.now() - lastRx > 15000) drop(); }, 4000);
       if (h && h.connected) h.connected(role);
-    });
-    c.on('data', d => { lastRx = Date.now(); if (d && d.t === '~') return; if (h && h.msg) h.msg(d); });
+    };
+    c.on('open', markUp);
+    /* اگر پیام قبل از رویداد open رسید، اول اتصال را کامل می‌کنیم تا ترتیب به‌هم نریزد */
+    c.on('data', d => { markUp(); lastRx = Date.now(); if (d && d.t === '~') return; if (h && h.msg) h.msg(d); });
     c.on('close', drop); c.on('error', drop);
   }
   function errText(e) {
@@ -4832,7 +4840,7 @@ const NET = (function () {
     start(handlers, function open(tries) {
       tries = tries || 0;
       const c = rc();
-      try { peer = new Peer(PRE + c, { debug: 0 }); } catch (e) { return fail(errText(e)); }
+      try { peer = new Peer(PRE + c, { debug: 0, config: ICE }); } catch (e) { return fail(errText(e)); }
       const me = peer; role = 'host';
       me.on('open', () => { if (peer === me && h && h.code) h.code(c); });
       me.on('connection', wire);
@@ -4848,7 +4856,7 @@ const NET = (function () {
   function join(code, handlers) {
     code = String(code || '').trim().toUpperCase();
     start(handlers, () => {
-      try { peer = new Peer({ debug: 0 }); } catch (e) { return fail(errText(e)); }
+      try { peer = new Peer({ debug: 0, config: ICE }); } catch (e) { return fail(errText(e)); }
       const me = peer; role = 'guest';
       me.on('open', () => { if (peer !== me) return; wire(me.connect(PRE + code, { reliable: true })); joinT = setTimeout(() => { if (!up) fail('اتصال برقرار نشد. مطمئن شوید دوستتان اتاق را ساخته و منتظر است.'); }, 15000); });
       me.on('error', e => { if (peer !== me || up) return; fail(errText(e)); });
