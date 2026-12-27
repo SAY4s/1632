@@ -442,6 +442,17 @@
 
   /* ---------- رعد و منوی هفت‌تایی ---------- */
   .rcanvas{aspect-ratio:4/3}
+  .tkcanvas{aspect-ratio:16/9;image-rendering:pixelated}
+  .tk{display:grid;gap:0.625rem;direction:ltr}
+  .tk-row{display:flex;gap:0.5rem;align-items:stretch}
+  .tk-g{flex:1;min-width:0;display:flex;align-items:center;gap:0.375rem;position:relative;padding-top:1.1rem}
+  .tk-l{position:absolute;top:0;left:0;right:0;text-align:center;font-size:.75rem;color:var(--ink-soft);direction:rtl;line-height:1}
+  .tk-v{flex:1;text-align:center;font-family:var(--pixel);font-size:.9375rem;color:var(--yellow);font-variant-numeric:tabular-nums;min-width:2.2rem}
+  .tk .cbtn{min-width:0;flex:1;height:3rem;padding:0 .25rem;font-size:1.4rem;line-height:1}
+  .tk .cbtn:disabled,.tk-w button:disabled{opacity:.45}
+  .tk .cbtn.tk-fire{flex:1;height:auto;min-height:3rem;font-size:1rem;align-self:flex-end;margin-top:1.1rem}
+  .tk-w button{flex-direction:row;justify-content:center;gap:.375rem}
+  .tk-w button i{font-style:normal;font-family:var(--pixel);font-size:.75rem;opacity:.85}
   .menu .cart.small{grid-column:1/-1;flex-direction:row;gap:1rem;padding:0.875rem 1rem 1rem}
   .menu .cart.small svg{width:2.75rem;height:2.75rem}
   .menu .cart.small span{text-align:start}
@@ -700,6 +711,10 @@
       <button class="cart wide" id="cartChs" data-game="chs" type="button" style="--c:#2d6a4f;--ce:#12392a;--cc:#ffffff">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="8" y="1" width="3.5" height="3.5" fill="currentColor"/><rect x="4.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><rect x="11.5" y="4.5" width="3.5" height="3.5" fill="currentColor"/><path d="M6.5 14V12.4h3V14zM7 12.4c0-1.6.9-2 .9-3.4C7 8.8 6.6 8 6.6 7c0-1 .6-1.7 1.4-1.7S9.4 6 9.4 7c0 1-.4 1.8-1.3 2 0 1.4.9 1.8.9 3.4z" fill="#ffc20e"/></svg>
         <span><b>شطرنج</b><small>با کامپیوتر، دو نفره یا آنلاین</small></span>
+      </button>
+      <button class="cart wide" id="cartTank" data-game="tank" type="button" style="--c:#6b7a2a;--ce:#343d10;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="11" width="13" height="3.5" fill="currentColor"/><rect x="3" y="8" width="9" height="3" fill="currentColor"/><rect x="5.5" y="5.6" width="4.6" height="2.4" fill="currentColor"/><rect x="10" y="5.9" width="5" height="1.4" fill="currentColor"/><circle cx="13.6" cy="3" r="1.3" fill="#ffc20e"/></svg>
+        <span><b>تانک</b><small>نبرد آنلاین دو نفره، زاویه و قدرت و باد</small></span>
       </button>
       <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -1924,6 +1939,67 @@
       <div class="end"></div>
     </details>
   </section>
+  <section class="view" id="tankView" hidden>
+    <header class="top">
+      <h1>تانک</h1>
+      <div class="top-actions"><button class="btn small primary" id="tkNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <p class="mode-note">فقط آنلاین با دوست. یک نفر اتاق می‌سازد و کد را برای دوستش می‌فرستد. هر نفر به نوبت زاویه و قدرت را تنظیم می‌کند و شلیک می‌کند؛ اول هر که جان حریف را بگیرد برنده است.</p>
+    <div class="onl" id="tkOnl"></div>
+    <div class="stats">
+      <div class="stat"><span class="k">نوبت</span><span class="v" id="tkTurn">—</span></div>
+      <div class="stat"><span class="k">باد</span><span class="v" id="tkWind" dir="ltr">0</span></div>
+      <div class="stat"><span class="k">جان شما : حریف</span><span class="v" id="tkHp" dir="ltr">—</span></div>
+    </div>
+    <div class="board-wrap" id="tkFrame">
+      <canvas class="gcanvas tkcanvas" id="tkCanvas" width="352" height="198" aria-label="صفحه بازی تانک"></canvas>
+      <div class="veil" id="tkVeil" hidden><p id="tkVeilMsg"></p><button class="btn primary" id="tkVeilBtn" type="button">شروع</button></div>
+    </div>
+    <div class="tk" id="tkCtl">
+      <div class="tk-row">
+        <div class="tk-g"><span class="tk-l">زاویه</span><button class="cbtn" id="tkAngM" type="button" aria-label="کاهش زاویه">−</button><b class="tk-v" id="tkAng" dir="ltr">60°</b><button class="cbtn" id="tkAngP" type="button" aria-label="افزایش زاویه">+</button></div>
+        <div class="tk-g"><span class="tk-l">قدرت</span><button class="cbtn" id="tkPowM" type="button" aria-label="کاهش قدرت">−</button><b class="tk-v" id="tkPow" dir="ltr">60</b><button class="cbtn" id="tkPowP" type="button" aria-label="افزایش قدرت">+</button></div>
+      </div>
+      <div class="tk-row">
+        <div class="tk-g"><span class="tk-l">حرکت <b id="tkFuel" dir="ltr">50</b></span><button class="cbtn" id="tkMvL" type="button" aria-label="حرکت به چپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="cbtn" id="tkMvR" type="button" aria-label="حرکت به راست"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <button class="cbtn jump tk-fire" id="tkFire" type="button">شلیک</button>
+      </div>
+      <div class="seg opt tk-w" id="tkWeap" style="--n:3" role="group" aria-label="نوع گلوله">
+        <button type="button" data-w="0" aria-pressed="true">گلوله<i>∞</i></button>
+        <button type="button" data-w="1" aria-pressed="false">بمب بزرگ<i>3</i></button>
+        <button type="button" data-w="2" aria-pressed="false">سه‌تایی<i>3</i></button>
+      </div>
+    </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="stoggle"><span class="slabel">باد (سازنده‌ی اتاق تعیین می‌کند)</span><button class="sw" type="button" role="switch" data-bool="tank.wind" aria-checked="true" aria-label="باد"></button></div>
+      <div class="srow">
+        <span class="slabel">جان هر تانک (سازنده‌ی اتاق)</span>
+        <div class="seg opt" data-set="tank.hp" style="--n:2" role="group" aria-label="جان تانک">
+          <button type="button" data-v="100">۱۰۰</button>
+          <button type="button" data-v="150">۱۵۰</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
+    <details class="rules">
+      <summary>قوانین و راهنمای تانک</summary>
+      <h2>هدف</h2>
+      <ol>
+        <li>تانک شما قرمز (سازنده‌ی اتاق، سمت چپ) یا آبی (سمت راست) است. هر کس جان حریف را به صفر برساند برنده است.</li>
+        <li>در نوبت خودتان زاویه و قدرت را تنظیم کنید و شلیک بزنید. باد (فلش بالای صفحه) گلوله را کج می‌کند و بعد از هر شلیک عوض می‌شود.</li>
+        <li>در هر نوبت تا ۵۰ قدم می‌توانید تانک را جابه‌جا کنید. شیب تند را نمی‌شود بالا رفت.</li>
+        <li>گلوله‌ی عادی بی‌نهایت است. بمب بزرگ (۳ تا) خرابی و آسیب بیشتری دارد. سه‌تایی (۳ تا) سه گلوله‌ی کوچک با زاویه‌ی کمی متفاوت می‌زند.</li>
+        <li>انفجار زمین را گود می‌کند و تانک‌ها پایین می‌افتند. به خودتان هم آسیب می‌رسد.</li>
+        <li>صفحه‌کلید: ←/→ زاویه، ↑/↓ قدرت، A/D حرکت، ۱ تا ۳ انتخاب گلوله، فاصله یا Enter شلیک.</li>
+      </ol>
+    </details>
+  </section>
   <section class="view" id="chsView" hidden>
     <header class="top">
       <h1>شطرنج</h1>
@@ -2145,7 +2221,7 @@ const SET = (function () {
     'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
     'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3,
     'wordle.mode': 'daily',
-    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium', 'chess.mode': 'medium', 'chess.hints': true, 'chess.anim': true, 'chess.side': 'w',
+    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium', 'chess.mode': 'medium', 'chess.hints': true, 'chess.anim': true, 'chess.side': 'w', 'tank.wind': true, 'tank.hp': '100',
     'g2048.anim': true, 'memory.peek': false, 'breakout.lives': 3, 'tetris.ghost': true, 'tetris.level': 1, 'pacman.speed': 'normal', 'pacman.dpad': true,
     'checkers.hints': true, 'checkers.anim': true, 'wordle.contrast': false, 'race.engine': true
   };
@@ -2160,7 +2236,7 @@ const SET = (function () {
     'race.mode': ['race', 'checkpoint', 'traffic', 'online'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
     'wordle.mode': ['daily', 'practice'],
     'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'memory.size': ['small', 'medium', 'large'],
-    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.side': ['w', 'b'],
+    'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.side': ['w', 'b'], 'tank.hp': ['100', '150'],
     'breakout.lives': [3, 5, 9], 'tetris.level': [1, 5, 10], 'pacman.speed': ['slow', 'normal', 'fast']
   };
   let cur = Object.assign({}, DEF);
@@ -2398,6 +2474,10 @@ const SND = (function () {
       blip(260, 1200, t, 0.24, 0.09);
     } else if (name === 'ding') {
       blip(1568, 1568, t, 0.06, 0.08); blip(1568, 1568, t + 0.1, 0.1, 0.08);
+    } else if (name === 'boom') {
+      blip(150, 28, t, 0.45, 0.2, 'sawtooth'); blip(70, 24, t + 0.02, 0.5, 0.16, 'triangle'); blip(900, 120, t, 0.12, 0.07, 'square');
+    } else if (name === 'shot') {
+      blip(520, 110, t, 0.16, 0.1, 'square');
     } else if (name === 'win') {
       [523, 659, 784, 1047, 784, 1047].forEach((f, k) => blip(f, f, t + k * 0.11, 0.1, 0.09));
     }
@@ -6724,10 +6804,346 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 })();
 </script>
 
+<script id="tankgame">
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const view = $('tankView'), cv = $('tkCanvas'), g = cv.getContext('2d');
+  const W = 352, H = 198, G = 0.1, VK = 0.06, WK = 0.0009, FUEL = 50, STEPCAP = 2600;
+  const WP = [
+    { name: 'گلوله', r: 13, dmg: 32, n: 1, spread: 0, ammo: -1 },
+    { name: 'بمب بزرگ', r: 22, dmg: 55, n: 1, spread: 0, ammo: 3 },
+    { name: 'سه‌تایی', r: 9, dmg: 24, n: 3, spread: 5, ammo: 3 }
+  ];
+  const COL = [{ body: '#d9482b', dark: '#7b1f10', lite: '#ff8a6a' }, { body: '#2d7dff', dark: '#123a85', lite: '#7fb4ff' }];
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const NST = { on: false, me: 0 };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* ---------- وضعیت ---------- */
+  let h = new Int16Array(W), tx = [40, W - 40], ty = [0, 0], tvy = [0, 0];
+  let hp = [100, 100], maxHp = 100, ang = [60, 120], pow = [60, 60], wsel = [0, 0], ammo = [[-1, 3, 3], [-1, 3, 3]];
+  let turn = 0, phase = 'wait', wind = 0, windOn = true, fuel = FUEL, round = 0, firstTurn = 0;
+  let shots = [], booms = [], parts = [], shake = 0, tdirty = true, over = null, lastMsg = '';
+  const tc = document.createElement('canvas'); tc.width = W; tc.height = H; const tg = tc.getContext('2d');
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#2a62c9'); sky.addColorStop(0.55, '#6cb4f0'); sky.addColorStop(1, '#bfe6ff');
+  const clouds = [[30, 28, 24], [140, 16, 30], [250, 38, 24], [320, 20, 20]];
+  const iam = () => NST.me;
+
+  function genTerrain(r) {
+    const ph = [], am = [], fr = [];
+    for (let i = 0; i < 4; i++) { ph.push(r() * 6.283); fr.push((i + 1) * 1.15 + r() * 0.6); am.push(17 / (i + 1) * (0.6 + r() * 0.8)); }
+    const base = H * (0.58 + r() * 0.1), out = new Int16Array(W);
+    for (let x = 0; x < W; x++) {
+      let y = base; for (let i = 0; i < 4; i++) y += am[i] * Math.sin(x / W * 6.283 * fr[i] + ph[i]);
+      out[x] = clamp(Math.round(y), 66, H - 30);
+    }
+    [40, W - 40].forEach(cx => { let s = 0; for (let x = cx - 14; x <= cx + 14; x++) s += out[x]; const a = Math.round(s / 29); for (let x = cx - 16; x <= cx + 16; x++) out[x] = a; });
+    return out;
+  }
+  const gy = x => h[clamp(Math.round(x), 0, W - 1)];
+  function resetWorld(arr, o) {
+    h = Int16Array.from(arr); tdirty = true;
+    tx = [40, W - 40]; ty = [gy(tx[0]), gy(tx[1])]; tvy = [0, 0];
+    maxHp = o.hp || 100; hp = [maxHp, maxHp]; ang = [60, 120]; pow = [60, 60]; wsel = [0, 0]; ammo = [[-1, 3, 3], [-1, 3, 3]];
+    windOn = o.windOn !== false; wind = windOn ? (o.wind || 0) : 0; turn = o.first || 0; firstTurn = turn; fuel = FUEL;
+    shots = []; booms = []; parts = []; shake = 0; over = null; phase = 'aim';
+    veil('', ''); paintUi();
+  }
+  function demoWorld() {
+    const r = mulberry((Math.random() * 1e9) | 0); h = genTerrain(r); tdirty = true; tx = [40, W - 40]; ty = [gy(tx[0]), gy(tx[1])];
+    hp = [100, 100]; maxHp = 100; wind = 0; phase = 'wait'; shots = []; booms = []; parts = [];
+  }
+
+  /* ---------- مسیر گلوله ---------- */
+  function muzzle(p, a) { const r = a * Math.PI / 180; return [tx[p] + Math.cos(r) * 10, ty[p] - 8 - Math.sin(r) * 10]; }
+  function trace(p, a, pw) {
+    const m = muzzle(p, a), r = a * Math.PI / 180;
+    let x = m[0], y = m[1], vx = Math.cos(r) * pw * VK, vy = -Math.sin(r) * pw * VK;
+    const pts = [[x, y]];
+    for (let t = 0; t < STEPCAP; t++) {
+      vx += wind * WK; vy += G; x += vx; y += vy; pts.push([x, y]);
+      if (x < -60 || x > W + 60 || y > H + 60) return { pts, end: null };
+      if (x >= 0 && x < W && y >= h[Math.floor(x)]) return { pts, end: [x, y] };
+      if (t > 6) for (let q = 0; q < 2; q++) if (hp[q] > 0 && Math.abs(x - tx[q]) < 8 && y > ty[q] - 11 && y < ty[q] + 2) return { pts, end: [x, y] };
+    }
+    return { pts, end: null };
+  }
+
+  /* ---------- انفجار ---------- */
+  function crater(ix, iy, r) {
+    for (let x = Math.max(0, ix - r); x <= Math.min(W - 1, ix + r); x++) {
+      const dx = x - ix, c = Math.sqrt(r * r - dx * dx), top = iy - c, bot = Math.min(H - 4, Math.round(iy + c));
+      if (top <= h[x] && h[x] < bot) h[x] = bot;
+    }
+    tdirty = true;
+  }
+  function explode(ix, iy, wp) {
+    const r = WP[wp].r;
+    booms.push({ x: ix, y: iy, r, t: 0 });
+    for (let i = 0; i < 10 + r; i++) { const a = Math.random() * 6.283, s = 0.6 + Math.random() * 2.2; parts.push({ x: ix, y: iy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, t: 0, c: Math.random() < 0.5 ? '#8a5a2e' : '#c98a4a' }); }
+    shake = Math.max(shake, 6 + r / 5);
+    fx('boom');
+    for (let q = 0; q < 2; q++) {
+      const d = Math.hypot(tx[q] - ix, ty[q] - 5 - iy), reach = r + 8;
+      if (d < reach && hp[q] > 0) hp[q] = Math.max(0, hp[q] - Math.max(1, Math.round(WP[wp].dmg * (1 - d / reach))));
+    }
+    crater(Math.round(ix), Math.round(iy), r);
+  }
+
+  /* ---------- نوبت‌ها ---------- */
+  function startShot(p, a, pw, wp, ends) {
+    const n = WP[wp].n, list = [];
+    for (let i = 0; i < n; i++) {
+      const aa = a + (i - (n - 1) / 2) * WP[wp].spread, tr = trace(p, aa, pw);
+      const e = ends && ends[i] !== undefined ? ends[i] : tr.end;
+      list.push({ pts: tr.pts, k: 0, end: e, wp, done: false });
+    }
+    if (WP[wp].ammo > 0) ammo[p][wp]--;
+    shots = list; phase = 'fly'; fx('shot'); shake = Math.max(shake, 2);
+  }
+  function afterBoom() {
+    phase = 'settle';
+  }
+  function settleStep() {
+    let moving = false;
+    for (let q = 0; q < 2; q++) {
+      const target = gy(tx[q]);
+      if (ty[q] < target - 0.01) { tvy[q] += 0.12; ty[q] = Math.min(target, ty[q] + tvy[q]); moving = true; } else { ty[q] = target; tvy[q] = 0; }
+      if (hp[q] <= 0) moving = moving || false;
+    }
+    return moving;
+  }
+  function judge() {
+    if (hp[0] <= 0 || hp[1] <= 0) {
+      phase = 'over';
+      for (let q = 0; q < 2; q++) if (hp[q] <= 0) { booms.push({ x: tx[q], y: ty[q] - 5, r: 22, t: 0 }); shake = 10; fx('boom'); }
+      const me = iam(), mine = hp[me] > 0, theirs = hp[1 - me] > 0;
+      over = mine && !theirs ? 'win' : !mine && theirs ? 'lose' : 'draw';
+      fx(over === 'win' ? 'win' : 'bad');
+      veil(over === 'win' ? 'شما بردید!' : over === 'lose' ? 'حریف برد.' : 'مساوی شد.', 'بازی دوباره', rematch);
+      paintUi(); return;
+    }
+    turn = 1 - turn; fuel = FUEL; phase = 'aim'; paintUi();
+  }
+  function rematch() {
+    if (!NST.on) { newLobby(); return; }
+    if (NST.me === 0) hostStart(); else { NET.send({ t: 'req', r: round }); veil('منتظر سازنده‌ی اتاق…', ''); }
+  }
+  function hostStart() {
+    round++;
+    firstTurn = 1 - firstTurn;
+    const r = mulberry((Math.random() * 4294967296) | 0), arr = genTerrain(r);
+    const o = { hp: +SET.get('tank.hp') || 100, windOn: !!SET.get('tank.wind'), wind: Math.round((Math.random() * 2 - 1) * 8), first: firstTurn };
+    NET.send({ t: 's', r: round, h: Array.from(arr), o });
+    resetWorld(arr, o);
+  }
+  function newLobby() { demoWorld(); veil('برای شروع اتاق بسازید یا با کد دوستتان وارد شوید.', ''); paintUi(); }
+
+  /* ---------- شبکه ---------- */
+  let aimT = 0, pendWind = 0;
+  const sendAim = () => { if (!NST.on || aimT) return; aimT = setTimeout(() => { aimT = 0; const p = iam(); NET.send({ t: 'a', r: round, a: ang[p], p: pow[p], x: tx[p], w: wsel[p] }); }, 90); };
+  NET.panel($('tkOnl'), {
+    connected(role) {
+      NST.on = true; NST.me = role === 'host' ? 0 : 1;
+      if (role === 'host') { firstTurn = 1; hostStart(); } else { demoWorld(); veil('متصل شد. منتظر شروع بازی…', ''); }
+      return 'متصل شد · ' + (role === 'host' ? 'شما تانک قرمز (چپ) هستید و اتاق را ساخته‌اید.' : 'شما تانک آبی (راست) هستید.');
+    },
+    msg(m) {
+      if (!m) return;
+      if (m.t === 's' && NST.me === 1) { round = m.r; firstTurn = m.o.first; resetWorld(m.h, m.o); }
+      else if (m.t === 'req' && NST.me === 0) hostStart();
+      else if (m.r !== round) return;
+      else if (m.t === 'a' && !(phase === 'aim' && turn === iam())) {
+        const q = 1 - iam(); ang[q] = clamp(+m.a || 0, 0, 180); pow[q] = clamp(+m.p || 0, 5, 100); tx[q] = clamp(+m.x || tx[q], 8, W - 8); wsel[q] = clamp(m.w | 0, 0, 2);
+      } else if (m.t === 'f' && phase === 'aim' && turn === 1 - iam()) {
+        const q = 1 - iam(); ang[q] = +m.a; pow[q] = +m.p; tx[q] = clamp(+m.x, 8, W - 8); wsel[q] = clamp(m.w | 0, 0, 2); ty[q] = gy(tx[q]);
+        pendWind = windOn ? +m.nw || 0 : 0;
+        startShot(q, ang[q], pow[q], wsel[q], m.e);
+      }
+    },
+    closed(was) {
+      NST.on = false; clearTimeout(aimT); aimT = 0;
+      if (was && phase !== 'over') { phase = 'over'; veil('اتصال قطع شد.', 'تمام', newLobby); paintUi(); }
+      else newLobby();
+    }
+  });
+
+  /* ---------- ورودی ---------- */
+  const mine = () => phase === 'aim' && turn === iam() && NST.on;
+  function stepAng(d) { if (!mine()) return; const p = iam(); ang[p] = clamp(ang[p] + d, 0, 180); paintUi(); sendAim(); }
+  function stepPow(d) { if (!mine()) return; const p = iam(); pow[p] = clamp(pow[p] + d, 5, 100); paintUi(); sendAim(); }
+  function stepMove(d) {
+    if (!mine() || fuel <= 0) return; const p = iam(), nx = tx[p] + d;
+    if (nx < 8 || nx > W - 8 || Math.abs(gy(nx) - gy(tx[p])) > 3) return;
+    tx[p] = nx; fuel--; ty[p] = gy(nx); paintUi(); sendAim();
+  }
+  function pickWeapon(i) { if (!mine()) return; const p = iam(); if (ammo[p][i] === 0) return; wsel[p] = i; paintUi(); sendAim(); }
+  function doFire() {
+    if (!mine()) return; const p = iam(), wp = wsel[p];
+    const n = WP[wp].n, ends = [];
+    for (let i = 0; i < n; i++) ends.push(trace(p, ang[p] + (i - (n - 1) / 2) * WP[wp].spread, pow[p]).end);
+    const nw = windOn ? Math.round((Math.random() * 2 - 1) * 8) : 0;
+    clearTimeout(aimT); aimT = 0;
+    NET.send({ t: 'f', r: round, a: ang[p], p: pow[p], x: tx[p], w: wp, e: ends, nw });
+    pendWind = nw;
+    startShot(p, ang[p], pow[p], wp, ends);
+  }
+  const hold = {};
+  function bindHold(id, fn) {
+    const b = $(id); let t1 = 0, t2 = 0;
+    const stop = () => { clearTimeout(t1); clearInterval(t2); b.classList.remove('on'); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); fn(); t1 = setTimeout(() => { t2 = setInterval(fn, 45); }, 320); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  bindHold('tkAngM', () => stepAng(-1)); bindHold('tkAngP', () => stepAng(1));
+  bindHold('tkPowM', () => stepPow(-1)); bindHold('tkPowP', () => stepPow(1));
+  bindHold('tkMvL', () => stepMove(-1)); bindHold('tkMvR', () => stepMove(1));
+  $('tkFire').addEventListener('click', doFire);
+  document.querySelectorAll('#tkWeap button').forEach(b => b.addEventListener('click', () => pickWeapon(+b.dataset.w)));
+  $('tkNew').addEventListener('click', () => { if (NST.on) rematch(); });
+  document.addEventListener('keydown', e => {
+    if (view.hidden || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
+    const c = e.code;
+    if (c === 'ArrowLeft') stepAng(1); else if (c === 'ArrowRight') stepAng(-1);
+    else if (c === 'ArrowUp') stepPow(1); else if (c === 'ArrowDown') stepPow(-1);
+    else if (c === 'KeyA') stepMove(-1); else if (c === 'KeyD') stepMove(1);
+    else if (c === 'Space' || c === 'Enter') { if (e.target.tagName === 'BUTTON') return; doFire(); }
+    else if (c === 'Digit1') pickWeapon(0); else if (c === 'Digit2') pickWeapon(1); else if (c === 'Digit3') pickWeapon(2);
+    else return;
+    e.preventDefault();
+  });
+
+  /* ---------- رابط ---------- */
+  function veil(msg, label, fn) {
+    const v = $('tkVeil'); v.hidden = !msg; $('tkVeilMsg').textContent = msg;
+    const b = $('tkVeilBtn'); b.textContent = label || ''; b.hidden = !label; b.onclick = fn || null;
+  }
+  function paintUi() {
+    const p = iam(), act = mine();
+    $('tkTurn').textContent = !NST.on ? '—' : phase === 'over' ? 'پایان' : turn === p ? 'شما' : 'حریف';
+    $('tkWind').textContent = !windOn ? 'بدون باد' : (wind === 0 ? '0' : wind < 0 ? '← ' + (-wind) : wind + ' →');
+    $('tkHp').textContent = NST.on || phase !== 'wait' ? hp[p] + ' : ' + hp[1 - p] : '—';
+    $('tkAng').textContent = Math.round(ang[p]) + '°'; $('tkPow').textContent = Math.round(pow[p]);
+    $('tkFuel').textContent = fuel;
+    $('tkFire').disabled = !act;
+    document.querySelectorAll('#tkCtl .cbtn').forEach(b => { if (b.id !== 'tkFire') b.disabled = !act; });
+    document.querySelectorAll('#tkWeap button').forEach(b => {
+      const i = +b.dataset.w, a = ammo[p][i];
+      b.setAttribute('aria-pressed', String(wsel[p] === i)); b.disabled = !act || a === 0;
+      b.querySelector('i').textContent = a < 0 ? '∞' : a;
+    });
+    $('tkTurn').classList.toggle('bad', phase === 'over' && over === 'lose');
+  }
+
+  /* ---------- نقاشی ---------- */
+  function drawTerrain() {
+    tg.clearRect(0, 0, W, H);
+    for (let x = 0; x < W; x++) {
+      const y = h[x];
+      tg.fillStyle = '#5fc44a'; tg.fillRect(x, y, 1, 3);
+      tg.fillStyle = '#4aa338'; tg.fillRect(x, y + 3, 1, 1);
+      tg.fillStyle = '#a8663a'; tg.fillRect(x, y + 4, 1, 10);
+      tg.fillStyle = '#8a4f2c'; tg.fillRect(x, y + 14, 1, 20);
+      tg.fillStyle = '#5e341c'; tg.fillRect(x, y + 34, 1, H - y);
+    }
+    tdirty = false;
+  }
+  function drawTank(q, t) {
+    if (hp[q] <= 0 && phase === 'over') return;
+    const x = Math.round(tx[q]), y = Math.round(ty[q]), c = COL[q], a = ang[q] * Math.PI / 180;
+    g.fillStyle = '#1c1c22'; g.fillRect(x - 8, y - 3, 16, 3); g.fillRect(x - 7, y - 4, 14, 1);
+    g.fillStyle = '#3a3a46'; for (let i = -6; i <= 6; i += 3) g.fillRect(x + i, y - 2, 1, 1);
+    g.fillStyle = c.body; g.fillRect(x - 6, y - 7, 12, 4); g.fillStyle = c.lite; g.fillRect(x - 6, y - 7, 12, 1); g.fillStyle = c.dark; g.fillRect(x - 6, y - 4, 12, 1);
+    g.strokeStyle = c.dark; g.lineWidth = 3; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x + Math.cos(a) * 10, y - 8 - Math.sin(a) * 10); g.stroke();
+    g.strokeStyle = c.body; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x + Math.cos(a) * 10, y - 8 - Math.sin(a) * 10); g.stroke();
+    g.fillStyle = c.body; g.beginPath(); g.arc(x, y - 8, 3.6, Math.PI, 0); g.fill(); g.fillStyle = c.lite; g.fillRect(x - 2, y - 10, 2, 1);
+    /* نوار جان */
+    const bw = 22, f = clamp(hp[q] / maxHp, 0, 1);
+    g.fillStyle = '#000'; g.fillRect(x - bw / 2 - 1, y - 21, bw + 2, 5);
+    g.fillStyle = f > 0.5 ? '#46d65a' : f > 0.25 ? '#ffc20e' : '#e63b2e'; g.fillRect(x - bw / 2, y - 20, Math.round(bw * f), 3);
+    if (phase === 'aim' && turn === q) { const bob = Math.round(Math.sin(t / 160) * 2); g.fillStyle = '#ffc20e'; g.beginPath(); g.moveTo(x - 4, y - 30 + bob); g.lineTo(x + 4, y - 30 + bob); g.lineTo(x, y - 25 + bob); g.closePath(); g.fill(); }
+  }
+  function render(t) {
+    g.save();
+    if (shake > 0.3) g.translate(Math.round((Math.random() - 0.5) * shake), Math.round((Math.random() - 0.5) * shake));
+    g.fillStyle = sky; g.fillRect(-8, -8, W + 16, H + 16);
+    g.fillStyle = '#fff6b8'; g.beginPath(); g.arc(304, 34, 11, 0, 6.283); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)';
+    clouds.forEach((c, i) => { const cx = ((c[0] + t * 0.004 * (1 + i * 0.3) + wind * t * 0.0008) % (W + 120) + W + 120) % (W + 120) - 60; g.fillRect(Math.round(cx), c[1], c[2], 5); g.fillRect(Math.round(cx) + 5, c[1] - 4, c[2] - 12, 4); g.fillRect(Math.round(cx) + 3, c[1] + 5, c[2] - 6, 2); });
+    if (tdirty) drawTerrain(); g.drawImage(tc, 0, 0);
+    drawTank(0, t); drawTank(1, t);
+    parts.forEach(p => { g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); });
+    shots.forEach(s => {
+      if (s.done) return;
+      const n = Math.min(s.k, s.pts.length - 1);
+      for (let i = Math.max(0, n - 14); i < n; i++) { g.fillStyle = 'rgba(255,255,255,' + ((i - (n - 14)) / 28).toFixed(2) + ')'; g.fillRect(Math.round(s.pts[i][0]), Math.round(s.pts[i][1]), 1, 1); }
+      const p = s.pts[n]; g.fillStyle = '#222'; g.fillRect(Math.round(p[0]) - 1, Math.round(p[1]) - 1, 3, 3); g.fillStyle = '#ffd34a'; g.fillRect(Math.round(p[0]), Math.round(p[1]) - 1, 1, 1);
+    });
+    booms.forEach(b => {
+      const k = b.t / 22, r = b.r * (0.5 + k * 0.7);
+      g.fillStyle = 'rgba(255,120,30,' + (1 - k).toFixed(2) + ')'; g.beginPath(); g.arc(b.x, b.y, r, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(255,220,90,' + (1 - k).toFixed(2) + ')'; g.beginPath(); g.arc(b.x, b.y, r * 0.65, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(255,255,255,' + (1 - k * 1.4 > 0 ? (1 - k * 1.4).toFixed(2) : 0) + ')'; g.beginPath(); g.arc(b.x, b.y, r * 0.3, 0, 6.283); g.fill();
+    });
+    /* باد */
+    if (windOn) {
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(W / 2 - 38, 6, 76, 12);
+      g.fillStyle = '#fff'; g.fillRect(W / 2 - 1, 8, 2, 8);
+      const len = Math.round(wind * 2.6); g.fillStyle = '#ffc20e';
+      if (len) { g.fillRect(Math.min(W / 2, W / 2 + len), 11, Math.abs(len), 2); const hx = W / 2 + len, d = len > 0 ? 1 : -1; g.beginPath(); g.moveTo(hx + d * 4, 12); g.lineTo(hx, 8); g.lineTo(hx, 16); g.closePath(); g.fill(); }
+    }
+    g.restore();
+  }
+
+  /* ---------- حلقه ---------- */
+  let raf = 0, last = 0, acc = 0;
+  function tick() {
+    if (shake > 0) shake *= 0.9;
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.vy += 0.1; p.x += p.vx; p.y += p.vy; p.t++; if (p.t > 40) parts.splice(i, 1); }
+    for (let i = booms.length - 1; i >= 0; i--) { booms[i].t++; if (booms[i].t > 22) booms.splice(i, 1); }
+    if (phase === 'fly') {
+      let all = true;
+      shots.forEach(s => {
+        if (s.done) return;
+        s.k += 1;
+        if (s.k >= s.pts.length - 1) {
+          s.done = true;
+          if (s.end) explode(s.end[0], s.end[1], s.wp);
+        } else all = false;
+      });
+      if (all) { wind = windOn ? pendWind : 0; afterBoom(); paintUi(); }
+    } else if (phase === 'settle') {
+      if (!settleStep() && !booms.length) judge();
+    } else if (phase === 'aim' || phase === 'wait') {
+      for (let q = 0; q < 2; q++) ty[q] = gy(tx[q]);
+    }
+  }
+  function loop(ts) {
+    raf = 0;
+    if (view.hidden) { if (NST.on) NET.close(); return; }
+    const dt = Math.min(100, ts - (last || ts)); last = ts; acc += dt;
+    while (acc >= 16.667) { tick(); acc -= 16.667; }
+    render(ts);
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!raf) { last = 0; acc = 0; raf = requestAnimationFrame(loop); } }
+  window.TANK = {
+    enter() { if (!NST.on) newLobby(); paintUi(); start(); },
+    _state: () => ({ phase, turn, hp: hp.slice(), tx: tx.slice(), ang: ang.slice(), pow: pow.slice(), wind, round, over, h, me: iam(), ammo, fuel }),
+    _fire: doFire,
+    _dbg: { hp: (i, v) => { hp[i] = v; }, x: (i, v) => { tx[i] = v; ty[i] = gy(v); }, aim: (i, a, p) => { ang[i] = a; pow[i] = p; }, trace: (p, a, pw) => trace(p, a, pw).end }
+  };
+  newLobby();
+})();
+</script>
+
 <script id="bfit">
 /* ---------- اندازه‌ی صفحه‌ی بازی‌های خانه‌ای: همیشه کامل داخل صفحه ---------- */
 (function () {
-  const IDS = ['sudokuView', 'mineView', 'chkView', 'chsView', 'g2048View', 'memView'];
+  const IDS = ['sudokuView', 'mineView', 'chkView', 'chsView', 'g2048View', 'memView', 'tankView'];
   const MIN = 272;          /* کوچک‌ترین اندازه‌ی صفحه‌ی بازی؛ کمتر از این صفحه اسکرول می‌شود */
   let raf = 0, memo = '';
   const vh = () => Math.min(window.innerHeight || 1e9, document.documentElement.clientHeight || 1e9);
@@ -6861,7 +7277,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), tank: $('tankView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -6893,6 +7309,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     if (n === 'pac') window.PACUI.enter();
     if (n === 'chk') window.CHECKUI.enter();
     if (n === 'chs') window.CHESSUI.enter();
+    if (n === 'tank') window.TANK.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
