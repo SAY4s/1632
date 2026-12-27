@@ -1422,12 +1422,14 @@
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
 
-    <div class="seg opt mode" data-set="race.mode" style="--n:3" role="group" aria-label="حالت بازی">
+    <div class="seg opt mode" data-set="race.mode" style="--n:4" role="group" aria-label="حالت بازی">
       <button type="button" data-v="race" data-note="مسابقه با پنج راننده. دور را تمام کنید و رتبه بگیرید. تعداد دور در تنظیمات است.">مسابقه</button>
       <button type="button" data-v="checkpoint" data-note="با رسیدن به هر ایستگاه زمان اضافه می‌گیرید. تا وقتی وقت دارید برانید.">ایستگاه‌ها</button>
       <button type="button" data-v="traffic" data-note="نود ثانیه در جاده شلوغ. هر سبقت ۱۰۰ امتیاز دارد.">ترافیک</button>
+      <button type="button" data-v="online" data-note="دو نفره آنلاین. هرکس روی گوشی خودش می‌راند و ماشین حریف را روی جاده می‌بیند. هرکه زودتر به خط پایان برسد می‌برد.">دو نفره</button>
     </div>
     <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="rOnl" hidden></div>
     <div class="seg opt" data-set="race.track" style="--n:3" role="group" aria-label="مسیر">
       <button type="button" data-v="coast">ساحل</button>
       <button type="button" data-v="mountain">کوهستان</button>
@@ -2155,7 +2157,7 @@ const SET = (function () {
     'sudoku.mode': ['classic', 'timed', 'strict'], 'mine.mode': ['classic', 'lives', 'timed'],
     'snake.mode': ['classic', 'walls', 'rush', 'twin', 'timed'], 'bounce.mode': ['classic', 'practice', 'timed'],
     'dino.mode': ['classic', 'cactus', 'birds', 'night'],
-    'race.mode': ['race', 'checkpoint', 'traffic'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
+    'race.mode': ['race', 'checkpoint', 'traffic', 'online'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
     'wordle.mode': ['daily', 'practice'],
     'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'memory.size': ['small', 'medium', 'large'],
     'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.side': ['w', 'b'],
@@ -4075,6 +4077,144 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
 })();
 </script>
 
+<script id="net">
+/* ---------- بازی آنلاین: پیام‌رسانی از طریق کارگزار عمومی MQTT (بدون نیاز به اتصال مستقیم) ---------- */
+const NET = (function () {
+  const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  /* هر پیام روی هر دو کارگزار فرستاده می‌شود؛ اگر یکی از کار افتاد، دیگری کافی است */
+  const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+  let cls = [], h = null, role = '', room = '', me = '', seq = 0, up = false, peerId = '', pingT = 0, joinT = 0, lastRx = 0, seen = {}, seenN = 0;
+  const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
+  const rid = () => Math.random().toString(36).slice(2, 10);
+  const topic = () => 'kgr1/' + room + '/m';
+  function load(cb) {
+    if (typeof mqtt !== 'undefined') return cb(true);
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+    s.onload = () => cb(typeof mqtt !== 'undefined'); s.onerror = () => cb(false);
+    document.head.appendChild(s);
+  }
+  function teardown() {
+    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false; peerId = ''; seen = {}; seenN = 0;
+    const old = cls; cls = [];
+    setTimeout(() => old.forEach(c => { try { c.end(true); } catch (e) {} }), 300);
+  }
+  function pub(o) {
+    o.f = me; o.n = ++seq; const s = JSON.stringify(o);
+    cls.forEach(c => { if (c._sub) { try { c.publish(topic(), s, { qos: 0 }); } catch (e) {} } });
+  }
+  function reset() { const x = h, was = up, had = !!(cls.length); if (up) pub({ t: 'bye' }); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
+  function fail(msg) { const x = h; teardown(); if (x && x.error) x.error(msg); }
+  function drop() { if (!up) return; const x = h; teardown(); if (x && x.closed) x.closed(true); }
+  function markUp() {
+    if (up) return;
+    up = true; clearTimeout(joinT); lastRx = Date.now();
+    pingT = setInterval(() => { pub({ t: '~' }); if (Date.now() - lastRx > 15000) drop(); }, 4000);
+    if (h && h.connected) h.connected(role);
+  }
+  function rx(c, payload) {
+    if (cls.indexOf(c) < 0) return;
+    let o; try { o = JSON.parse(String(payload)); } catch (e) { return; }
+    if (!o || o.f === me || typeof o.t !== 'string') return;
+    const key = o.f + ':' + o.n; if (seen[key]) return;
+    seen[key] = 1; if (++seenN > 400) { seen = {}; seenN = 0; seen[key] = 1; }
+    if (role === 'host') {
+      if (o.t === 'join') {
+        if (!peerId || peerId === o.f) { peerId = o.f; pub({ t: 'accept', to: o.f }); markUp(); }
+        else pub({ t: 'full', to: o.f });
+        return;
+      }
+    } else if (o.to === me) {
+      if (o.t === 'accept') { peerId = o.f; markUp(); return; }
+      if (o.t === 'full') return fail('این اتاق پر است.');
+    }
+    if (!up || o.f !== peerId) return;
+    lastRx = Date.now();
+    if (o.t === '~') return;
+    if (o.t === 'bye') return drop();
+    if (o.t === 'd' && h && h.msg) h.msg(o.d);
+  }
+  /* اتصال به کارگزارها؛ وقتی اولین اشتراک آماده شد cb صدا زده می‌شود */
+  function connect(handlers, cb) {
+    let started = false;
+    const to = setTimeout(() => { if (!started && h === handlers) fail('به سرور اتصال برقرار نشد. اینترنت (یا VPN) را بررسی کنید و دوباره امتحان کنید.'); }, 12000);
+    BROKERS.forEach(url => {
+      let c;
+      try { c = mqtt.connect(url, { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 2000, connectTimeout: 8000, keepalive: 30 }); } catch (e) { return; }
+      cls.push(c);
+      c.on('connect', () => {
+        c.subscribe(topic(), { qos: 0 }, err => {
+          if (err || cls.indexOf(c) < 0) return;
+          c._sub = true;
+          if (!started && h === handlers) { started = true; clearTimeout(to); cb(); }
+        });
+      });
+      c.on('message', (t, p) => rx(c, p));
+      c.on('close', () => { c._sub = false; });
+      c.on('error', () => {});
+    });
+    if (!cls.length) { clearTimeout(to); fail('به سرور اتصال برقرار نشد.'); }
+  }
+  function start(handlers, code, r, go) {
+    reset(); h = handlers; role = r; room = code; me = rid() + rid();
+    if (h.status) h.status('در حال اتصال…');
+    load(ok => {
+      if (h !== handlers) return;
+      if (!ok) return fail('آنلاین در این صفحه در دسترس نیست. این بخش فقط روی سایت اصلی کار می‌کند.');
+      connect(handlers, go);
+    });
+  }
+  function host(handlers) { const c = rc(); start(handlers, c, 'host', () => { if (h === handlers && h.code) h.code(c); }); }
+  function join(code, handlers) {
+    code = String(code || '').trim().toUpperCase();
+    start(handlers, code, 'guest', () => {
+      let tries = 0;
+      const ask = () => {
+        if (up || h !== handlers) return;
+        if (++tries > 6) return fail('اتاقی با این کد پیدا نشد یا دوستتان هنوز منتظر نیست.');
+        pub({ t: 'join' }); joinT = setTimeout(ask, 1500);
+      };
+      ask();
+    });
+  }
+  function send(o) { if (up) { pub({ t: 'd', d: o }); return true; } return false; }
+
+  /* پنل ساخت اتاق / پیوستن */
+  function panel(root, ctrl) {
+    const id = root.id;
+    root.innerHTML = '<p class="onl-st" aria-live="polite"></p>' +
+      '<div class="onl-lobby"><button class="btn small primary" type="button" data-a="host">ساخت اتاق</button><span class="onl-or">یا</span>' +
+      '<input class="onl-in" id="' + id + 'In" maxlength="5" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="کد" aria-label="کد اتاق دوست">' +
+      '<button class="btn small" type="button" data-a="join">پیوستن</button></div>' +
+      '<div class="onl-code" hidden><span>کد اتاق:</span><b dir="ltr"></b><button class="btn small" type="button" data-a="copy">کپی</button></div>' +
+      '<div class="onl-lv" hidden><button class="btn small" type="button" data-a="leave">قطع اتصال</button></div>';
+    const q = s => root.querySelector(s), st = q('.onl-st'), lobby = q('.onl-lobby'), box = q('.onl-code'), lv = q('.onl-lv'), inp = q('.onl-in');
+    let curCode = '';
+    const idle = text => { lobby.hidden = false; box.hidden = true; lv.hidden = true; st.textContent = text || 'یک نفر اتاق می‌سازد و کد را به دوستش می‌دهد. دوست کد را وارد می‌کند.'; };
+    const hs = {
+      status(t) { st.textContent = t; lobby.hidden = true; lv.hidden = false; },
+      code(c) { curCode = c; q('.onl-code b').textContent = c; box.hidden = false; st.textContent = 'کد را به دوستتان بدهید و منتظر بمانید…'; },
+      connected(r) { box.hidden = true; lobby.hidden = true; lv.hidden = false; const t = ctrl.connected && ctrl.connected(r); st.textContent = t || 'متصل شد.'; },
+      msg(m) { if (ctrl.msg) ctrl.msg(m); },
+      closed(was) { idle(was ? 'اتصال قطع شد.' : ''); if (ctrl.closed) ctrl.closed(was); },
+      error(t) { idle(t); }
+    };
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'host') host(hs);
+      else if (a === 'join') { const c = inp.value.trim().toUpperCase(); if (c.length !== 5) { st.textContent = 'کد پنج‌حرفی دوست را وارد کنید.'; return; } join(c, hs); }
+      else if (a === 'copy') { try { navigator.clipboard.writeText(curCode).then(() => { b.textContent = 'کپی شد'; setTimeout(() => { b.textContent = 'کپی'; }, 1500); }, () => {}); } catch (x) {} }
+      else if (a === 'leave') reset();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = q('[data-a=join]'); b.click(); } });
+    idle();
+    return { idle };
+  }
+  return { host, join, send, close: reset, panel, active: () => up };
+})();
+if (typeof module !== 'undefined') module.exports = NET;
+</script>
 <script id="racecore">
 /* ---------- رعد: منطق مسابقه ماشین (شبه‌سه‌بعدی، بدون وابستگی به صفحه) ---------- */
 const RACE_CORE = (function () {
@@ -4125,13 +4265,18 @@ const RACE_CORE = (function () {
     const w = { segs, N, len: N * SEG, mode, laps: opts.laps || 3, rng, t: 0, z: 0, x: 0, speed: 0, nitro: 1, nitroOn: false, nitroLock: false,
       crash: 0, lap: 1, dist: 0, over: false, finished: false, rank: 0, overtakes: 0, score: 0, ev: [], cars: [],
       timeLeft: mode === 'checkpoint' ? 50 : mode === 'traffic' ? 90 : 0, cpAt: mode === 'checkpoint' ? CP_LEN * SEG : Infinity, cpN: 0, steerV: 0 };
-    const nTraffic = mode === 'race' ? 8 : mode === 'traffic' ? 46 : 22, nRacers = mode === 'race' ? 5 : 0;
+    const nTraffic = mode === 'race' ? 8 : mode === 'traffic' ? 46 : 22, nRacers = mode === 'race' && !opts.online ? 5 : 0;
     for (let i = 0; i < nTraffic; i++) {
       w.cars.push({ kind: 'traffic', z: SEG * (70 + rng() * (N - 80)), x: (rng() * 1.5 - 0.75), speed: MAXV * (0.2 + 0.25 * rng()), color: COLORS[(rng() * COLORS.length) | 0], rel: 1, ahead: true });
     }
     const lanes = [-0.6, 0.6, -0.2, 0.2, 0];
     for (let i = 0; i < nRacers; i++) {
       w.cars.push({ kind: 'racer', z: SEG * (5 + i * 3), x: lanes[i], lane: lanes[i], speed: 0, skill: 0.9 + 0.015 * i + rng() * 0.03, color: COLORS[i % COLORS.length], lap: 1, dist: SEG * (5 + i * 3), finishT: -1 });
+    }
+    if (opts.online) {
+      /* حریف آنلاین: ماشین شبح که موقعیتش از شبکه می‌رسد و بین دو پیام با سرعتش جلو می‌رود */
+      w.online = true; w.x = opts.startX || 0;
+      w.opp = { kind: 'opp', z: PZ, x: 0, speed: 0, color: '#2d7dff', dist: PZ, rel: 1 }; w.cars.push(w.opp);
     }
     return w;
   }
@@ -4140,7 +4285,7 @@ const RACE_CORE = (function () {
   const wrapRel = (w, dz) => { const L = w.len; dz = ((dz % L) + L) % L; return dz > L / 2 ? dz - L : dz; };
   function posList(w) {
     const arr = [{ me: true, dist: w.dist + PZ }];
-    w.cars.forEach(c => { if (c.kind === 'racer') arr.push({ me: false, dist: c.dist, fin: c.finishT }); });
+    w.cars.forEach(c => { if (c.kind === 'racer' || c.kind === 'opp') arr.push({ me: false, dist: c.dist, fin: c.finishT }); });
     arr.sort((a, b) => b.dist - a.dist);
     return arr;
   }
@@ -4149,6 +4294,7 @@ const RACE_CORE = (function () {
   function stepCars(w, dt) {
     const cars = w.cars;
     for (const c of cars) {
+      if (c.kind === 'opp') { c.dist += c.speed * dt; c.z = c.dist % w.len; continue; }
       const seg = segAt(w, c.z);
       let target;
       if (c.kind === 'racer') {
@@ -4161,7 +4307,7 @@ const RACE_CORE = (function () {
       let steer = 0;
       const pref = c.kind === 'racer' ? c.lane : c.x;
       for (const o of cars) {
-        if (o === c) continue;
+        if (o === c || o.kind === 'opp') continue;
         const dz = wrapRel(w, o.z - c.z);
         if (dz > 0 && dz < SEG * 30 && o.speed < c.speed + 400 && Math.abs(o.x - c.x) < 0.5) steer = (c.x >= o.x ? 1 : -1) * 0.7;
       }
@@ -4211,6 +4357,7 @@ const RACE_CORE = (function () {
     /* برخورد و سبقت */
     const pz = w.z + PZ;
     for (const c of w.cars) {
+      if (c.kind === 'opp') continue;
       const rel = wrapRel(w, c.z - pz);
       /* فقط وقتی ماشین جلوی دماغه ماشین ماست و ما تندتریم؛ پهنای دو ماشین دیده‌شده جمعاً حدود ۰٫۵۵ است */
       if (rel > -SEG * 0.25 && rel < SEG * 1.05 && Math.abs(c.x - w.x) < 0.26 && w.crash === 0 && w.speed > c.speed) {
@@ -4231,7 +4378,7 @@ const RACE_CORE = (function () {
     w.score = Math.floor(w.dist / 400) + w.overtakes * (w.mode === 'traffic' ? 100 : 50);
   }
 
-  return { SEG, ROADW, CAMH, DEPTH, MAXV, STEP, TRACKS, DEFS, create, step, position, segAt, wrapRel };
+  return { SEG, ROADW, CAMH, DEPTH, MAXV, STEP, PZ, TRACKS, DEFS, create, step, position, segAt, wrapRel };
 })();
 if (typeof module !== 'undefined') module.exports = RACE_CORE;
 </script>
@@ -4244,7 +4391,12 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.best && typeof s.best === 'object') cfg.best = s.best; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
-  const mode = () => SET.get('race.mode'), trackName = () => SET.get('race.track');
+  const mode = () => SET.get('race.mode'), online = () => mode() === 'online';
+  const NST = { on: false, host: true };
+  let ovr = null, netGo = false, oppFin = null, myFin = null, finT = 0, decided = false;
+  const trackName = () => (online() && ovr ? ovr.track : SET.get('race.track'));
+  const lapsN = () => (online() && ovr ? ovr.laps : SET.get('race.laps'));
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   const canvas = $('rCanvas'), g = canvas.getContext('2d'), view = $('raceView');
   let w = null, phase = 'ready', raf = 0, last = 0, acc = 0, countT = 0, lastCount = 4, bgOff = 0, tick = 0, flashT = 0, flashMsg = '';
@@ -4380,7 +4532,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     const v = $('rVeil');
     if (!msg) { v.hidden = true; return; }
     $('rVeilMsg').textContent = msg;
-    const b = $('rVeilBtn'); b.textContent = label; b.onclick = fn;
+    const b = $('rVeilBtn'); b.textContent = label; b.onclick = fn; b.hidden = !label;
     v.hidden = false;
   }
   const fmtT = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -4388,31 +4540,64 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     const race = w.mode === 'race';
     $('rS1').textContent = Math.round(w.speed / R.MAXV * 260);
     $('rK2').textContent = race ? 'موقعیت' : 'امتیاز';
-    $('rS2').textContent = race ? R.position(w) + '/6' : w.score;
+    $('rS2').textContent = race ? R.position(w) + '/' + (w.online ? 2 : 6) : w.score;
     $('rK3').textContent = race ? 'دور' : 'زمان';
     $('rS3').textContent = race ? w.lap + '/' + w.laps : Math.ceil(w.timeLeft);
     $('rS4').textContent = Math.round(w.nitro * 100) + '%';
+    $('rPause').hidden = online();
     $('rPause').textContent = phase === 'pause' ? 'ادامه' : phase === 'ready' ? 'شروع' : phase === 'over' ? 'دوباره' : 'مکث';
   }
 
-  function newGame() {
-    cancelAnimationFrame(raf);
-    lean = 0; puffs.length = 0;
-    w = R.create({ track: trackName(), mode: mode(), laps: SET.get('race.laps') });
+  function newGame(remote) {
+    if (online() && NST.on && !remote && !NST.host) { NET.send({ t: 'req' }); return; }
+    cancelAnimationFrame(raf); clearTimeout(finT);
+    lean = 0; puffs.length = 0; netGo = false; oppFin = null; myFin = null; decided = false;
+    if (online() && NST.on) {
+      if (remote) ovr = { seed: remote.seed, track: remote.track, laps: remote.laps };
+      else { ovr = { seed: (Math.random() * 4294967296) | 0, track: SET.get('race.track'), laps: SET.get('race.laps') }; NET.send({ t: 'start', seed: ovr.seed, track: ovr.track, laps: ovr.laps }); }
+    } else ovr = null;
+    const live = online() && NST.on;
+    w = R.create({ track: trackName(), mode: online() ? 'race' : mode(), laps: lapsN(), online: online(), startX: NST.host ? -0.3 : 0.3, rng: live ? mulberry(ovr.seed) : undefined });
     phase = 'ready'; flashT = 0; acc = 0; bgOff = 0;
     render(); hud();
-    veil('آماده‌اید؟ ماشین خودکار گاز می‌دهد. فرمان بدهید و در پیچ‌ها ترمز کنید.', 'شروع', start);
+    if (online()) { if (!live) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', ''); else { netGo = true; start(); } }
+    else veil('آماده‌اید؟ ماشین خودکار گاز می‌دهد. فرمان بدهید و در پیچ‌ها ترمز کنید.', 'شروع', start);
   }
   function start() {
+    if (online() && !netGo) return;
     if (phase === 'ready') { phase = 'count'; countT = 0; lastCount = 4; }
     else if (phase === 'pause') phase = w.t === 0 && countT < 3.2 ? 'count' : 'run';
     else return;
     veil(null); last = 0; hud();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
-  function pause() { if (phase !== 'run' && phase !== 'count') return; try { SND.engine(null); SND.skid(0); } catch (e) {} phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
-  function toggle() { if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run' || phase === 'count') pause(); else if (phase === 'over') newGame(); }
+  function pause() { if (online()) return; if (phase !== 'run' && phase !== 'count') return; try { SND.engine(null); SND.skid(0); } catch (e) {} phase = 'pause'; cancelAnimationFrame(raf); hud(); veil('متوقف شد', 'ادامه', start); }
+  function toggle() { if (online() && phase !== 'over') return; if (phase === 'ready' || phase === 'pause') start(); else if (phase === 'run' || phase === 'count') pause(); else if (phase === 'over') newGame(); }
+  const engOff = () => { try { SND.engine(null); SND.skid(0); } catch (e) {} };
+  function again() { newGame(); }
+  function decide() {
+    if (decided) return; decided = true; clearTimeout(finT);
+    const win = myFin !== null && (oppFin === null || myFin < oppFin || (myFin === oppFin && NST.host));
+    const t = myFin !== null ? ' · زمان شما ' + fmtT(myFin) : '';
+    fx(win ? 'win' : 'bad');
+    veil(win ? 'شما بردید!' + t : 'حریف زودتر به خط پایان رسید.' + t, 'بازی دوباره', again);
+  }
+  function finishOnline() {
+    phase = 'over'; cancelAnimationFrame(raf); engOff();
+    myFin = w.t; NET.send({ t: 'fin', time: myFin });
+    render(); hud();
+    if (oppFin !== null) return decide();
+    veil('به خط پایان رسیدید…', '');
+    clearTimeout(finT); finT = setTimeout(decide, 800);
+  }
+  function oppDone(t) {
+    if (!online() || oppFin !== null || decided) return;
+    oppFin = +t || 0;
+    if (phase === 'run' || phase === 'count') { phase = 'over'; cancelAnimationFrame(raf); engOff(); render(); hud(); decide(); }
+    else if (phase === 'over' && myFin !== null) decide();
+  }
   function finish() {
+    if (online() && NST.on) return finishOnline();
     phase = 'over'; cancelAnimationFrame(raf); try { SND.engine(null); SND.skid(0); } catch (e) {}
     const key = w.mode + '-' + trackName() + (w.mode === 'race' ? '-' + w.laps : '');
     let msg, rec = false;
@@ -4432,7 +4617,8 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
 
   function loop(ts) {
     if (phase !== 'run' && phase !== 'count') return;
-    if (view.hidden || document.visibilityState !== 'visible') { pause(); return; }
+    if (view.hidden) { if (online() && NST.on) NET.close(); else pause(); return; }
+    if (document.visibilityState !== 'visible') { if (online()) { raf = requestAnimationFrame(loop); return; } pause(); return; }
     const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
     tick++;
     if (phase === 'count') {
@@ -4445,6 +4631,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     acc += dt;
     const i = inp();
     while (acc >= R.STEP && !w.over) { acc -= R.STEP; R.step(w, R.STEP, i); }
+    if (online() && NST.on && tick % 6 === 0 && !w.over) NET.send({ t: 'p', d: w.dist + R.PZ, x: w.x, v: w.speed });
     bgOff += -R.segAt(w, w.z).curve * (w.speed / R.MAXV) * 60 * dt * 0.35;
     flashT = Math.max(0, flashT - dt);
     w.ev.splice(0).forEach(e => {
@@ -4486,8 +4673,33 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
   $('rNew').onclick = newGame;
   $('rPause').onclick = toggle;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
-  SET.on(k => { if (k === 'race.mode' || k === 'race.track' || k === 'race.laps') newGame(); });
-  window.RACE = { enter() { if (!w) newGame(); }, _state: () => ({ w, phase }) };
+  const onl = $('rOnl'), sync = () => { onl.hidden = !online(); };
+  NET.panel(onl, {
+    connected(role) {
+      NST.on = true; NST.host = role === 'host';
+      if (NST.host) newGame(); else { ovr = null; veil('متصل شد. منتظر شروع مسابقه…', ''); }
+      return 'متصل شد · ' + (NST.host ? 'شما سازنده‌ی اتاق هستید. مسیر و تعداد دور را شما تعیین می‌کنید.' : 'مسیر و تعداد دور را سازنده‌ی اتاق تعیین می‌کند.');
+    },
+    msg(m) {
+      if (!m) return;
+      if (m.t === 'start' && !NST.host) newGame(m);
+      else if (m.t === 'req' && NST.host) newGame();
+      else if (m.t === 'p' && w && w.opp) { const o = w.opp; o.dist = +m.d || 0; o.x = +m.x || 0; o.speed = +m.v || 0; o.z = o.dist % w.len; }
+      else if (m.t === 'fin') oppDone(m.time);
+    },
+    closed(was) {
+      NST.on = false; if (!online()) return;
+      clearTimeout(finT);
+      if (was && phase !== 'over') { phase = 'over'; cancelAnimationFrame(raf); engOff(); veil('اتصال قطع شد.', 'تمام', () => newGame()); }
+      else newGame();
+    }
+  });
+  SET.on(k => {
+    if (k === 'race.mode') { if (NST.on && !online()) NET.close(); sync(); newGame(); }
+    else if (k === 'race.track' || k === 'race.laps') { if (!online() || !NST.on || NST.host) newGame(); }
+  });
+  sync();
+  window.RACE = { enter() { sync(); if (!w) newGame(); }, _state: () => ({ w, phase }) };
 })();
 </script>
 
@@ -4895,144 +5107,6 @@ if (typeof module !== 'undefined') module.exports = G2048;
 })();
 </script>
 
-<script id="net">
-/* ---------- بازی آنلاین: پیام‌رسانی از طریق کارگزار عمومی MQTT (بدون نیاز به اتصال مستقیم) ---------- */
-const NET = (function () {
-  const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  /* هر پیام روی هر دو کارگزار فرستاده می‌شود؛ اگر یکی از کار افتاد، دیگری کافی است */
-  const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
-  let cls = [], h = null, role = '', room = '', me = '', seq = 0, up = false, peerId = '', pingT = 0, joinT = 0, lastRx = 0, seen = {}, seenN = 0;
-  const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
-  const rid = () => Math.random().toString(36).slice(2, 10);
-  const topic = () => 'kgr1/' + room + '/m';
-  function load(cb) {
-    if (typeof mqtt !== 'undefined') return cb(true);
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
-    s.onload = () => cb(typeof mqtt !== 'undefined'); s.onerror = () => cb(false);
-    document.head.appendChild(s);
-  }
-  function teardown() {
-    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false; peerId = ''; seen = {}; seenN = 0;
-    const old = cls; cls = [];
-    setTimeout(() => old.forEach(c => { try { c.end(true); } catch (e) {} }), 300);
-  }
-  function pub(o) {
-    o.f = me; o.n = ++seq; const s = JSON.stringify(o);
-    cls.forEach(c => { if (c._sub) { try { c.publish(topic(), s, { qos: 0 }); } catch (e) {} } });
-  }
-  function reset() { const x = h, was = up, had = !!(cls.length); if (up) pub({ t: 'bye' }); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
-  function fail(msg) { const x = h; teardown(); if (x && x.error) x.error(msg); }
-  function drop() { if (!up) return; const x = h; teardown(); if (x && x.closed) x.closed(true); }
-  function markUp() {
-    if (up) return;
-    up = true; clearTimeout(joinT); lastRx = Date.now();
-    pingT = setInterval(() => { pub({ t: '~' }); if (Date.now() - lastRx > 15000) drop(); }, 4000);
-    if (h && h.connected) h.connected(role);
-  }
-  function rx(c, payload) {
-    if (cls.indexOf(c) < 0) return;
-    let o; try { o = JSON.parse(String(payload)); } catch (e) { return; }
-    if (!o || o.f === me || typeof o.t !== 'string') return;
-    const key = o.f + ':' + o.n; if (seen[key]) return;
-    seen[key] = 1; if (++seenN > 400) { seen = {}; seenN = 0; seen[key] = 1; }
-    if (role === 'host') {
-      if (o.t === 'join') {
-        if (!peerId || peerId === o.f) { peerId = o.f; pub({ t: 'accept', to: o.f }); markUp(); }
-        else pub({ t: 'full', to: o.f });
-        return;
-      }
-    } else if (o.to === me) {
-      if (o.t === 'accept') { peerId = o.f; markUp(); return; }
-      if (o.t === 'full') return fail('این اتاق پر است.');
-    }
-    if (!up || o.f !== peerId) return;
-    lastRx = Date.now();
-    if (o.t === '~') return;
-    if (o.t === 'bye') return drop();
-    if (o.t === 'd' && h && h.msg) h.msg(o.d);
-  }
-  /* اتصال به کارگزارها؛ وقتی اولین اشتراک آماده شد cb صدا زده می‌شود */
-  function connect(handlers, cb) {
-    let started = false;
-    const to = setTimeout(() => { if (!started && h === handlers) fail('به سرور اتصال برقرار نشد. اینترنت (یا VPN) را بررسی کنید و دوباره امتحان کنید.'); }, 12000);
-    BROKERS.forEach(url => {
-      let c;
-      try { c = mqtt.connect(url, { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 2000, connectTimeout: 8000, keepalive: 30 }); } catch (e) { return; }
-      cls.push(c);
-      c.on('connect', () => {
-        c.subscribe(topic(), { qos: 0 }, err => {
-          if (err || cls.indexOf(c) < 0) return;
-          c._sub = true;
-          if (!started && h === handlers) { started = true; clearTimeout(to); cb(); }
-        });
-      });
-      c.on('message', (t, p) => rx(c, p));
-      c.on('close', () => { c._sub = false; });
-      c.on('error', () => {});
-    });
-    if (!cls.length) { clearTimeout(to); fail('به سرور اتصال برقرار نشد.'); }
-  }
-  function start(handlers, code, r, go) {
-    reset(); h = handlers; role = r; room = code; me = rid() + rid();
-    if (h.status) h.status('در حال اتصال…');
-    load(ok => {
-      if (h !== handlers) return;
-      if (!ok) return fail('آنلاین در این صفحه در دسترس نیست. این بخش فقط روی سایت اصلی کار می‌کند.');
-      connect(handlers, go);
-    });
-  }
-  function host(handlers) { const c = rc(); start(handlers, c, 'host', () => { if (h === handlers && h.code) h.code(c); }); }
-  function join(code, handlers) {
-    code = String(code || '').trim().toUpperCase();
-    start(handlers, code, 'guest', () => {
-      let tries = 0;
-      const ask = () => {
-        if (up || h !== handlers) return;
-        if (++tries > 6) return fail('اتاقی با این کد پیدا نشد یا دوستتان هنوز منتظر نیست.');
-        pub({ t: 'join' }); joinT = setTimeout(ask, 1500);
-      };
-      ask();
-    });
-  }
-  function send(o) { if (up) { pub({ t: 'd', d: o }); return true; } return false; }
-
-  /* پنل ساخت اتاق / پیوستن */
-  function panel(root, ctrl) {
-    const id = root.id;
-    root.innerHTML = '<p class="onl-st" aria-live="polite"></p>' +
-      '<div class="onl-lobby"><button class="btn small primary" type="button" data-a="host">ساخت اتاق</button><span class="onl-or">یا</span>' +
-      '<input class="onl-in" id="' + id + 'In" maxlength="5" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="کد" aria-label="کد اتاق دوست">' +
-      '<button class="btn small" type="button" data-a="join">پیوستن</button></div>' +
-      '<div class="onl-code" hidden><span>کد اتاق:</span><b dir="ltr"></b><button class="btn small" type="button" data-a="copy">کپی</button></div>' +
-      '<div class="onl-lv" hidden><button class="btn small" type="button" data-a="leave">قطع اتصال</button></div>';
-    const q = s => root.querySelector(s), st = q('.onl-st'), lobby = q('.onl-lobby'), box = q('.onl-code'), lv = q('.onl-lv'), inp = q('.onl-in');
-    let curCode = '';
-    const idle = text => { lobby.hidden = false; box.hidden = true; lv.hidden = true; st.textContent = text || 'یک نفر اتاق می‌سازد و کد را به دوستش می‌دهد. دوست کد را وارد می‌کند.'; };
-    const hs = {
-      status(t) { st.textContent = t; lobby.hidden = true; lv.hidden = false; },
-      code(c) { curCode = c; q('.onl-code b').textContent = c; box.hidden = false; st.textContent = 'کد را به دوستتان بدهید و منتظر بمانید…'; },
-      connected(r) { box.hidden = true; lobby.hidden = true; lv.hidden = false; const t = ctrl.connected && ctrl.connected(r); st.textContent = t || 'متصل شد.'; },
-      msg(m) { if (ctrl.msg) ctrl.msg(m); },
-      closed(was) { idle(was ? 'اتصال قطع شد.' : ''); if (ctrl.closed) ctrl.closed(was); },
-      error(t) { idle(t); }
-    };
-    root.addEventListener('click', e => {
-      const b = e.target.closest('button[data-a]'); if (!b) return;
-      const a = b.dataset.a;
-      if (a === 'host') host(hs);
-      else if (a === 'join') { const c = inp.value.trim().toUpperCase(); if (c.length !== 5) { st.textContent = 'کد پنج‌حرفی دوست را وارد کنید.'; return; } join(c, hs); }
-      else if (a === 'copy') { try { navigator.clipboard.writeText(curCode).then(() => { b.textContent = 'کپی شد'; setTimeout(() => { b.textContent = 'کپی'; }, 1500); }, () => {}); } catch (x) {} }
-      else if (a === 'leave') reset();
-    });
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = q('[data-a=join]'); b.click(); } });
-    idle();
-    return { idle };
-  }
-  return { host, join, send, close: reset, panel, active: () => up };
-})();
-if (typeof module !== 'undefined') module.exports = NET;
-</script>
 
 <script id="memcore">
 /* ---------- حافظه (پیدا کردن جفت‌ها): منطق خالص ---------- */
