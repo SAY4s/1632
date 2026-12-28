@@ -146,6 +146,29 @@
   .onl-st{margin:0;font-size:.875rem;text-align:center;line-height:1.5;min-height:1.5em}
   .onl-lobby,.onl-code,.onl-lv{display:flex;gap:0.5rem;align-items:center;justify-content:center;flex-wrap:wrap}
   .onl-or{color:var(--ink-soft);font-size:.8125rem}
+  .onl-lobby{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .onl-bar{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap}
+  .onl-me{margin:0;text-align:center;font-size:.8125rem;color:var(--ink-soft)}
+  .onl-me b{color:var(--ink)}
+  .onl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.375rem;max-height:8rem;overflow:auto}
+  .onl-list:empty{display:none}
+  .onl-room{display:flex;align-items:center;gap:0.5rem;padding:0.375rem 0.5rem;border:0.125rem solid #000;border-radius:0.375rem;background:var(--panel);font-size:.875rem}
+  .onl-room.full{opacity:.65}
+  .or-g{font-weight:800;color:var(--yellow);white-space:nowrap}
+  .or-h{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .or-n{font-size:.8125rem;color:var(--ink-soft);white-space:nowrap}
+  .onl-empty{margin:0;text-align:center;font-size:.8125rem;color:var(--ink-soft)}
+  .onl-empty:empty{display:none}
+  #olList{max-height:none}
+  .ol-make{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center}
+  .nm-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nm-box{width:min(100%,22rem);display:flex;flex-direction:column;gap:0.625rem;background:var(--panel);border:0.1875rem solid #000;border-radius:0.5rem;padding:1rem;box-shadow:0 0.25rem 0 #000}
+  .nm-box h2{margin:0;font-size:1.25rem;text-align:center}
+  .nm-box p{margin:0;font-size:.875rem;line-height:1.6;color:var(--ink-soft);text-align:center}
+  .nm-box input{font:inherit;font-weight:800;text-align:center;padding:0.5rem;border:0.1875rem solid #000;border-radius:0.375rem;background:var(--cellbg);color:var(--ink);min-width:0}
+  .nm-box .nm-err{color:var(--red);min-height:1.2em}
+  .nm-act{display:flex;gap:0.5rem;justify-content:center}
+
   .onl-in{width:5.5rem;min-width:0;text-align:center;font:inherit;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:0.375rem 0.5rem;border:0.1875rem solid #000;border-radius:0.375rem;background:var(--cellbg);color:var(--ink)}
   .onl-code b{font-size:1.5rem;letter-spacing:.25em;color:var(--yellow)}
 
@@ -654,11 +677,12 @@
     <button class="btn small" id="homeBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg><span>منو</span></button>
     <button class="btn small" id="fsBtn" type="button" aria-label="تمام‌صفحه" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="btn small" id="setBtn" type="button" aria-label="تنظیمات" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    <button class="btn small" id="musicBtn" type="button" aria-label="موسیقی" aria-pressed="true">
+    <button class="btn small" id="roomBtn" type="button" aria-label="هم‌اتاقی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 14.2a4.2 4.2 0 0 1 5 4.1V20"/></svg><span>هم‌اتاقی</span></button>
+    <button class="btn small" id="musicBtn" type="button" aria-label="موسیقی" aria-pressed="true" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span id="musicLbl">صدا روشن</span>
     </button>
-    <input type="range" id="vol" min="0" max="100" value="60" aria-label="بلندی صدا">
+    <input type="range" id="vol" min="0" max="100" value="60" aria-label="بلندی صدا" hidden>
   </div>
 
   <section class="view" id="menuView">
@@ -736,6 +760,31 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         <span><b>تنظیمات</b><small>تم، صدا، اندازه و قوانین بازی‌ها</small></span>
       </button>
+    </div>
+  </section>
+
+  <section class="view" id="onlView" hidden>
+    <header class="top">
+      <h1>هم‌اتاقی</h1>
+      <div class="top-actions"><button class="btn small primary" id="olRefresh" type="button">تازه‌سازی</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <p class="mode-note">اتاق‌هایی که بقیه ساخته‌اند اینجا دیده می‌شوند. روی «ورود» بزنید تا وارد شوید. همه‌ی اتاق‌ها عمومی‌اند.</p>
+    <div class="onl">
+      <p class="onl-me">نام شما: <b id="olName">—</b> <button class="btn small" id="olRename" type="button">تغییر</button></p>
+      <ul class="onl-list" id="olList" aria-label="اتاق‌های باز"></ul>
+      <p class="onl-empty" id="olEmpty"></p>
+    </div>
+    <div class="onl">
+      <p class="onl-st">اتاق تازه بسازید:</p>
+      <div class="ol-make" id="olMake">
+        <button class="btn small" type="button" data-g="tank">تانک</button>
+        <button class="btn small" type="button" data-g="bq">بانس رنگی</button>
+        <button class="btn small" type="button" data-g="race">رعد</button>
+        <button class="btn small" type="button" data-g="chs">شطرنج</button>
+        <button class="btn small" type="button" data-g="chk">چکرز</button>
+        <button class="btn small" type="button" data-g="mem">حافظه</button>
+      </div>
     </div>
   </section>
 
@@ -1669,7 +1718,7 @@
       <button type="button" data-v="classic" data-note="جفت‌ها را با کمترین حرکت پیدا کنید.">کلاسیک</button>
       <button type="button" data-v="timed" data-note="ساعت معکوس. قبل از تمام شدن زمان همه جفت‌ها را پیدا کنید.">زمان‌دار</button>
       <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. هر که جفت پیدا کند دوباره نوبت دارد.">دو نفره</button>
-      <button type="button" data-v="online" data-note="آنلاین با دوست. اتاق بسازید یا با کد وارد شوید؛ نوبتی بازی می‌کنید.">آنلاین</button>
+      <button type="button" data-v="online" data-note="آنلاین با دوست. اتاق بسازید یا از فهرست اتاق‌ها وارد شوید؛ نوبتی بازی می‌کنید.">آنلاین</button>
     </div>
     <p class="mode-note" aria-live="polite"></p>
     <div class="onl" id="mOnl" hidden></div>
@@ -1961,7 +2010,7 @@
       <div class="top-actions"><button class="btn small primary" id="tkNew" type="button">بازی جدید</button></div>
     </header>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
-    <p class="mode-note">فقط آنلاین، ۲ تا ۸ نفر. یک نفر اتاق می‌سازد و کد را برای دوستانش می‌فرستد؛ وقتی همه آمدند، او بازی را شروع می‌کند. هر نفر به نوبت شلیک می‌کند و آخرین تانک زنده برنده است.</p>
+    <p class="mode-note">فقط آنلاین، ۲ تا ۸ نفر. یک نفر اتاق می‌سازد و بقیه از فهرست اتاق‌ها وارد می‌شوند؛ وقتی همه آمدند، او بازی را شروع می‌کند. هر نفر به نوبت شلیک می‌کند و آخرین تانک زنده برنده است.</p>
     <div class="onl" id="tkOnl"></div>
     <div class="stats">
       <div class="stat"><span class="k">نوبت</span><span class="v" id="tkTurn">—</span></div>
@@ -2025,7 +2074,7 @@
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
     <div class="seg opt mode" data-set="bq.mode" style="--n:2" role="group" aria-label="حالت بازی">
       <button type="button" data-v="solo" data-note="تک‌نفره: توپ را از پایین تا خط پایان بالا ببرید. زمان و تعداد برخوردها ثبت می‌شود و بهترین زمان هر طول مسیر ذخیره می‌ماند.">تک‌نفره</button>
-      <button type="button" data-v="online" data-note="آنلاین ۲ تا ۸ نفره. یک نفر اتاق می‌سازد و کد را برای دوستانش می‌فرستد. همه هم‌زمان از یک مسیر بالا می‌روند؛ اولی که به خط پایان برسد برنده است، و اگر تا ۳ دقیقه کسی نرسید، بالاترین توپ می‌برد.">آنلاین</button>
+      <button type="button" data-v="online" data-note="آنلاین ۲ تا ۸ نفره. یک نفر اتاق می‌سازد و بقیه از فهرست اتاق‌ها وارد می‌شوند. همه هم‌زمان از یک مسیر بالا می‌روند؛ اولی که به خط پایان برسد برنده است، و اگر تا ۳ دقیقه کسی نرسید، بالاترین توپ می‌برد.">آنلاین</button>
     </div>
     <p class="mode-note" aria-live="polite"></p>
     <div class="onl" id="bqOnl" hidden></div>
@@ -4226,15 +4275,64 @@ if (typeof module !== 'undefined') module.exports = DINO_CORE;
 </script>
 
 <script id="net">
-/* ---------- بازی آنلاین: پیام‌رسانی از طریق کارگزار عمومی MQTT (بدون نیاز به اتصال مستقیم) ---------- */
+/* ---------- بازی آنلاین: پیام‌رسانی از طریق کارگزار عمومی MQTT + فهرست اتاق‌های عمومی ---------- */
 const NET = (function () {
   const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   /* هر پیام روی هر دو کارگزار فرستاده می‌شود؛ اگر یکی از کار افتاد، دیگری کافی است */
   const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+  const LOBBY = 'kgr1/lobby/';
+  const GAMES = { chk: 'چکرز', chs: 'شطرنج', mem: 'حافظه', race: 'رعد', tank: 'تانک', bq: 'بانس رنگی' };
+  const NK = 'kgr-name';
   let cls = [], h = null, role = '', room = '', me = '', seq = 0, up = false, peerId = '', peers = {}, maxP = 1, locked = false, mySlot = 0, pingT = 0, joinT = 0, lastRx = 0, seen = {}, seenN = 0;
+  let hostNm = '', gameId = '', adT = 0, memName = '', roster = [], meta = null, waitMig = 0;
+  const nameFns = [];
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   const rc = () => { let s = ''; for (let i = 0; i < 5; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)]; return s; };
   const rid = () => Math.random().toString(36).slice(2, 10);
   const topic = () => 'kgr1/' + room + '/m';
+  const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>&"']/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+
+  /* ---------- نام نمایشی ---------- */
+  function name() {
+    if (memName) return memName;
+    let v = ''; try { v = clean(localStorage.getItem(NK)); } catch (e) {}
+    if (v.length >= 2) memName = v;
+    return memName;
+  }
+  const shown = () => name() || 'بازیکن';
+  function setName(n) {
+    n = clean(n); if (n.length < 2) return false;
+    memName = n; try { localStorage.setItem(NK, n); } catch (e) {}
+    nameFns.forEach(f => { try { f(n); } catch (e) {} });
+    return true;
+  }
+  function askName(cb, cancelable) {
+    let ov = document.getElementById('nmOv');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'nmOv'; ov.className = 'nm-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'nmTitle');
+      ov.innerHTML = '<form class="nm-box" novalidate><h2 id="nmTitle">نام نمایشی شما</h2>' +
+        '<p>این نام در فهرست اتاق‌های آنلاین به بقیه نشان داده می‌شود.</p>' +
+        '<input id="nmIn" maxlength="16" autocomplete="off" spellcheck="false" placeholder="نام شما" aria-label="نام نمایشی">' +
+        '<p class="nm-err" aria-live="polite"></p>' +
+        '<div class="nm-act"><button class="btn primary" type="submit">ورود</button><button class="btn" type="button" data-a="cancel">انصراف</button></div></form>';
+      document.body.appendChild(ov);
+      ov.querySelector('form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = ov.querySelector('#nmIn');
+        if (!setName(inp.value)) { ov.querySelector('.nm-err').textContent = 'نام باید حداقل دو حرف باشد.'; inp.focus(); return; }
+        ov.hidden = true; const f = ov._cb; ov._cb = null; if (f) f(name());
+      });
+      ov.querySelector('[data-a=cancel]').addEventListener('click', () => { ov.hidden = true; ov._cb = null; });
+      ov.addEventListener('keydown', e => { if (e.key === 'Escape' && ov._can) { ov.hidden = true; ov._cb = null; } });
+    }
+    ov._cb = cb || null; ov._can = !!cancelable;
+    ov.querySelector('[data-a=cancel]').hidden = !cancelable;
+    const inp = ov.querySelector('#nmIn'); inp.value = name(); ov.querySelector('.nm-err').textContent = '';
+    ov.hidden = false;
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+  }
+  const needName = fn => { if (name()) fn(); else askName(fn, true); };
+
   function load(cb) {
     if (typeof mqtt !== 'undefined') return cb(true);
     const s = document.createElement('script');
@@ -4242,8 +4340,20 @@ const NET = (function () {
     s.onload = () => cb(typeof mqtt !== 'undefined'); s.onerror = () => cb(false);
     document.head.appendChild(s);
   }
+
+  /* ---------- آگهی اتاق در فهرست عمومی (پیام ماندگار MQTT) ---------- */
+  function adBody() {
+    const n = Object.keys(peers).length + 1, m = maxP + 1;
+    return JSON.stringify({ c: room, g: gameId, nm: shown(), n, m, o: (!locked && n < m) ? 1 : 0, ts: Date.now() });
+  }
+  function adPub(clear) {
+    if (!gameId || role !== 'host') return;
+    const body = clear ? '' : adBody();
+    cls.forEach(c => { if (c._sub) { try { c.publish(LOBBY + room, body, { qos: 0, retain: true }); } catch (e) {} } });
+  }
   function teardown() {
-    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false; peerId = ''; peers = {}; locked = false; mySlot = 0; seen = {}; seenN = 0;
+    if (adT) { clearInterval(adT); adT = 0; adPub(true); }
+    clearInterval(pingT); clearTimeout(joinT); pingT = 0; joinT = 0; up = false; peerId = ''; peers = {}; locked = false; mySlot = 0; seen = {}; seenN = 0; hostNm = ''; gameId = ''; roster = []; meta = null; clearTimeout(waitMig); waitMig = 0;
     const old = cls; cls = [];
     setTimeout(() => old.forEach(c => { try { c.end(true); } catch (e) {} }), 300);
   }
@@ -4254,20 +4364,46 @@ const NET = (function () {
   function reset() { const x = h, was = up, had = !!(cls.length); if (up) pub({ t: 'bye' }); teardown(); h = null; if (had && x && x.closed) x.closed(was); }
   function fail(msg) { const x = h; teardown(); if (x && x.error) x.error(msg); }
   function drop() { if (!up) return; const x = h; teardown(); if (x && x.closed) x.closed(true); }
+  const rosterArr = () => Object.keys(peers).map(id => [id, peers[id].slot, peers[id].nm || '']);
+  const hostPing = () => pub({ t: '~', r: rosterArr(), g: gameId, mx: maxP, hn: shown() });
+  /* آخرین نفر رفت (یا مهمان تنها مانده): اتاق باز می‌ماند و منتظر بازیکن بعدی است */
+  function soft() {
+    clearInterval(pingT); pingT = 0; up = false; peers = {}; adPub();
+    if (h && h.alone) h.alone();
+  }
+  /* سازنده رفت: کوچک‌ترین جایگاه بین مهمان‌ها سازنده‌ی تازه می‌شود و اتاق ادامه پیدا می‌کند */
+  function hostLost() {
+    if (!up || role !== 'guest' || waitMig) return;
+    const list = roster.slice().sort((a, b) => a[1] - b[1]);
+    if (!meta || !meta.g || !list.some(x => x[0] === me)) return drop();
+    const x = h; peerId = '';
+    if (list[0][0] === me) {
+      const others = list.filter(y => y[0] !== me), sl = {};
+      role = 'host'; gameId = meta.g; maxP = meta.mx || maxP; locked = false; mySlot = 0; peers = {}; roster = []; meta = null; hostNm = '';
+      others.forEach((y, i) => { peers[y[0]] = { slot: i + 1, last: Date.now(), nm: clean(y[2]) }; sl[y[0]] = i + 1; });
+      pub({ t: 'mig', sl, hn: shown() });
+      setTimeout(() => adPub(), 1500); adT = setInterval(() => adPub(), 20000);
+      if (others.length) { if (x && x.migrated) x.migrated('host', 0, others.map(y => [peers[y[0]].slot, peers[y[0]].nm]), ''); }
+      else soft();
+    } else {
+      waitMig = setTimeout(() => { waitMig = 0; drop(); }, 8000);
+    }
+  }
   function markUp() {
     if (up) return;
     up = true; clearTimeout(joinT); lastRx = Date.now();
     pingT = setInterval(() => {
-      pub({ t: '~' });
+      if (role === 'host') hostPing(); else pub({ t: '~' });
       if (role === 'host') { Object.keys(peers).forEach(id => { if (peers[id] && Date.now() - peers[id].last > 15000) removePeer(id); }); }
-      else if (Date.now() - lastRx > 15000) drop();
+      else if (Date.now() - lastRx > 15000) hostLost();
     }, 4000);
-    if (h && h.connected) h.connected(role, role === 'host' ? 0 : mySlot);
+    if (h && h.connected) h.connected(role, role === 'host' ? 0 : mySlot, hostNm);
   }
   function removePeer(id) {
     const pe = peers[id]; if (!pe) return;
     delete peers[id];
-    if (maxP === 1) { drop(); return; }
+    if (maxP === 1) { soft(); return; }
+    adPub(); hostPing();
     if (h && h.peerLeft) h.peerLeft(pe.slot);
   }
   function rx(c, payload) {
@@ -4279,13 +4415,14 @@ const NET = (function () {
     if (role === 'host') {
       if (o.t === 'join') {
         const ex = peers[o.f];
-        if (ex) { ex.last = Date.now(); pub({ t: 'accept', to: o.f, sl: ex.slot }); return; }
+        if (ex) { ex.last = Date.now(); pub({ t: 'accept', to: o.f, sl: ex.slot, hn: shown() }); return; }
         if (locked || Object.keys(peers).length >= maxP) { pub({ t: 'full', to: o.f, why: locked ? 'locked' : 'full' }); return; }
         let sl = 1; while (Object.keys(peers).some(k => peers[k].slot === sl)) sl++;
-        peers[o.f] = { slot: sl, last: Date.now() };
-        pub({ t: 'accept', to: o.f, sl });
+        peers[o.f] = { slot: sl, last: Date.now(), nm: clean(o.nm) };
+        pub({ t: 'accept', to: o.f, sl, hn: shown() });
         const first = !up; if (first) markUp();
-        if (h && h.peerJoin) h.peerJoin(sl);
+        adPub(); hostPing();
+        if (h && h.peerJoin) h.peerJoin(sl, peers[o.f].nm);
         return;
       }
       const pe = peers[o.f];
@@ -4296,13 +4433,18 @@ const NET = (function () {
       if (o.t === 'd' && h && h.msg) h.msg(o.d, pe.slot);
       return;
     } else if (o.to === me) {
-      if (o.t === 'accept') { peerId = o.f; mySlot = o.sl || 1; markUp(); return; }
+      if (o.t === 'accept') { peerId = o.f; mySlot = o.sl || 1; hostNm = clean(o.hn); markUp(); return; }
       if (o.t === 'full') return fail(o.why === 'locked' ? 'بازی شروع شده است. بعد از پایان این دور می‌توانید وارد شوید.' : 'این اتاق پر است.');
+    }
+    if (o.t === 'mig' && waitMig && up) {
+      clearTimeout(waitMig); waitMig = 0; peerId = o.f; lastRx = Date.now(); mySlot = (o.sl && o.sl[me]) || mySlot; hostNm = clean(o.hn); roster = []; meta = null;
+      if (h && h.migrated) h.migrated('guest', mySlot, [], hostNm);
+      return;
     }
     if (!up || o.f !== peerId) return;
     lastRx = Date.now();
-    if (o.t === '~') return;
-    if (o.t === 'bye') return drop();
+    if (o.t === '~') { if (Array.isArray(o.r)) { roster = o.r; meta = { g: o.g, mx: o.mx }; } return; }
+    if (o.t === 'bye') return hostLost();
     if (o.t === 'd' && (o.sl === undefined || o.sl === mySlot) && h && h.msg) h.msg(o.d, 0);
   }
   /* اتصال به کارگزارها؛ وقتی اولین اشتراک آماده شد cb صدا زده می‌شود */
@@ -4311,12 +4453,15 @@ const NET = (function () {
     const to = setTimeout(() => { if (!started && h === handlers) fail('به سرور اتصال برقرار نشد. اینترنت (یا VPN) را بررسی کنید و دوباره امتحان کنید.'); }, 12000);
     BROKERS.forEach(url => {
       let c;
-      try { c = mqtt.connect(url, { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 2000, connectTimeout: 8000, keepalive: 30 }); } catch (e) { return; }
+      const opt = { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 2000, connectTimeout: 8000, keepalive: 30 };
+      if (role === 'host' && gameId) opt.will = { topic: LOBBY + room, payload: '', qos: 0, retain: true };
+      try { c = mqtt.connect(url, opt); } catch (e) { return; }
       cls.push(c);
       c.on('connect', () => {
         c.subscribe(topic(), { qos: 0 }, err => {
           if (err || cls.indexOf(c) < 0) return;
           c._sub = true;
+          if (role === 'host' && adT) adPub();
           if (!started && h === handlers) { started = true; clearTimeout(to); cb(); }
         });
       });
@@ -4326,8 +4471,8 @@ const NET = (function () {
     });
     if (!cls.length) { clearTimeout(to); fail('به سرور اتصال برقرار نشد.'); }
   }
-  function start(handlers, code, r, go) {
-    reset(); h = handlers; role = r; room = code; me = rid() + rid();
+  function start(handlers, code, r, go, game) {
+    reset(); h = handlers; role = r; room = code; me = rid() + rid(); gameId = game || '';
     if (h.status) h.status('در حال اتصال…');
     load(ok => {
       if (h !== handlers) return;
@@ -4335,15 +4480,22 @@ const NET = (function () {
       connect(handlers, go);
     });
   }
-  function host(handlers, opts) { const c = rc(); maxP = Math.max(1, Math.min(8, (opts && opts.max) || 1)); start(handlers, c, 'host', () => { if (h === handlers && h.code) h.code(c); }); }
+  function host(handlers, opts) {
+    const c = rc(); maxP = Math.max(1, Math.min(8, (opts && opts.max) || 1));
+    start(handlers, c, 'host', () => {
+      if (h !== handlers) return;
+      if (gameId) { adT = setInterval(() => adPub(), 20000); adPub(); }
+      if (h.code) h.code(c);
+    }, opts && opts.game);
+  }
   function join(code, handlers) {
     code = String(code || '').trim().toUpperCase();
     start(handlers, code, 'guest', () => {
       let tries = 0;
       const ask = () => {
         if (up || h !== handlers) return;
-        if (++tries > 6) return fail('اتاقی با این کد پیدا نشد یا دوستتان هنوز منتظر نیست.');
-        pub({ t: 'join' }); joinT = setTimeout(ask, 1500);
+        if (++tries > 6) return fail('این اتاق دیگر وجود ندارد یا سازنده‌اش رفته است.');
+        pub({ t: 'join', nm: shown() }); joinT = setTimeout(ask, 1500);
       };
       ask();
     });
@@ -4351,41 +4503,126 @@ const NET = (function () {
   function send(o) { if (up) { pub({ t: 'd', d: o }); return true; } return false; }
   function sendTo(slot, o) { if (up && role === 'host') { pub({ t: 'd', d: o, sl: slot }); return true; } return false; }
 
-  /* پنل ساخت اتاق / پیوستن */
+  /* فهرست اتاق‌های باز: اتصال کوتاه به هر دو کارگزار و خواندن آگهی‌های ماندگار */
+  function listRooms(cb) {
+    load(okLoad => {
+      if (!okLoad) return cb(null);
+      const found = {}, tmp = [];
+      let pend = BROKERS.length, okN = 0, fin = false;
+      const done = () => {
+        if (fin) return; fin = true; clearTimeout(hard);
+        tmp.forEach(c => { try { c.end(true); } catch (e) {} });
+        if (!okN) return cb(null);
+        const now = Date.now();
+        const out = Object.keys(found).map(k => found[k]).filter(r => now - r.ts < 120000 && !(role === 'host' && r.c === room));
+        out.sort((a, b) => (b.o - a.o) || (b.ts - a.ts));
+        cb(out);
+      };
+      const hard = setTimeout(done, 6000);
+      BROKERS.forEach(url => {
+        let c, f1 = false;
+        const end1 = () => { if (f1) return; f1 = true; if (--pend <= 0) done(); };
+        try { c = mqtt.connect(url, { clientId: 'kgr_' + rid() + rid(), clean: true, reconnectPeriod: 0, connectTimeout: 5000, keepalive: 30 }); } catch (e) { return end1(); }
+        tmp.push(c);
+        c.on('connect', () => c.subscribe(LOBBY + '+', { qos: 0 }, err => { if (err) return end1(); okN++; setTimeout(end1, 1800); }));
+        c.on('message', (t, p) => {
+          const s = String(p); if (!s) return;
+          let o; try { o = JSON.parse(s); } catch (e) { return; }
+          if (!o || typeof o.c !== 'string' || !/^[A-Z2-9]{5}$/.test(o.c) || !GAMES[o.g] || typeof o.ts !== 'number') return;
+          const r = { c: o.c, g: o.g, nm: clean(o.nm) || 'بازیکن', n: Math.max(1, o.n | 0), m: Math.max(2, o.m | 0), o: o.o ? 1 : 0, ts: o.ts };
+          if (!found[r.c] || found[r.c].ts < r.ts) found[r.c] = r;
+        });
+        c.on('error', end1); c.on('close', end1);
+      });
+    });
+  }
+
+  /* ---------- نمایش فهرست اتاق‌ها ---------- */
+  function renderRooms(ul, rooms, onJoin, showGame) {
+    ul.textContent = '';
+    rooms.forEach(r => {
+      const li = document.createElement('li'); li.className = 'onl-room' + (r.o ? '' : ' full'); li.dataset.code = r.c; li.dataset.game = r.g;
+      if (showGame) { const g = document.createElement('span'); g.className = 'or-g'; g.textContent = GAMES[r.g]; li.appendChild(g); }
+      const nm = document.createElement('span'); nm.className = 'or-h'; nm.textContent = r.nm; li.appendChild(nm);
+      const cn = document.createElement('span'); cn.className = 'or-n'; cn.textContent = fa(r.n) + ' از ' + fa(r.m); li.appendChild(cn);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small' + (r.o ? ' primary' : ''); b.dataset.a = 'enter';
+      b.textContent = r.o ? 'ورود' : (r.n >= r.m ? 'پر' : 'شروع شده'); b.disabled = !r.o;
+      b.addEventListener('click', () => onJoin(r)); li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- پنل هر بازی: ساخت اتاق + فهرست اتاق‌های همان بازی ---------- */
+  const PANELS = {};
   function panel(root, ctrl) {
-    const id = root.id;
+    const game = ctrl.game || '';
     root.innerHTML = '<p class="onl-st" aria-live="polite"></p>' +
-      '<div class="onl-lobby"><button class="btn small primary" type="button" data-a="host">ساخت اتاق</button><span class="onl-or">یا</span>' +
-      '<input class="onl-in" id="' + id + 'In" maxlength="5" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="کد" aria-label="کد اتاق دوست">' +
-      '<button class="btn small" type="button" data-a="join">پیوستن</button></div>' +
-      '<div class="onl-code" hidden><span>کد اتاق:</span><b dir="ltr"></b><button class="btn small" type="button" data-a="copy">کپی</button></div>' +
-      '<div class="onl-lv" hidden><button class="btn small" type="button" data-a="leave">قطع اتصال</button></div>';
-    const q = s => root.querySelector(s), st = q('.onl-st'), lobby = q('.onl-lobby'), box = q('.onl-code'), lv = q('.onl-lv'), inp = q('.onl-in');
-    let curCode = '';
-    const idle = text => { lobby.hidden = false; box.hidden = true; lv.hidden = true; st.textContent = text || 'یک نفر اتاق می‌سازد و کد را به دوستش می‌دهد. دوست کد را وارد می‌کند.'; };
+      '<div class="onl-lobby">' +
+      '<div class="onl-bar"><button class="btn small primary" type="button" data-a="host">ساخت اتاق</button><button class="btn small" type="button" data-a="refresh">تازه‌سازی</button></div>' +
+      '<p class="onl-me">نام شما: <b></b> <button class="btn small" type="button" data-a="rename">تغییر</button></p>' +
+      '<ul class="onl-list" aria-label="اتاق‌های باز"></ul><p class="onl-empty"></p></div>' +
+      '<div class="onl-lv" hidden><button class="btn small" type="button" data-a="leave">خروج از اتاق</button></div>';
+    const q = s => root.querySelector(s), st = q('.onl-st'), lobby = q('.onl-lobby'), lv = q('.onl-lv'), list = q('.onl-list'), emp = q('.onl-empty');
+    let busy = false, lastRf = 0, rf = 0;
+    const nm = () => { q('.onl-me b').textContent = name() || '—'; };
+    nameFns.push(nm); nm();
+    function refresh(force) {
+      if (busy) return;
+      const t = Date.now(); if (!force && t - lastRf < 8000) return; lastRf = t;
+      const my = ++rf; list.textContent = ''; emp.textContent = 'در حال جستجوی اتاق‌ها…';
+      listRooms(rs => {
+        if (my !== rf || busy) return;
+        if (rs === null) { emp.textContent = 'اتصال به سرور برقرار نشد. اینترنت (یا VPN) را بررسی کنید و تازه‌سازی را بزنید.'; return; }
+        const mine = rs.filter(r => r.g === game);
+        renderRooms(list, mine, r => doJoin(r.c), false);
+        emp.textContent = mine.length ? '' : 'اتاق بازی نیست. اولین نفر شما باشید و اتاق بسازید.';
+      });
+    }
+    const idle = text => {
+      busy = false; lobby.hidden = false; lv.hidden = true;
+      st.textContent = text || 'اتاقی بسازید یا وارد یکی از اتاق‌های باز شوید. همه‌ی اتاق‌ها عمومی‌اند.';
+      refresh(true);
+    };
     const hs = {
       status(t) { st.textContent = t; lobby.hidden = true; lv.hidden = false; },
-      code(c) { curCode = c; q('.onl-code b').textContent = c; box.hidden = false; st.textContent = 'کد را به دوستتان بدهید و منتظر بمانید…'; },
-      connected(r, sl) { if (!ctrl.keepCode) box.hidden = true; lobby.hidden = true; lv.hidden = false; const t = ctrl.connected && ctrl.connected(r, sl); st.textContent = t || 'متصل شد.'; },
-      peerJoin(sl) { if (ctrl.peerJoin) { const t = ctrl.peerJoin(sl); if (t) st.textContent = t; } },
+      code() { st.textContent = 'اتاق شما در فهرست اتاق‌ها نمایش داده می‌شود. منتظر ورود بازیکن‌ها باشید…'; },
+      connected(r, sl, hn) { lobby.hidden = true; lv.hidden = false; const t = ctrl.connected && ctrl.connected(r, sl, hn); st.textContent = t || 'متصل شد.'; },
+      peerJoin(sl, n) { if (ctrl.peerJoin) { const t = ctrl.peerJoin(sl, n); if (t) st.textContent = t; } },
       peerLeft(sl) { if (ctrl.peerLeft) { const t = ctrl.peerLeft(sl); if (t) st.textContent = t; } },
       msg(m, sl) { if (ctrl.msg) ctrl.msg(m, sl); },
+      migrated(r, sl, pl, hn) {
+        lobby.hidden = true; lv.hidden = false;
+        let t = ctrl.connected && ctrl.connected(r, sl, hn);
+        (pl || []).forEach(p => { if (ctrl.peerJoin) { const u = ctrl.peerJoin(p[0], p[1]); if (u) t = u; } });
+        st.textContent = (r === 'host' ? 'سازنده‌ی قبلی رفت و حالا شما سازنده‌ی اتاق هستید. ' : 'سازنده‌ی قبلی رفت؛ اتاق ادامه دارد. ') + (t || '');
+      },
+      alone() { lobby.hidden = true; lv.hidden = false; if (ctrl.closed) ctrl.closed(true); st.textContent = 'بازیکن دیگر رفت. اتاق باز است و منتظر بازیکن بعدی می‌ماند…'; },
       closed(was) { idle(was ? 'اتصال قطع شد.' : ''); if (ctrl.closed) ctrl.closed(was); },
       error(t) { idle(t); }
     };
+    function doHost() { needName(() => { busy = true; rf++; host(hs, { max: ctrl.max || 1, game }); }); }
+    function doJoin(code) { needName(() => { busy = true; rf++; join(code, hs); }); }
     root.addEventListener('click', e => {
-      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const b = e.target.closest('button[data-a]'); if (!b || b.dataset.a === 'enter') return;
       const a = b.dataset.a;
-      if (a === 'host') host(hs, { max: ctrl.max || 1 });
-      else if (a === 'join') { const c = inp.value.trim().toUpperCase(); if (c.length !== 5) { st.textContent = 'کد پنج‌حرفی دوست را وارد کنید.'; return; } join(c, hs); }
-      else if (a === 'copy') { try { navigator.clipboard.writeText(curCode).then(() => { b.textContent = 'کپی شد'; setTimeout(() => { b.textContent = 'کپی'; }, 1500); }, () => {}); } catch (x) {} }
+      if (a === 'host') doHost();
+      else if (a === 'refresh') refresh(true);
+      else if (a === 'rename') askName(null, true);
       else if (a === 'leave') reset();
     });
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = q('[data-a=join]'); b.click(); } });
-    idle();
-    return { idle };
+    if (typeof IntersectionObserver !== 'undefined') {
+      new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) refresh(false); }).observe(root);
+    }
+    lobby.hidden = false; st.textContent = 'اتاقی بسازید یا وارد یکی از اتاق‌های باز شوید. همه‌ی اتاق‌ها عمومی‌اند.';
+    const api = { idle, host: doHost, join: doJoin, refresh };
+    if (game) PANELS[game] = api;
+    return api;
   }
-  return { host, join, send, sendTo, lock: b => { locked = !!b; }, count: () => Object.keys(peers).length, close: reset, panel, active: () => up };
+  return {
+    host, join, send, sendTo, lock: b => { locked = !!b; adPub(); }, count: () => Object.keys(peers).length, close: reset, panel, active: () => up,
+    name, setName, hasName: () => !!name(), askName, onName: f => nameFns.push(f), listRooms, renderRooms, GAMES,
+    hostGame: g => { const p = PANELS[g]; if (p) p.host(); }, joinGame: (g, c) => { const p = PANELS[g]; if (p) p.join(c); }
+  };
 })();
 if (typeof module !== 'undefined') module.exports = NET;
 </script>
@@ -4734,7 +4971,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
     w = R.create({ track: trackName(), mode: online() ? 'race' : mode(), laps: lapsN(), online: online(), startX: NST.host ? -0.3 : 0.3, rng: live ? mulberry(ovr.seed) : undefined });
     phase = 'ready'; flashT = 0; acc = 0; bgOff = 0;
     render(); hud();
-    if (online()) { if (!live) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', ''); else { netGo = true; start(); } }
+    if (online()) { if (!live) veil('اتاق بسازید یا از فهرست وارد شوید.', ''); else { netGo = true; start(); } }
     else veil('آماده‌اید؟ ماشین خودکار گاز می‌دهد. فرمان بدهید و در پیچ‌ها ترمز کنید.', 'شروع', start);
   }
   function start() {
@@ -4849,6 +5086,7 @@ if (typeof module !== 'undefined') module.exports = RACE_CORE;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pause(); });
   const onl = $('rOnl'), sync = () => { onl.hidden = !online(); };
   NET.panel(onl, {
+    game: 'race',
     connected(role) {
       NST.on = true; NST.host = role === 'host';
       if (NST.host) newGame(); else { ovr = null; veil('متصل شد. منتظر شروع مسابقه…', ''); }
@@ -5396,7 +5634,7 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
     }
     st = M.newState(sz, rnd); elapsed = 0; finished = false; left = mode() === 'timed' ? st.cfg.time : 0;
     build(); paint(); hud(); veil('');
-    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    if (online() && !NST.on) veil('اتاق بسازید یا از فهرست وارد شوید.', '');
     clearTimeout(peekT); peeking = false;
     if (SET.get('memory.peek') && !online()) {
       peeking = true;
@@ -5430,6 +5668,7 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') stopTimer(); });
   const onl = $('mOnl');
   NET.panel(onl, {
+    game: 'mem',
     connected(role) { NST.on = true; NST.me = role === 'host' ? 0 : 1; if (role === 'host') newGame(); else { st = M.newState(size(), Math.random); build(); paint(); hud(); veil(''); } return 'متصل شد · شما بازیکن ' + (NST.me === 0 ? 'اول' : 'دوم') + ' هستید.'; },
     msg(m) { if (!m) return; if (m.t === 'start') newGame(m); else if (m.t === 'flip' && st && !st.done && st.player !== NST.me) pick(m.i | 0, true); },
     closed(was) {
@@ -6333,7 +6572,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
     if (!cells.length || wantFlip !== flipped) { flipped = wantFlip; build(); }
     clearTimeout(timer); gen++; animating = false; thinking = false; b = C.newBoard(); side = 1; sel = -1; prefix = []; cands = []; over = false; last = []; noProg = 0;
     legal = C.moves(b, side); veil('');
-    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    if (online() && !NST.on) veil('اتاق بسازید یا از فهرست وارد شوید.', '');
     paint();
   }
   function finish(winner) {
@@ -6401,6 +6640,7 @@ if (typeof module !== 'undefined') module.exports = CHECKERS;
   $('cNew').onclick = () => newGame();
   const onl = $('cOnl');
   NET.panel(onl, {
+    game: 'chk',
     connected(role) { NST.on = true; NST.me = role === 'host' ? 1 : -1; newGame(true); return 'متصل شد · شما ' + (NST.me === 1 ? 'قرمز هستید و اول بازی می‌کنید.' : 'آبی هستید.'); },
     msg(m) {
       if (!m) return;
@@ -6797,7 +7037,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     if (!cells.length || wantFlip !== flipped) { flipped = wantFlip; build(); }
     g = C.newState(); hist = []; keys = [C.key(g)]; sel = -1; over = false; hasLast = false; last = 0;
     stt = C.status(g); ms = stt.moves; veil('');
-    if (online() && !NST.on) veil('اتاق بسازید یا کد دوستتان را وارد کنید.', '');
+    if (online() && !NST.on) veil('اتاق بسازید یا از فهرست وارد شوید.', '');
     paint(); maybeAI();
   }
   function finish(s) {
@@ -6871,6 +7111,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
   $('hUndo').onclick = undo;
   const onl = $('hOnl');
   NET.panel(onl, {
+    game: 'chs',
     connected(role) { NST.on = true; NST.me = role === 'host' ? 1 : -1; newGame(true); return 'متصل شد · شما ' + (NST.me === 1 ? 'سفید هستید و اول بازی می‌کنید.' : 'سیاه هستید.'); },
     msg(m) {
       if (!m || !g) return;
@@ -7061,7 +7302,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     const n = conn.length;
     if (NST.host) {
       phase = 'wait'; demoWorld();
-      veil(n < 2 ? 'منتظر بازیکن‌ها… کد اتاق را برای دوستانتان بفرستید (تا ۸ نفر).' : n + ' نفر در اتاق هستند. هر وقت همه آمدند شروع کنید.', n < 2 ? '' : 'شروع بازی', hostStart);
+      veil(n < 2 ? 'منتظر بازیکن‌ها… اتاق شما در فهرست اتاق‌ها دیده می‌شود (تا ۸ نفر).' : n + ' نفر در اتاق هستند. هر وقت همه آمدند شروع کنید.', n < 2 ? '' : 'شروع بازی', hostStart);
     } else { phase = 'wait'; demoWorld(); veil('متصل شدید. ' + n + ' نفر در اتاق‌اند. منتظر شروع توسط سازنده‌ی اتاق…', ''); }
     paintUi();
   }
@@ -7074,11 +7315,11 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     else if (m.t === 'x') removePlayer(m.q | 0);
   }
   NET.panel($('tkOnl'), {
-    max: MAXP - 1, keepCode: true,
+    game: 'tank', max: MAXP - 1,
     connected(role, slot) {
       NST.on = true; NST.host = role === 'host'; NST.me = slot; conn = [0]; if (!NST.host) conn = [0, slot];
       round = 0; firstIdx = 0; phase = 'wait'; lobbyVeil();
-      return NST.host ? 'اتاق ساخته شد · شما تانک قرمز هستید. تا ۷ نفر می‌توانند با کد وارد شوند.' : 'متصل شدید · شما تانک ' + NAMES[slot] + ' هستید.';
+      return NST.host ? 'اتاق ساخته شد · شما تانک قرمز هستید. تا ۷ نفر می‌توانند از فهرست اتاق‌ها وارد شوند.' : 'متصل شدید · شما تانک ' + NAMES[slot] + ' هستید.';
     },
     peerJoin(slot) {
       if (conn.indexOf(slot) < 0) conn.push(slot);
@@ -7109,7 +7350,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
       if (was && phase !== 'over') { phase = 'over'; veil('اتصال قطع شد.', 'تمام', newLobby); paintUi(); } else newLobby();
     }
   });
-  function newLobby() { phase = 'wait'; demoWorld(); veil('برای شروع اتاق بسازید یا با کد دوستتان وارد شوید.', ''); paintUi(); }
+  function newLobby() { phase = 'wait'; demoWorld(); veil('برای شروع اتاق بسازید یا از فهرست وارد شوید.', ''); paintUi(); }
   const sendAim = () => { if (!NST.on || aimT) return; aimT = setTimeout(() => { aimT = 0; const p = iam(); sendG({ t: 'a', a: ang[p], p: pow[p], x: tx[p], w: wsel[p] }); }, 90); };
 
   /* ---------- ورودی ---------- */
@@ -7400,7 +7641,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
   function lobbyVeil() {
     if (phase !== 'wait' && phase !== 'over') return;
     const n = conn.length; phase = 'wait'; demo();
-    if (NST.host) veil(n < 2 ? 'منتظر بازیکن‌ها… کد اتاق را برای دوستانتان بفرستید (تا ۸ نفر).' : n + ' نفر در اتاق هستند. هر وقت همه آمدند شروع کنید.', n < 2 ? '' : 'شروع مسابقه', hostStart);
+    if (NST.host) veil(n < 2 ? 'منتظر بازیکن‌ها… اتاق شما در فهرست اتاق‌ها دیده می‌شود (تا ۸ نفر).' : n + ' نفر در اتاق هستند. هر وقت همه آمدند شروع کنید.', n < 2 ? '' : 'شروع مسابقه', hostStart);
     else veil('متصل شدید. ' + n + ' نفر در اتاق‌اند. منتظر شروع توسط سازنده‌ی اتاق…', '');
     paintUi();
   }
@@ -7426,10 +7667,10 @@ if (typeof module !== 'undefined') module.exports = CHESS;
   }
   function decide(q) { if (phase === 'over') return; NET.send({ t: 'w', r: round, s: 0, q }); applyWinner(q); }
   NET.panel($('bqOnl'), {
-    max: MAXP - 1, keepCode: true,
+    game: 'bq', max: MAXP - 1,
     connected(role, slot) {
       NST.on = true; NST.host = role === 'host'; NST.me = slot; conn = NST.host ? [0] : [0, slot]; round = 0; phase = 'wait'; lobbyVeil();
-      return NST.host ? 'اتاق ساخته شد · شما بازیکن قرمز هستید. تا ۷ نفر می‌توانند با کد وارد شوند.' : 'متصل شدید · شما بازیکن ' + NAMES[slot] + ' هستید.';
+      return NST.host ? 'اتاق ساخته شد · شما بازیکن قرمز هستید. تا ۷ نفر می‌توانند از فهرست اتاق‌ها وارد شوند.' : 'متصل شدید · شما بازیکن ' + NAMES[slot] + ' هستید.';
     },
     peerJoin(slot) {
       if (conn.indexOf(slot) < 0) conn.push(slot);
@@ -7466,7 +7707,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
   function newLobby() {
     phase = 'wait'; demo();
     if (solo()) { const bst = bestGet(SET.get('bq.len') || 'medium'); veil('آماده‌اید؟' + (bst ? ' بهترین زمان این مسیر: ' + fmt(bst) : ''), 'شروع', startSolo); }
-    else veil('برای شروع اتاق بسازید یا با کد دوستتان وارد شوید.', '');
+    else veil('برای شروع اتاق بسازید یا از فهرست وارد شوید.', '');
     paintUi();
   }
   const onl = $('bqOnl'), sync = () => { onl.hidden = solo(); $('bqRankK').textContent = solo() ? 'برخورد' : 'جایگاه'; };
@@ -7791,7 +8032,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), tank: $('tankView'), bq: $('bqView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), tank: $('tankView'), bq: $('bqView'), onl: $('onlView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -7807,7 +8048,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     current = n;
     for (const k in views) views[k].hidden = k !== n;
     if (window.FS) window.FS.exit();
-    $('fsBtn').hidden = n === 'menu' || n === 'settings';
+    $('fsBtn').hidden = n === 'menu' || n === 'settings' || n === 'onl';
     $('homeBtn').hidden = n === 'menu';
     $('setBtn').hidden = n === 'menu' || n === 'settings';
     if (n === 'mine') window.MINE.enter();
@@ -7825,6 +8066,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     if (n === 'chs') window.CHESSUI.enter();
     if (n === 'tank') window.TANK.enter();
     if (n === 'bq') window.BQ.enter();
+    if (n === 'onl') window.OLV.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -7872,10 +8114,48 @@ if (typeof module !== 'undefined') module.exports = CHESS;
   $('setBtn').addEventListener('click', () => { if (!busy) show('settings'); });
   $('setBack').addEventListener('click', () => { if (!busy) show(prev && prev !== 'settings' ? prev : 'menu'); });
   document.addEventListener('keydown', e => {
-    if (views.menu.hidden || busy || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (views.menu.hidden || busy || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '')) return;
     const k = { Digit1: 'sudoku', Digit2: 'mine', Digit3: 'snake', Digit4: 'bounce', Digit5: 'dino', Digit6: 'race', Digit7: 'wordle', Digit8: 'g2048', Digit9: 'mem', Numpad1: 'sudoku', Numpad2: 'mine', Numpad3: 'snake', Numpad4: 'bounce', Numpad5: 'dino', Numpad6: 'race', Numpad7: 'wordle', Numpad8: 'g2048', Numpad9: 'mem' }[e.code];
     if (k) choose(k);
   });
+  window.GAMES = { go: n => { if (!busy) show(n); } };
   show('menu');
+})();
+</script>
+<script id="olv">
+/* ---------- بازی آنلاین: نام نمایشی و فهرست همه‌ی اتاق‌های عمومی ---------- */
+window.OLV = (function () {
+  const $ = id => document.getElementById(id);
+  const MODE = { chk: 'checkers.mode', chs: 'chess.mode', mem: 'memory.mode', race: 'race.mode', bq: 'bq.mode' };
+  let lastRf = 0, rf = 0;
+  const nm = () => { $('olName').textContent = NET.name() || '—'; };
+  function open(game, then) {
+    if (MODE[game]) SET.set(MODE[game], 'online');
+    window.GAMES.go(game);
+    setTimeout(then, 30);
+  }
+  function refresh(force) {
+    const t = Date.now(); if (!force && t - lastRf < 8000) return; lastRf = t;
+    const my = ++rf, ul = $('olList'), em = $('olEmpty');
+    ul.textContent = ''; em.textContent = 'در حال جستجوی اتاق‌ها…';
+    NET.listRooms(rs => {
+      if (my !== rf) return;
+      if (rs === null) { em.textContent = 'اتصال به سرور برقرار نشد. اینترنت (یا VPN) را بررسی کنید و تازه‌سازی را بزنید.'; return; }
+      NET.renderRooms(ul, rs, r => open(r.g, () => NET.joinGame(r.g, r.c)), true);
+      em.textContent = rs.length ? '' : 'هنوز اتاقی ساخته نشده است. یک بازی انتخاب کنید و اتاق بسازید.';
+    });
+  }
+  function enter() { nm(); refresh(true); }
+  $('roomBtn').addEventListener('click', () => window.GAMES.go('onl'));
+  $('olRefresh').addEventListener('click', () => refresh(true));
+  $('olRename').addEventListener('click', () => NET.askName(null, true));
+  $('olMake').addEventListener('click', e => {
+    const b = e.target.closest('button[data-g]'); if (!b) return;
+    const g = b.dataset.g; open(g, () => NET.hostGame(g));
+  });
+  NET.onName(nm);
+  setInterval(() => { if (!$('onlView').hidden && !document.hidden) refresh(false); }, 15000);
+  if (!NET.hasName()) NET.askName(null, false);
+  return { enter, refresh };
 })();
 </script>
