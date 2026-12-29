@@ -670,6 +670,71 @@
   .ck,.hc{min-height:0}
   .hc .hp{position:absolute;inset:3%;width:auto;height:auto}
   .g48{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));grid-template-rows:repeat(var(--n,4),minmax(0,1fr))}
+
+  /* منوی یک‌صفحه‌ای: همه‌ی بازی‌ها بدون اسکرول، مثل دیوار آجری */
+  #menuView{gap:0.5rem}
+  #menuView .top h1{font-size:clamp(1.75rem,8vw,2.5rem);line-height:1.1}
+  #menuView .orn,#menuView .menu-note{display:none}
+  #menuView .menu{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:0.625rem 0.5rem;padding:0 0 0.5rem}
+  #menuView .menu .cart,#menuView .menu .cart.wide,#menuView .menu .cart.small{grid-column:auto;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0.25rem;padding:0.25rem;border-radius:0.5rem;min-width:0;min-height:0;height:100%;overflow:hidden;box-shadow:0 0.25rem 0 var(--ce),0 0.375rem 0 #000,inset 0 0.125rem 0 rgba(255,255,255,.28)}
+  #menuView .menu .cart.small{grid-column:span 2}
+  #menuView .menu .cart svg,#menuView .menu .cart.small svg{width:auto;height:auto;max-width:2.75rem;max-height:46%;aspect-ratio:1}
+  #menuView .menu .cart b{font-size:clamp(.8rem,3.6vw,1.1rem);line-height:1.15}
+  #menuView .menu .cart small{display:none}
+  #menuView .menu .cart span{text-align:center;min-width:0}
+  @media (min-width:600px){#menuView .menu{grid-template-columns:repeat(4,minmax(0,1fr))}#menuView .menu .cart.small{grid-column:span 3}#menuView .menu .cart b{font-size:1.1rem}}
+  @media (max-height:480px) and (orientation:landscape){#menuView .menu{grid-template-columns:repeat(6,minmax(0,1fr))}#menuView .menu .cart.small{grid-column:span 1}#menuView .menu .cart svg{max-height:40%}#menuView .menu .cart b{font-size:.8rem}}
+
+  .gfcanvas{image-rendering:auto;touch-action:none}
+  #gfFrame{touch-action:none}
+  .dgrid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0.5rem;padding:0.25rem;max-width:26rem;margin:0 auto;direction:ltr}
+  .dcell{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:14%;border:0.1875rem solid #000;border-radius:0.375rem;background:var(--cellbg);cursor:pointer;box-shadow:inset 0 0.125rem 0 rgba(255,255,255,.08)}
+  .dcell:disabled{cursor:default}
+  .dcell:not(:disabled):hover{background:var(--panel2)}
+  .dcell svg{width:100%;height:100%;overflow:visible;fill:none;stroke-width:3.4;stroke-linecap:round}
+  .dcell .mx{stroke:#ff5a4d;stroke-dasharray:1;animation:dzdraw .25s ease-out both}
+  .dcell .mo{stroke:#38b6ff;stroke-dasharray:1;animation:dzdraw .25s ease-out both}
+  .dcell.last{box-shadow:0 0 0 0.1875rem var(--yellow)}
+  .dcell.win{background:var(--hintbg);box-shadow:0 0 0 0.1875rem var(--yellow)}
+  @keyframes dzdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.dcell .mx,.dcell .mo{animation:none}}
+  #menuView .menu .cart.small{grid-column:span 1}
+
+  /* منوی موزاییکی: کاشی‌هایی با اندازه و شکل متفاوت (دو تا L شکل) که همه‌ی صفحه را بدون جای خالی پر می‌کنند */
+  @media (min-height:481px){
+    #menuView .menu{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:0.5rem}
+    #menuView .menu .cart{--ic:clamp(1.5rem,4.8dvh,2.6rem);--fs:clamp(.8rem,1.95dvh,1.1rem);gap:0.25rem;padding:0.25rem}
+    #menuView .menu .cart b{white-space:nowrap}
+    #menuView .menu .cart svg,#menuView .menu .cart.small svg{width:var(--ic);height:var(--ic);max-width:none;max-height:none;aspect-ratio:auto}
+    #menuView .menu .cart b{font-size:var(--fs);line-height:1.2}
+    #menuView .menu .cart[data-game=race]{grid-area:1/1/2/2}
+    #menuView .menu .cart[data-game=snake]{grid-area:1/2/2/3}
+    #menuView .menu .cart[data-game=sudoku]{grid-area:1/3/2/5}
+    #menuView .menu .cart[data-game=chs]{grid-area:2/1/4/3}
+    #menuView .menu .cart[data-game=dino]{grid-area:2/3/3/4}
+    #menuView .menu .cart[data-game=pac]{grid-area:2/4/4/5}
+    #menuView .menu .cart[data-game=dooz]{grid-area:3/2/4/3}
+    #menuView .menu .cart[data-game=mine]{grid-area:3/3/4/4}
+    #menuView .menu .cart[data-game=wordle]{grid-area:4/1/5/2}
+    #menuView .menu .cart[data-game=g2048]{grid-area:4/2/5/3}
+    #menuView .menu .cart[data-game=tet]{grid-area:4/3/6/5}
+    #menuView .menu .cart[data-game=mem]{grid-area:5/1/6/2}
+    #menuView .menu .cart[data-game=brk]{grid-area:5/2/6/3}
+    #menuView .menu .cart[data-game=chk]{grid-area:5/4/6/5}
+    #menuView .menu .cart[data-game=tank]{grid-area:6/1/7/2}
+    #menuView .menu .cart[data-game=bounce]{grid-area:6/2/7/3}
+    #menuView .menu .cart[data-game=bq]{grid-area:6/3/7/4}
+    #menuView .menu .cart[data-game=golf]{grid-area:6/4/7/5}
+    #menuView .menu .cart:is([data-game=pac]){--ic:clamp(2.4rem,8dvh,4rem);--fs:clamp(1.05rem,3.1dvh,1.6rem)}
+    #menuView .menu .cart[data-game=sudoku]{flex-direction:row;gap:0.75rem;--ic:clamp(2.2rem,6.5dvh,3.5rem);--fs:clamp(1.1rem,3dvh,1.6rem)}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet]){--ic:clamp(2rem,6dvh,3.25rem);--fs:clamp(1rem,2.7dvh,1.4rem);justify-content:flex-start}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet]){position:relative;isolation:isolate;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;padding:0.5rem 0.25rem 0;filter:drop-shadow(0 0.25rem 0 var(--ce)) drop-shadow(0 0.125rem 0 #000)}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet])::before,#menuView .menu .cart:is([data-game=chs],[data-game=tet])::after{content:"";position:absolute;inset:0;z-index:-1}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet])::before{background:#000;clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 50%,0 50%)}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet])::after{background:var(--c);clip-path:polygon(0.1875rem 0.1875rem,calc(100% - 0.1875rem) 0.1875rem,calc(100% - 0.1875rem) calc(100% - 0.1875rem),calc(50% + 0.1875rem) calc(100% - 0.1875rem),calc(50% + 0.1875rem) calc(50% - 0.1875rem),0.1875rem calc(50% - 0.1875rem))}
+    #menuView .menu .cart:is([data-game=dooz],[data-game=chk]){z-index:2}
+    #menuView .menu .cart:is([data-game=chs],[data-game=tet]):active{transform:translateY(0.25rem)}
+  }
 </style>
 
 <main class="app">
@@ -756,9 +821,13 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="9.5" y="1" width="3" height="4.7" fill="#ff4fa3"/><rect x="9.5" y="5.7" width="3" height="4.6" fill="#17c8b8"/><rect x="9.5" y="10.3" width="3" height="4.7" fill="#ffc20e"/><circle cx="4.5" cy="9" r="3" fill="#2d7dff"/><circle cx="3.6" cy="8" r=".9" fill="#fff" opacity=".7"/><path d="M1 14.5h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
         <span><b>بانس رنگی</b><small>تک‌نفره یا مسابقه‌ی آنلاین تا ۸ نفر، توپ هم‌رنگ مانع</small></span>
       </button>
-      <button class="cart small" id="cartSettings" data-game="settings" type="button" style="--c:#3a3a46;--ce:#1b1b22;--cc:#f4ead2">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-        <span><b>تنظیمات</b><small>تم، صدا، اندازه و قوانین بازی‌ها</small></span>
+      <button class="cart" id="cartDooz" data-game="dooz" type="button" style="--c:#d6432f;--ce:#6d1d12;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.5v13M10.5 1.5v13M1.5 5.5h13M1.5 10.5h13" stroke="currentColor" stroke-width="1.1" fill="none"/><path d="M2.4 2.4l2.2 2.2M4.6 2.4 2.4 4.6" stroke="#ffd23f" stroke-width="1.1"/><circle cx="8" cy="8" r="1.4" fill="none" stroke="#7fd8ff" stroke-width="1"/><path d="M11.4 11.4l2.2 2.2M13.6 11.4l-2.2 2.2" stroke="#ffd23f" stroke-width="1.1"/></svg>
+        <span><b>دوز</b><small>با کامپیوتر، دو نفره یا آنلاین</small></span>
+      </button>
+      <button class="cart" id="cartGolf" data-game="golf" type="button" style="--c:#1f9d55;--ce:#0b4a28;--cc:#ffffff">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 14.5V2" stroke="currentColor" stroke-width="1.2"/><path d="M5 2l7 2.5L5 7z" fill="#ffd23f"/><ellipse cx="8" cy="14.2" rx="5.5" ry="1.1" fill="#0b4a28"/><circle cx="11.5" cy="12.4" r="1.4" fill="#fff"/></svg>
+        <span><b>مینی‌گلف</b><small>با ضربه‌ی کم توپ را در سوراخ بیندازید</small></span>
       </button>
     </div>
   </section>
@@ -784,8 +853,106 @@
         <button class="btn small" type="button" data-g="chs">شطرنج</button>
         <button class="btn small" type="button" data-g="chk">چکرز</button>
         <button class="btn small" type="button" data-g="mem">حافظه</button>
+        <button class="btn small" type="button" data-g="xo">دوز</button>
+        <button class="btn small" type="button" data-g="golf">مینی‌گلف</button>
       </div>
     </div>
+  </section>
+
+  <section class="view" id="doozView" hidden>
+    <header class="top">
+      <h1>دوز</h1>
+      <div class="top-actions"><button class="btn small primary" id="dzNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="dooz.mode" style="--n:5" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="easy" data-note="بازی با کامپیوتر. حریف ساده و گاهی اشتباه می‌کند.">آسان</button>
+      <button type="button" data-v="medium" data-note="بازی با کامپیوتر. حریف حرکت برنده را می‌بیند و بیشتر وقت‌ها جلوی شما را می‌گیرد.">متوسط</button>
+      <button type="button" data-v="hard" data-note="بازی با کامپیوتر. در صفحه‌ی ۳ در ۳ حریف هیچ‌وقت نمی‌بازد.">سخت</button>
+      <button type="button" data-v="duo" data-note="دو نفره روی یک دستگاه. نوبتی X و O می‌گذارید.">دو نفره</button>
+      <button type="button" data-v="online" data-note="آنلاین با دوست. اتاق بسازید یا از فهرست اتاق‌ها وارد شوید. سازنده X است و اول شروع می‌کند.">آنلاین</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="dzOnl" hidden></div>
+    <div class="stats">
+      <div class="stat"><span class="k" id="dzTurnK">نوبت</span><span class="v" id="dzTurn">—</span></div>
+      <div class="stat"><span class="k" id="dzAK">شما</span><span class="v" id="dzA">0</span></div>
+      <div class="stat"><span class="k">مساوی</span><span class="v" id="dzD">0</span></div>
+      <div class="stat"><span class="k" id="dzBK">کامپیوتر</span><span class="v" id="dzB">0</span></div>
+    </div>
+    <div class="board-wrap dz-wrap" id="dzFrame">
+      <div class="dgrid" id="dzGrid"></div>
+      <div class="veil" id="dzVeil" hidden><p id="dzMsg"></p><button class="btn primary" id="dzBtn" type="button">دور بعد</button></div>
+    </div>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="srow">
+        <span class="slabel">اندازه‌ی صفحه (۴ در ۴ و ۵ در ۵ با چهار تا پشت‌سرهم)</span>
+        <div class="seg opt" data-set="dooz.size" style="--n:3">
+          <button type="button" data-v="3">۳×۳</button>
+          <button type="button" data-v="4">۴×۴</button>
+          <button type="button" data-v="5">۵×۵</button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="slabel">شروع‌کننده در بازی با کامپیوتر</span>
+        <div class="seg opt" data-set="dooz.first" style="--n:2">
+          <button type="button" data-v="me">شما</button>
+          <button type="button" data-v="opp">کامپیوتر</button>
+        </div>
+      </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="view" id="golfView" hidden>
+    <header class="top">
+      <h1>مینی‌گلف</h1>
+      <div class="top-actions"><button class="btn small primary" id="gfNew" type="button">بازی جدید</button></div>
+    </header>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z" fill="currentColor"/></svg><i></i></div>
+    <div class="seg opt mode" data-set="golf.mode" style="--n:3" role="group" aria-label="حالت بازی">
+      <button type="button" data-v="solo" data-note="تک‌نفره: توپ را با کمترین ضربه داخل سوراخ بیندازید. هر بار زمین‌ها تصادفی و تازه‌اند. بهترین نتیجه‌ی هر طول ذخیره می‌شود.">تک‌نفره</button>
+      <button type="button" data-v="local" data-note="۲ تا ۸ نفر روی یک دستگاه: هر حفره را بازیکن‌ها یکی‌یکی بازی می‌کنند. تعداد بازیکن‌ها را در تنظیمات همین بازی بگذارید.">چندنفره</button>
+      <button type="button" data-v="online" data-note="آنلاین ۲ تا ۸ نفره: همه روی زمین‌های یکسان و هم‌زمان بازی می‌کنند. کم‌ضربه‌ترین برنده است.">آنلاین</button>
+    </div>
+    <p class="mode-note" aria-live="polite"></p>
+    <div class="onl" id="gfOnl" hidden></div>
+    <div class="stats">
+      <div class="stat"><span class="k" id="gfHoleK">حفره</span><span class="v" id="gfHole">—</span></div>
+      <div class="stat"><span class="k">پار</span><span class="v" id="gfPar">—</span></div>
+      <div class="stat"><span class="k">ضربه</span><span class="v" id="gfStr">۰</span></div>
+      <div class="stat"><span class="k">جمع</span><span class="v" id="gfTot">۰</span></div>
+    </div>
+    <div class="tk-roster" id="gfRoster"></div>
+    <div class="board-wrap" id="gfFrame">
+      <canvas class="gcanvas bqcanvas gfcanvas" id="gfCanvas" width="400" height="600" aria-label="زمین مینی‌گلف"></canvas>
+      <div class="veil" id="gfVeil" hidden><p id="gfMsg" style="white-space:pre-line"></p><button class="btn primary" id="gfBtn" type="button">ادامه</button></div>
+    </div>
+    <p class="mode-note">انگشتتان را روی زمین بکشید و رها کنید؛ توپ خلاف جهت کشیدن می‌رود. هرچه بیشتر بکشید، محکم‌تر می‌زنید.</p>
+    <details class="rules gset">
+      <summary>تنظیمات این بازی</summary>
+      <div class="gset-body">
+      <div class="srow">
+        <span class="slabel">تعداد حفره‌ها</span>
+        <div class="seg opt" data-set="golf.holes" style="--n:3" role="group" aria-label="تعداد حفره‌ها">
+          <button type="button" data-v="3">۳</button>
+          <button type="button" data-v="6">۶</button>
+          <button type="button" data-v="9">۹</button>
+        </div>
+      </div>
+      <div class="srow" id="gfPlayersRow">
+        <span class="slabel">تعداد بازیکن‌ها در حالت چندنفره</span>
+        <div class="seg opt" data-set="golf.players" style="--n:7" role="group" aria-label="تعداد بازیکن‌ها">
+          <button type="button" data-v="2">۲</button><button type="button" data-v="3">۳</button><button type="button" data-v="4">۴</button><button type="button" data-v="5">۵</button><button type="button" data-v="6">۶</button><button type="button" data-v="7">۷</button><button type="button" data-v="8">۸</button>
+        </div>
+      </div>
+      <div class="stoggle"><span class="slabel">افکت‌های صدا</span><button class="sw" type="button" role="switch" data-bool="snd.fx" aria-checked="true" aria-label="افکت‌های صدا"></button></div>
+      <div class="stoggle"><span class="slabel">موسیقی پس‌زمینه</span><button class="sw" type="button" role="switch" data-bool="snd.music" aria-checked="true" aria-label="موسیقی پس‌زمینه"></button></div>
+      </div>
+      <div class="end"></div>
+    </details>
   </section>
 
   <section class="view" id="sudokuView" hidden>
@@ -2338,7 +2505,7 @@ const SET = (function () {
     'sudoku.mode': 'classic', 'mine.mode': 'classic', 'snake.mode': 'classic', 'bounce.mode': 'classic', 'dino.mode': 'classic',
     'race.mode': 'race', 'race.track': 'coast', 'race.laps': 3,
     'wordle.mode': 'daily',
-    'g2048.mode': 'classic', 'memory.mode': 'classic', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium', 'chess.mode': 'medium', 'chess.hints': true, 'chess.anim': true, 'chess.side': 'w', 'tank.wind': true, 'tank.hp': '100', 'bq.len': 'medium', 'bq.mode': 'solo',
+    'g2048.mode': 'classic', 'memory.mode': 'classic', 'golf.mode': 'solo', 'golf.holes': 9, 'golf.players': 2, 'dooz.mode': 'medium', 'dooz.size': 3, 'dooz.first': 'me', 'memory.size': 'medium', 'breakout.mode': 'classic', 'tetris.mode': 'classic', 'pacman.mode': 'classic', 'checkers.mode': 'medium', 'chess.mode': 'medium', 'chess.hints': true, 'chess.anim': true, 'chess.side': 'w', 'tank.wind': true, 'tank.hp': '100', 'bq.len': 'medium', 'bq.mode': 'solo',
     'g2048.anim': true, 'memory.peek': false, 'breakout.lives': 3, 'tetris.ghost': true, 'tetris.level': 1, 'pacman.speed': 'normal', 'pacman.dpad': true,
     'checkers.hints': true, 'checkers.anim': true, 'wordle.contrast': false, 'race.engine': true
   };
@@ -2352,7 +2519,7 @@ const SET = (function () {
     'dino.mode': ['classic', 'cactus', 'birds', 'night'],
     'race.mode': ['race', 'checkpoint', 'traffic', 'online'], 'race.track': ['coast', 'mountain', 'night'], 'race.laps': [2, 3, 5],
     'wordle.mode': ['daily', 'practice'],
-    'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'memory.size': ['small', 'medium', 'large'],
+    'g2048.mode': ['classic', 'big', 'mini'], 'memory.mode': ['classic', 'timed', 'duo', 'online'], 'golf.mode': ['solo', 'local', 'online'], 'golf.holes': [3, 6, 9], 'golf.players': [2, 3, 4, 5, 6, 7, 8], 'dooz.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'dooz.size': [3, 4, 5], 'dooz.first': ['me', 'opp'], 'memory.size': ['small', 'medium', 'large'],
     'breakout.mode': ['classic', 'fast', 'rise'], 'tetris.mode': ['classic', 'sprint', 'ultra'], 'pacman.mode': ['classic', 'hard', 'relax'], 'checkers.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.mode': ['easy', 'medium', 'hard', 'duo', 'online'], 'chess.side': ['w', 'b'], 'tank.hp': ['100', '150'], 'bq.len': ['short', 'medium', 'long'], 'bq.mode': ['solo', 'online'],
     'breakout.lives': [3, 5, 9], 'tetris.level': [1, 5, 10], 'pacman.speed': ['slow', 'normal', 'fast']
   };
@@ -4281,7 +4448,7 @@ const NET = (function () {
   /* هر پیام روی هر دو کارگزار فرستاده می‌شود؛ اگر یکی از کار افتاد، دیگری کافی است */
   const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   const LOBBY = 'kgr1/lobby/';
-  const GAMES = { chk: 'چکرز', chs: 'شطرنج', mem: 'حافظه', race: 'رعد', tank: 'تانک', bq: 'بانس رنگی' };
+  const GAMES = { chk: 'چکرز', chs: 'شطرنج', mem: 'حافظه', race: 'رعد', tank: 'تانک', bq: 'بانس رنگی', xo: 'دوز', golf: 'مینی‌گلف' };
   const NK = 'kgr-name';
   let cls = [], h = null, role = '', room = '', me = '', seq = 0, up = false, peerId = '', peers = {}, maxP = 1, locked = false, mySlot = 0, pingT = 0, joinT = 0, lastRx = 0, seen = {}, seenN = 0;
   let hostNm = '', gameId = '', adT = 0, memName = '', roster = [], meta = null, waitMig = 0;
@@ -5686,6 +5853,571 @@ if (typeof module !== 'undefined') module.exports = MEMORY;
   sync();
   // timer resumes on the next flip after a pause
   window.MEMUI = { enter() { sync(); if (!st) newGame(); }, _state: () => st };
+})();
+</script>
+<script id="doozgame">
+(function () {
+  const $ = id => document.getElementById(id);
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const mode = () => SET.get('dooz.mode'), online = () => mode() === 'online', aiMode = () => ['easy', 'medium', 'hard'].indexOf(mode()) >= 0;
+  const NST = { on: false, host: false, me: 1 };
+  const grid = $('dzGrid'), onl = $('dzOnl');
+  const XS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mx" d="M5 5L19 19M19 5L5 19" pathLength="1"/></svg>';
+  const OS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="mo" cx="12" cy="12" r="7.5" pathLength="1"/></svg>';
+  let n = 3, L = 3, b = [], turn = 1, over = true, starter = 1, sc = { x: 0, o: 0, d: 0 }, wins = [], winsAt = [], winCells = [], last = -1, aiT = 0, inited = false, veilFn = null, cells = [];
+  const lenFor = k => k === 3 ? 3 : 4;
+
+  function buildWins() {
+    wins = []; winsAt = []; for (let i = 0; i < n * n; i++) winsAt.push([]);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      [[1, 0], [0, 1], [1, 1], [1, -1]].forEach(d => {
+        const ex = x + d[0] * (L - 1), ey = y + d[1] * (L - 1);
+        if (ex < 0 || ex >= n || ey < 0 || ey >= n) return;
+        const w = []; for (let k = 0; k < L; k++) w.push((y + d[1] * k) * n + x + d[0] * k);
+        wins.push(w); w.forEach(i => winsAt[i].push(w));
+      });
+    }
+  }
+  function check() {
+    for (const w of wins) { const s = b[w[0]]; if (s && w.every(i => b[i] === s)) return { s, w }; }
+    return null;
+  }
+  const full = () => b.every(v => v !== 0);
+  function buildGrid() {
+    grid.style.setProperty('--n', n); grid.textContent = ''; cells = [];
+    for (let i = 0; i < n * n; i++) {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'dcell'; c.dataset.i = i; c.setAttribute('aria-label', 'خانه ' + fa(i + 1));
+      grid.appendChild(c); cells.push(c);
+    }
+  }
+  function paint() {
+    cells.forEach((c, i) => {
+      const v = b[i];
+      const html = v === 1 ? XS : v === -1 ? OS : '';
+      if (c._h !== html) { c.innerHTML = html; c._h = html; }
+      c.classList.toggle('win', winCells.indexOf(i) >= 0);
+      c.classList.toggle('last', i === last && !over);
+      c.disabled = !!v || !canPlay();
+    });
+  }
+  function canPlay() {
+    if (over || aiT) return false;
+    if (aiMode()) return turn === 1;
+    if (online()) return NST.on && turn === NST.me;
+    return true;
+  }
+  function veil(msg, label, fn) {
+    const v = $('dzVeil'); if (!msg) { v.hidden = true; veilFn = null; return; }
+    $('dzMsg').textContent = msg; const bt = $('dzBtn'); bt.hidden = !label; bt.textContent = label || ''; veilFn = fn || null; v.hidden = false;
+  }
+  function hud() {
+    const m = mode(), mine = online() ? NST.me : 1;
+    let tk = 'نوبت', tv = '—', ak = 'شما', bk = 'کامپیوتر';
+    if (aiMode()) tv = over ? '—' : (turn === 1 ? 'شما' : 'کامپیوتر');
+    else if (m === 'duo') { ak = 'X'; bk = 'O'; tv = over ? '—' : (turn === 1 ? 'X' : 'O'); }
+    else { bk = 'حریف'; tv = !NST.on || over ? '—' : (turn === NST.me ? 'شما' : 'حریف'); }
+    $('dzTurnK').textContent = tk; $('dzTurn').textContent = tv;
+    $('dzAK').textContent = ak; $('dzBK').textContent = bk;
+    const a = mine === 1 ? sc.x : sc.o, c = mine === 1 ? sc.o : sc.x;
+    $('dzA').textContent = fa(a); $('dzD').textContent = fa(sc.d); $('dzB').textContent = fa(c);
+  }
+  function begin(f) {
+    clearTimeout(aiT); aiT = 0;
+    n = SET.get('dooz.size') | 0 || 3; L = lenFor(n);
+    return startRound(f);
+  }
+  function startRound(f) {
+    if (grid.children.length !== n * n || +grid.style.getPropertyValue('--n') !== n) buildGrid();
+    buildWins();
+    b = new Array(n * n).fill(0); turn = f; starter = f; over = false; winCells = []; last = -1;
+    veil(''); paint(); hud();
+    if (aiMode() && turn === -1) schedAI();
+  }
+  function idleState(msg) {
+    clearTimeout(aiT); aiT = 0;
+    n = SET.get('dooz.size') | 0 || 3; L = lenFor(n); buildGrid(); buildWins();
+    b = new Array(n * n).fill(0); over = true; winCells = []; last = -1; paint(); hud(); veil(msg || '');
+  }
+  function newGame() {
+    sc = { x: 0, o: 0, d: 0 };
+    if (online()) {
+      if (!NST.on) return idleState('اتاق بسازید یا از فهرست وارد شوید.');
+      if (!NST.host) { NET.send({ t: 'req' }); return; }
+      const nn = SET.get('dooz.size') | 0 || 3;
+      NET.send({ t: 'new', n: nn, f: 1, z: 1 }); n = nn; L = lenFor(n); startRound(1); return;
+    }
+    const f = aiMode() && SET.get('dooz.first') === 'opp' ? -1 : 1;
+    begin(f);
+  }
+  function place(i, local) {
+    if (over || b[i]) return;
+    b[i] = turn; last = i; fx(turn === 1 ? 'click' : 'ok', turn === 1 ? 1 : 1.3);
+    if (local && online() && NST.on) NET.send({ t: 'mv', i });
+    const r = check();
+    if (r) return finish(r);
+    if (full()) return finish(null);
+    turn = -turn; paint(); hud();
+    if (aiMode() && turn === -1) schedAI();
+  }
+  function finish(r) {
+    over = true; clearTimeout(aiT); aiT = 0;
+    let msg;
+    if (r) {
+      winCells = r.w; if (r.s === 1) sc.x++; else sc.o++;
+      if (aiMode()) msg = r.s === 1 ? 'شما بردید!' : 'کامپیوتر برد.';
+      else if (mode() === 'duo') msg = (r.s === 1 ? 'X' : 'O') + ' برد!';
+      else msg = r.s === NST.me ? 'شما بردید!' : 'حریف برد.';
+      fx((aiMode() && r.s === -1) || (online() && r.s !== NST.me) ? 'bad' : 'win');
+    } else { sc.d++; msg = 'مساوی شد.'; fx('ding'); }
+    paint(); hud();
+    const again = () => nextRound();
+    if (online()) veil(NST.host ? msg : msg + ' منتظر سازنده‌ی اتاق…', NST.host ? 'دور بعد' : '', again);
+    else veil(msg, 'دور بعد', again);
+  }
+  function nextRound() {
+    const f = -starter;
+    if (online()) { if (!NST.on || !NST.host) return; NET.send({ t: 'new', n, f }); startRound(f); return; }
+    startRound(f);
+  }
+  /* ---------- هوش مصنوعی ---------- */
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const empties = () => { const e = []; b.forEach((v, i) => { if (!v) e.push(i); }); return e; };
+  function winMove(side) {
+    for (const i of empties()) { b[i] = side; const r = check(); b[i] = 0; if (r) return i; }
+    return -1;
+  }
+  function heuristic(me) {
+    let best = -1, bs = -1, ties = [];
+    for (const i of empties()) {
+      let s = 0;
+      winsAt[i].forEach(w => {
+        let o = 0, p = 0; w.forEach(j => { if (b[j] === me) o++; else if (b[j] === -me) p++; });
+        if (!p) s += Math.pow(10, o); else if (!o) s += 0.9 * Math.pow(10, p);
+      });
+      const cx = (i % n) - (n - 1) / 2, cy = Math.floor(i / n) - (n - 1) / 2;
+      s += 0.5 - 0.05 * (Math.abs(cx) + Math.abs(cy));
+      if (s > bs + 1e-9) { bs = s; ties = [i]; } else if (Math.abs(s - bs) <= 1e-9) ties.push(i);
+    }
+    return rnd(ties);
+  }
+  function smart() { let m = winMove(-1); if (m < 0) m = winMove(1); return m >= 0 ? m : heuristic(-1); }
+  function minimax(side, depth, al, be) {
+    const r = check(); if (r) return r.s === -1 ? 10 - depth : depth - 10;
+    const e = empties(); if (!e.length) return 0;
+    let best = side === -1 ? -99 : 99;
+    for (const i of e) {
+      b[i] = side; const v = minimax(-side, depth + 1, al, be); b[i] = 0;
+      if (side === -1) { if (v > best) best = v; al = Math.max(al, v); } else { if (v < best) best = v; be = Math.min(be, v); }
+      if (be <= al) break;
+    }
+    return best;
+  }
+  function aiPick() {
+    const e = empties(), lv = mode();
+    if (lv === 'easy') return Math.random() < 0.25 ? smart() : rnd(e);
+    if (lv === 'medium') { const m = winMove(-1); if (m >= 0) return m; const p = winMove(1); if (p >= 0 && Math.random() < 0.85) return p; return Math.random() < 0.5 ? heuristic(-1) : rnd(e); }
+    if (n === 3) {
+      let bs = -99, ties = [];
+      for (const i of e) { b[i] = -1; const v = minimax(1, 1, -99, 99); b[i] = 0; if (v > bs) { bs = v; ties = [i]; } else if (v === bs) ties.push(i); }
+      return rnd(ties);
+    }
+    return smart();
+  }
+  function schedAI() { paint(); aiT = setTimeout(() => { aiT = 0; if (over || turn !== -1) return; place(aiPick(), false); }, 420); }
+
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('.dcell'); if (!c || c.disabled) return;
+    const i = +c.dataset.i; if (!canPlay() || b[i]) return;
+    place(i, true);
+  });
+  $('dzBtn').addEventListener('click', () => { if (veilFn) veilFn(); });
+  $('dzNew').addEventListener('click', () => newGame());
+
+  NET.panel(onl, {
+    game: 'xo',
+    connected(role) {
+      NST.on = true; NST.host = role === 'host'; NST.me = NST.host ? 1 : -1;
+      if (NST.host) newGame(); else { sc = { x: 0, o: 0, d: 0 }; idleState('منتظر شروع بازی…'); }
+      return 'متصل شد · شما ' + (NST.me === 1 ? 'X هستید و اول بازی می‌کنید.' : 'O هستید.');
+    },
+    msg(m) {
+      if (!m) return;
+      if (m.t === 'new' && !NST.host) { if (m.z) sc = { x: 0, o: 0, d: 0 }; n = [3, 4, 5].indexOf(m.n) >= 0 ? m.n : 3; L = lenFor(n); startRound(m.f === -1 ? -1 : 1); }
+      else if (m.t === 'req' && NST.host) newGame();
+      else if (m.t === 'mv' && !over && turn !== NST.me && (m.i | 0) >= 0 && (m.i | 0) < n * n) place(m.i | 0, false);
+    },
+    closed(was) {
+      NST.on = false; if (!online()) return;
+      if (was && !over) { over = true; clearTimeout(aiT); paint(); hud(); veil('اتصال قطع شد.', 'تمام', () => newGame()); }
+      else newGame();
+    }
+  });
+  const sync = () => { onl.hidden = !online(); };
+  SET.on(k => {
+    if (k.indexOf('dooz.') !== 0) return;
+    if (k === 'dooz.mode' && NST.on && !online()) NET.close();
+    if (k === 'dooz.mode') sync();
+    if (online() && NST.on && !NST.host) return;
+    newGame();
+  });
+  sync();
+  window.DOOZ = { enter() { sync(); if (!inited) { inited = true; newGame(); } }, _state: () => ({ b: b.slice(), turn, over, n, L, sc, mode: mode() }), _place: i => place(i, true) };
+})();
+</script>
+<script id="golfgame">
+(function () {
+  const $ = id => document.getElementById(id);
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
+  const W = 200, H = 300, BR = 4.2, CR = 7, M = 10, VMAX = 300, DRAG = 70, MAXS = 8;
+  const PC = ['#ff4d4d', '#3da5ff', '#35d07f', '#ffd23f', '#b66dff', '#2de2c3', '#ff9a3d', '#ff6fb5'];
+  const cv = $('gfCanvas'), ctx = cv.getContext('2d'), view = $('golfView'), onl = $('gfOnl');
+  const S = 2; cv.width = W * S; cv.height = H * S;
+  const mode = () => SET.get('golf.mode'), nHoles = () => SET.get('golf.holes') | 0 || 9;
+  const online = () => mode() === 'online';
+
+  /* ---------- زمین‌های تصادفی ---------- */
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const R = (x, y, w, h) => ({ k: 'rect', x, y, w, h });
+  const FH = { wall: 26, water: 34, bump: 46, sand: 44, mill: 80, slide: 34 };
+  function genHole(seed) {
+    const r = rng(seed), rr = (a, b) => a + (b - a) * r(), pick = a => a[Math.floor(r() * a.length)];
+    const tee = [rr(45, 155), rr(262, 272)], cup = [rr(40, 160), rr(34, 44)];
+    const top = 66, bot = 236, Hc = bot - top, kinds = ['wall', 'wall', 'water', 'bump', 'bump', 'sand', 'mill', 'slide'];
+    const want = 4 + Math.floor(r() * 2), fe = []; let used = 0, mills = 0;
+    for (let tries = 0; tries < 30 && fe.length < want; tries++) {
+      const k = pick(kinds); if (k === 'mill' && mills >= 1) continue;
+      if (used + FH[k] > Hc - 8 * (fe.length + 1)) continue;
+      if (k === 'mill') mills++; fe.push(k); used += FH[k];
+    }
+    const gap = (Hc - used) / (fe.length + 1), o = []; let y = bot - gap, block = 0;
+    for (const k of fe) {
+      const y1 = y, y0 = y - FH[k], ym = (y0 + y1) / 2; y = y0 - gap;
+      if (k === 'wall') {
+        const gw = rr(32, 46), gx = rr(M + 6 + gw / 2, W - M - 6 - gw / 2), t = 10;
+        o.push(R(M, ym - t / 2, gx - gw / 2 - M, t), R(gx + gw / 2, ym - t / 2, W - M - gx - gw / 2, t)); block++;
+      } else if (k === 'water') {
+        const gw = rr(36, 50), gx = rr(M + 6 + gw / 2, W - M - 6 - gw / 2), hh = 26;
+        o.push({ k: 'water', x: M, y: ym - hh / 2, w: gx - gw / 2 - M, h: hh }, { k: 'water', x: gx + gw / 2, y: ym - hh / 2, w: W - M - gx - gw / 2, h: hh }); block++;
+      } else if (k === 'bump') {
+        const n = 2 + Math.floor(r() * 3);
+        for (let i = 0; i < n; i++) { const rad = rr(8, 12); o.push({ k: 'circ', x: M + 22 + (W - 2 * M - 44) * (i + 0.5) / n + rr(-10, 10), y: ym + rr(-9, 9), r: rad }); }
+        block += 0.6;
+      } else if (k === 'sand') {
+        const w = rr(100, 135), left = r() < 0.5; o.push({ k: 'sand', x: left ? M : W - M - w, y: y0 + 2, w, h: FH.sand - 4 }); block += 0.6;
+      } else if (k === 'mill') {
+        const len = rr(70, 90), cx = rr(80, 120); o.push({ k: 'mill', x: cx, y: ym, len, th: 6, w: (r() < 0.5 ? -1 : 1) * rr(1.8, 3.0), a0: rr(0, 6.28) }); block += 1;
+      } else if (k === 'slide') {
+        const w = rr(52, 64); o.push({ k: 'slide', x: M + 4, y: ym - 6, w, h: 12, r: W - 2 * M - 8 - w, s: rr(1.3, 2.3), p: rr(0, 6.28) }); block += 1;
+      }
+    }
+    return { par: Math.max(2, Math.min(6, 2 + Math.round(block * 0.5))), tee, cup, o };
+  }
+  let order = [], hi = 0, P = 1, pl = 0, sc = [], strokes = 0, T = 0, ball = { x: 0, y: 0, vx: 0, vy: 0 }, rest = [0, 0], moving = false, over = true, sunk = 0, drag = null, inited = false, veilFn = null, raf = 0, lastT = 0, lastHit = 0, hole = genHole(1), seed = 1;
+  const NST = { on: false, host: false, slot: 0, started: false, names: {}, prog: {} };
+  const best = () => { try { return JSON.parse(localStorage.getItem('golf-best-v2') || '{}'); } catch (e) { return {}; } };
+  const saveBest = (k, v) => { try { const b = best(); if (!b[k] || v < b[k]) { b[k] = v; localStorage.setItem('golf-best-v2', JSON.stringify(b)); return true; } } catch (e) {} return false; };
+  const sum = a => (a || []).reduce((x, y) => x + (y || 0), 0);
+
+  const slideX = (o, t) => o.x + o.r * (0.5 + 0.5 * Math.sin(o.s * t + o.p));
+  const slideV = (o, t) => o.r * 0.5 * o.s * Math.cos(o.s * t + o.p);
+  const millA = (o, t) => (o.a0 || 0) + o.w * t;
+  const inRect = (o, x, y) => x >= o.x && x <= o.x + o.w && y >= o.y && y <= o.y + o.h;
+
+  function bounce(nx, ny, e, ovx, ovy, push) {
+    ball.x += nx * push; ball.y += ny * push;
+    const rvx = ball.vx - ovx, rvy = ball.vy - ovy, vn = rvx * nx + rvy * ny;
+    if (vn < 0) {
+      ball.vx = rvx - (1 + e) * vn * nx + ovx; ball.vy = rvy - (1 + e) * vn * ny + ovy;
+      const sp = Math.hypot(ball.vx, ball.vy);
+      if (sp > 25 && T - lastHit > 0.07) { lastHit = T; fx('bounce', 0.9 + Math.min(sp, 300) / 600); }
+    }
+  }
+  function hitRect(x, y, w, h, ovx) {
+    const cx = Math.max(x, Math.min(ball.x, x + w)), cy = Math.max(y, Math.min(ball.y, y + h));
+    let dx = ball.x - cx, dy = ball.y - cy, d = Math.hypot(dx, dy);
+    if (d >= BR) return;
+    if (d < 1e-6) { // center inside: push out by smallest axis
+      const l = ball.x - x, r = x + w - ball.x, t = ball.y - y, b = y + h - ball.y, m = Math.min(l, r, t, b);
+      if (m === l) { dx = -1; dy = 0; } else if (m === r) { dx = 1; dy = 0; } else if (m === t) { dx = 0; dy = -1; } else { dx = 0; dy = 1; }
+      bounce(dx, dy, 0.82, ovx, 0, m + BR); return;
+    }
+    bounce(dx / d, dy / d, 0.82, ovx, 0, BR - d);
+  }
+  function step(dt) {
+    T += dt;
+    // اصطکاک
+    let k = 1.15;
+    for (const o of hole.o) if (o.k === 'sand' && inRect(o, ball.x, ball.y)) k = 7;
+    const f = Math.exp(-k * dt); ball.vx *= f; ball.vy *= f;
+    ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    // دیوارهای کناری
+    if (ball.x < M + BR) { ball.x = M + BR; if (ball.vx < 0) { ball.vx = -ball.vx * 0.82; wallSnd(); } }
+    if (ball.x > W - M - BR) { ball.x = W - M - BR; if (ball.vx > 0) { ball.vx = -ball.vx * 0.82; wallSnd(); } }
+    if (ball.y < M + BR) { ball.y = M + BR; if (ball.vy < 0) { ball.vy = -ball.vy * 0.82; wallSnd(); } }
+    if (ball.y > H - M - BR) { ball.y = H - M - BR; if (ball.vy > 0) { ball.vy = -ball.vy * 0.82; wallSnd(); } }
+    for (const o of hole.o) {
+      if (o.k === 'rect') hitRect(o.x, o.y, o.w, o.h, 0);
+      else if (o.k === 'slide') hitRect(slideX(o, T), o.y, o.w, o.h, slideV(o, T));
+      else if (o.k === 'circ') {
+        const dx = ball.x - o.x, dy = ball.y - o.y, d = Math.hypot(dx, dy);
+        if (d < BR + o.r && d > 1e-6) {
+          bounce(dx / d, dy / d, 1.0, 0, 0, BR + o.r - d);
+          const sp = Math.hypot(ball.vx, ball.vy); if (sp < 70) { ball.vx *= 70 / sp; ball.vy *= 70 / sp; }
+        }
+      } else if (o.k === 'mill') {
+        const a = millA(o, T), hx = Math.cos(a) * o.len / 2, hy = Math.sin(a) * o.len / 2;
+        const ax = o.x - hx, ay = o.y - hy, bx = o.x + hx, by = o.y + hy;
+        const abx = bx - ax, aby = by - ay, t = Math.max(0, Math.min(1, ((ball.x - ax) * abx + (ball.y - ay) * aby) / (abx * abx + aby * aby)));
+        const px = ax + abx * t, py = ay + aby * t, dx = ball.x - px, dy = ball.y - py, d = Math.hypot(dx, dy);
+        if (d < BR + o.th / 2 && d > 1e-6) bounce(dx / d, dy / d, 0.85, -o.w * (py - o.y), o.w * (px - o.x), BR + o.th / 2 - d);
+      }
+    }
+    for (const o of hole.o) if (o.k === 'water' && inRect(o, ball.x, ball.y)) return 'water';
+    const sp = Math.hypot(ball.vx, ball.vy);
+    const dx = hole.cup[0] - ball.x, dy = hole.cup[1] - ball.y, d = Math.hypot(dx, dy);
+    if (d < CR && sp < 190) return 'cup';
+    if (d < CR * 1.7 && sp < 150 && d > 0.5) { ball.vx += dx / d * 260 * dt; ball.vy += dy / d * 260 * dt; }
+    if (sp < 5) { ball.vx = 0; ball.vy = 0; return 'rest'; }
+    return '';
+  }
+  const wallSnd = () => { const sp = Math.hypot(ball.vx, ball.vy); if (sp > 25 && T - lastHit > 0.07) { lastHit = T; fx('bounce', 0.8 + Math.min(sp, 300) / 600); } };
+
+  function load(i) {
+    hi = i; hole = genHole(seed * 131 + order[i] * 7919 + 17); ball = { x: hole.tee[0], y: hole.tee[1], vx: 0, vy: 0 }; rest = [ball.x, ball.y];
+    strokes = 0; T = 0; moving = false; sunk = 0; over = false; drag = null; veil(''); hud();
+  }
+  const names = () => { const n = []; for (let i = 0; i < P; i++) n.push('بازیکن ' + fa(i + 1)); return n; };
+  function roster() {
+    const el = $('gfRoster'); let list = [];
+    if (online() && NST.on && NST.started) {
+      Object.keys(NST.names).forEach(k => { const sl = +k, pr = NST.prog[sl] || []; list.push({ name: NST.names[k], c: PC[sl % 8], tot: sum(pr) + (sl === NST.slot && !over ? strokes : 0), done: pr.length, me: sl === NST.slot }); });
+    } else if (mode() === 'local') {
+      for (let i = 0; i < P; i++) list.push({ name: 'بازیکن ' + fa(i + 1), c: PC[i], tot: sum(sc[i]) + (i === pl && !over ? strokes : 0), done: (sc[i] || []).length, cur: i === pl && !over });
+    } else if (online() && NST.on) {
+      Object.keys(NST.names).forEach(k => list.push({ name: NST.names[k], c: PC[(+k) % 8], tot: 0, done: 0, me: +k === NST.slot }));
+    }
+    el.innerHTML = list.map(p => '<span class="tk-chip' + (p.cur ? ' cur' : '') + (p.me ? ' me' : '') + '" style="--c:' + p.c + '"><i></i>' + p.name.replace(/[<>&]/g, '') + (p.me ? ' (شما)' : '') + ' <b dir="ltr">' + fa(p.tot) + '</b></span>').join('');
+  }
+  function hud() {
+    const N = order.length;
+    $('gfHoleK').textContent = 'حفره';
+    $('gfHole').textContent = N ? fa(hi + 1) + '/' + fa(N) : '—';
+    $('gfPar').textContent = fa(hole.par);
+    $('gfStr').textContent = fa(strokes);
+    $('gfTot').textContent = fa(sum(sc[mode() === 'local' ? pl : 0]) + (over ? 0 : strokes));
+    roster();
+  }
+  function veil(msg, label, fn) {
+    const v = $('gfVeil'); if (!msg) { v.hidden = true; veilFn = null; return; }
+    $('gfMsg').textContent = msg; const b = $('gfBtn'); b.hidden = !label; b.textContent = label || ''; veilFn = fn || null; v.hidden = false;
+  }
+  function label(s, par) {
+    if (s === 1) return 'یک ضربه‌ای! عالی';
+    const d = s - par;
+    if (d <= -2) return 'فوق‌العاده: ' + fa(-d) + ' ضربه زیر پار';
+    if (d === -1) return 'خیلی خوب: یک ضربه زیر پار';
+    if (d === 0) return 'پار';
+    if (d === 1) return 'یک ضربه بالای پار';
+    return fa(d) + ' ضربه بالای پار';
+  }
+  const rankText = (rows) => {
+    rows.sort((a, b) => a.t - b.t);
+    return rows.map((r, i) => fa(i + 1) + '. ' + r.n + ' — ' + fa(r.t) + ' ضربه').join('\n');
+  };
+  function holeDone(holed) {
+    moving = false; over = true;
+    const s = holed ? strokes : MAXS, par = hole.par;
+    const msg = (holed ? '' : 'حداکثر ضربه · ') + label(s, par) + ' (' + fa(s) + ' ضربه)';
+    const lastHole = hi >= order.length - 1;
+    if (online()) {
+      (NST.prog[NST.slot] = NST.prog[NST.slot] || [])[hi] = s; hud();
+      NET.send({ t: 'r', i: hi, s }); if (NST.host) NET.send({ t: 'R', sl: 0, i: hi, s });
+      if (!lastHole) return veil(msg, 'حفره بعد', () => load(hi + 1));
+      return onlineCheckEnd(msg);
+    }
+    (sc[pl] = sc[pl] || [])[hi] = s; hud();
+    if (mode() === 'local') {
+      const nm = 'بازیکن ' + fa(pl + 1) + ': ' + msg;
+      if (pl < P - 1) return veil(nm, 'نوبت بازیکن ' + fa(pl + 2), () => { pl++; load(hi); });
+      if (!lastHole) return veil(nm, 'حفره بعد', () => { pl = 0; load(hi + 1); });
+      return finish(nm);
+    }
+    if (!lastHole) return veil(msg, 'حفره بعد', () => load(hi + 1));
+    finish(msg);
+  }
+  function finish(msg) {
+    const par = order.length ? order.reduce((a, i, k) => a + 0, 0) : 0;
+    let t;
+    if (mode() === 'solo') {
+      const tot = sum(sc[0]), key = 'h' + order.length, isBest = saveBest(key, tot), b = best()[key];
+      t = msg + '\nجمع: ' + fa(tot) + ' ضربه\n' + (isBest ? 'رکورد تازه!' : 'بهترین: ' + fa(b));
+    } else {
+      const rows = names().map((n, i) => ({ n, t: sum(sc[i]) })); const top = Math.min.apply(null, rows.map(r => r.t));
+      const winners = rows.filter(r => r.t === top).map(r => r.n);
+      t = rankText(rows.slice()) + '\n' + (winners.length > 1 ? 'مساوی: ' + winners.join(' و ') : winners[0] + ' برنده شد!');
+    }
+    fx('win'); veil(t, 'بازی دوباره', () => newGame());
+  }
+  function newGame() {
+    order = []; const n = nHoles(); for (let i = 0; i < n; i++) order.push(i);
+    if (online()) return onlineIdle();
+    seed = 1 + Math.floor(Math.random() * 1e9);
+    P = mode() === 'local' ? Math.max(2, Math.min(8, SET.get('golf.players') | 0 || 2)) : 1; pl = 0; sc = []; for (let i = 0; i < P; i++) sc.push([]);
+    load(0);
+  }
+  /* ---------- آنلاین ---------- */
+  function onlineIdle() {
+    order = []; over = true; moving = false; sc = [[]]; hole = genHole(1); ball = { x: -50, y: -50, vx: 0, vy: 0 }; strokes = 0; NST.started = false; NST.prog = {};
+    if (!NST.on) { veil('اتاق بسازید یا از فهرست اتاق‌ها وارد شوید.'); hud(); return; }
+    hud();
+    if (NST.host) {
+      const cnt = Object.keys(NST.names).length;
+      veil('بازیکن‌ها: ' + fa(cnt) + ' از ۸\nمنتظر ورود دوستان بمانید و بعد شروع کنید.', cnt > 1 ? 'شروع بازی' : '', startOnline);
+    } else veil('منتظر شروع بازی توسط سازنده‌ی اتاق…');
+  }
+  function startOnline() {
+    if (!NST.on || !NST.host || Object.keys(NST.names).length < 2) return;
+    const sd = 1 + Math.floor(Math.random() * 1e9), n = nHoles();
+    NET.lock(true); NET.send({ t: 's', seed: sd, n, names: NST.names }); beginOnline(sd, n);
+  }
+  function beginOnline(sd, n) {
+    seed = sd; order = []; for (let i = 0; i < n; i++) order.push(i); P = 1; pl = 0; sc = [[]]; NST.started = true; NST.prog = {}; load(0);
+  }
+  function onlineCheckEnd(msg) {
+    const ids = Object.keys(NST.names), all = ids.every(k => (NST.prog[k] || []).filter(x => x != null).length >= order.length);
+    if (!all) { const have = (NST.prog[NST.slot] || []).length >= order.length; if (have) return veil(msg + '\nمنتظر پایان بازی بقیه…'); return; }
+    const rows = ids.map(k => ({ n: NST.names[k] + (+k === NST.slot ? ' (شما)' : ''), t: sum(NST.prog[k]) }));
+    const top = Math.min.apply(null, rows.map(r => r.t)), win = rows.filter(r => r.t === top).map(r => r.n);
+    fx('win');
+    const t = rankText(rows.slice()) + '\n' + (win.length > 1 ? 'مساوی: ' + win.join(' و ') : win[0] + ' برنده شد!');
+    veil(t, NST.host ? 'دور تازه' : '', () => { NET.lock(false); NET.send({ t: 'n' }); onlineIdle(); });
+  }
+  NET.panel(onl, {
+    game: 'golf', max: 7,
+    connected(role, sl) {
+      NST.on = true; NST.host = role === 'host'; NST.slot = NST.host ? 0 : sl; NST.started = false;
+      NST.names = {}; NST.names[NST.slot] = NET.name() || 'بازیکن';
+      onlineIdle(); return NST.host ? 'متصل شد. وقتی همه آمدند «شروع بازی» را بزنید.' : 'متصل شدید. منتظر شروع سازنده باشید.';
+    },
+    peerJoin(sl, nm) { NST.names[sl] = nm || ('بازیکن ' + fa(sl + 1)); if (!NST.started) onlineIdle(); else hud(); return 'بازیکن ' + (nm || fa(sl + 1)) + ' وارد شد.'; },
+    peerLeft(sl) { delete NST.names[sl]; delete NST.prog[sl]; if (NST.started) { hud(); if (over && hi >= order.length - 1 && (NST.prog[NST.slot] || []).length >= order.length) onlineCheckEnd(''); } else onlineIdle(); return 'یک بازیکن رفت.'; },
+    msg(m, sl) {
+      if (!m) return;
+      if (m.t === 's' && !NST.host) { NST.names = m.names || NST.names; beginOnline(m.seed | 0, [3, 6, 9].indexOf(m.n) >= 0 ? m.n : 9); }
+      else if (m.t === 'r' && NST.host && sl != null) { (NST.prog[sl] = NST.prog[sl] || [])[m.i | 0] = m.s | 0; NET.send({ t: 'R', sl, i: m.i | 0, s: m.s | 0 }); hud(); if (over) onlineCheckEnd(''); }
+      else if (m.t === 'R' && !NST.host) { if ((m.sl | 0) !== NST.slot) { (NST.prog[m.sl | 0] = NST.prog[m.sl | 0] || [])[m.i | 0] = m.s | 0; hud(); if (over && hi >= order.length - 1 && (NST.prog[NST.slot] || []).length >= order.length) onlineCheckEnd(''); } }
+      else if (m.t === 'n' && !NST.host) onlineIdle();
+    },
+    closed() { NST.on = false; NST.started = false; if (online()) { over = true; moving = false; onlineIdle(); } }
+  });
+  const sync = () => { onl.hidden = !online(); $('gfPlayersRow').hidden = mode() !== 'local'; };
+  function shoot(ang, pw) {
+    if (moving || over || veilFn) return;
+    rest = [ball.x, ball.y]; strokes++;
+    const v = Math.max(0.08, Math.min(1, pw)) * VMAX; ball.vx = Math.cos(ang) * v; ball.vy = Math.sin(ang) * v; moving = true; fx('click', 0.7); hud();
+  }
+  function settle(res) {
+    if (res === 'water') {
+      fx('fall'); strokes++; ball.x = rest[0]; ball.y = rest[1]; ball.vx = ball.vy = 0; moving = false; hud();
+      if (strokes >= MAXS) holeDone(false);
+    } else if (res === 'cup') {
+      ball.x = hole.cup[0]; ball.y = hole.cup[1]; ball.vx = ball.vy = 0; sunk = 1; moving = false; fx('coin'); holeDone(true);
+    } else if (res === 'rest') {
+      moving = false; hud(); if (strokes >= MAXS) holeDone(false);
+    }
+  }
+  function advance(dt) {
+    let left = dt;
+    while (left > 1e-9) {
+      const h = Math.min(left, 1 / 240); left -= h;
+      if (!moving) { T += h; continue; }
+      const r = step(h);
+      if (r) settle(r);
+    }
+  }
+  /* ---------- نقاشی ---------- */
+  function draw() {
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.fillStyle = '#2c8a45'; ctx.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 20) { ctx.fillStyle = (y / 20) % 2 ? '#2f9449' : '#2a8541'; ctx.fillRect(0, y, W, 20); }
+    // قاب
+    ctx.fillStyle = '#7a4a22'; ctx.fillRect(0, 0, W, M); ctx.fillRect(0, H - M, W, M); ctx.fillRect(0, 0, M, H); ctx.fillRect(W - M, 0, M, H);
+    ctx.strokeStyle = '#4a2a10'; ctx.lineWidth = 1.5; ctx.strokeRect(M, M, W - 2 * M, H - 2 * M);
+    for (const o of hole.o) {
+      if (o.k === 'sand') { ctx.fillStyle = '#e2c887'; ctx.fillRect(o.x, o.y, o.w, o.h); ctx.fillStyle = 'rgba(160,120,50,.35)'; for (let i = 0; i < o.w * o.h / 90; i++) { ctx.fillRect(o.x + ((i * 37) % o.w), o.y + ((i * 53) % o.h), 1.2, 1.2); } }
+      else if (o.k === 'water') { ctx.fillStyle = '#2b7fe0'; ctx.fillRect(o.x, o.y, o.w, o.h); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1; for (let y = o.y + 6; y < o.y + o.h; y += 9) { ctx.beginPath(); for (let x = o.x; x <= o.x + o.w; x += 4) ctx.lineTo(x, y + Math.sin(x * 0.4 + T * 3) * 1.5); ctx.stroke(); } }
+    }
+    // سوراخ و پرچم
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(hole.cup[0], hole.cup[1], CR, 0, 7); ctx.fill();
+    for (const o of hole.o) {
+      if (o.k === 'rect') { ctx.fillStyle = '#9a6330'; ctx.fillRect(o.x, o.y, o.w, o.h); ctx.fillStyle = '#c28a50'; ctx.fillRect(o.x, o.y, o.w, 2); ctx.strokeStyle = '#4a2a10'; ctx.lineWidth = 1; ctx.strokeRect(o.x, o.y, o.w, o.h); }
+      else if (o.k === 'slide') { const x = slideX(o, T); ctx.fillStyle = '#d9533f'; ctx.fillRect(x, o.y, o.w, o.h); ctx.fillStyle = '#f08a78'; ctx.fillRect(x, o.y, o.w, 2); ctx.strokeStyle = '#6d1d12'; ctx.lineWidth = 1; ctx.strokeRect(x, o.y, o.w, o.h); }
+      else if (o.k === 'circ') { ctx.fillStyle = '#e8483a'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 7); ctx.fill(); ctx.fillStyle = '#ff8a7a'; ctx.beginPath(); ctx.arc(o.x - o.r * .25, o.y - o.r * .25, o.r * .45, 0, 7); ctx.fill(); ctx.strokeStyle = '#6d1d12'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 7); ctx.stroke(); }
+      else if (o.k === 'mill') {
+        const a = millA(o, T);
+        ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(a); ctx.fillStyle = '#f2f2f2'; ctx.fillRect(-o.len / 2, -o.th / 2, o.len, o.th); ctx.strokeStyle = '#555'; ctx.lineWidth = 1; ctx.strokeRect(-o.len / 2, -o.th / 2, o.len, o.th); ctx.restore();
+        ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(o.x, o.y, 5, 0, 7); ctx.fill(); ctx.strokeStyle = '#333'; ctx.stroke();
+      }
+    }
+    // پرچم
+    const cx = hole.cup[0], cy = hole.cup[1];
+    if (!sunk) { ctx.strokeStyle = '#eee'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 26); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(cx, cy - 26); ctx.lineTo(cx + 13, cy - 21); ctx.lineTo(cx, cy - 16); ctx.fill(); }
+    // نشانه‌ی شروع
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(hole.tee[0], hole.tee[1], 6.5, 0, 7); ctx.fill();
+    // خط نشانه‌گیری
+    if (drag && !moving && !over && !veilFn) {
+      const dx = drag.sx - drag.x, dy = drag.sy - drag.y, d = Math.hypot(dx, dy), pw = Math.min(1, d / DRAG);
+      if (d > 4) {
+        const ux = dx / d, uy = dy / d, len = 14 + pw * 70;
+        ctx.fillStyle = 'rgba(255,255,255,.9)';
+        for (let t = 8; t < len; t += 7) { ctx.beginPath(); ctx.arc(ball.x + ux * t, ball.y + uy * t, 1.5, 0, 7); ctx.fill(); }
+        ctx.fillStyle = pw > .85 ? '#ff5a4d' : pw > .5 ? '#ffd23f' : '#7dff8a'; ctx.fillRect(M + 2, H - M - 8, (W - 2 * M - 4) * pw, 5); ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(M + 2, H - M - 8, W - 2 * M - 4, 5);
+      }
+    }
+    // توپ
+    if (!sunk) {
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(ball.x + 1.2, ball.y + 1.8, BR, BR * .8, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = mode() === 'local' ? PC[pl] : '#fff'; ctx.beginPath(); ctx.arc(ball.x, ball.y, BR, 0, 7); ctx.fill(); ctx.strokeStyle = '#666'; ctx.lineWidth = .8; ctx.stroke();
+    }
+  }
+  function loop(ts) {
+    raf = 0; if (view.hidden) return;
+    const dt = Math.min(0.05, (ts - (lastT || ts)) / 1000); lastT = ts;
+    advance(dt); draw(); raf = requestAnimationFrame(loop);
+  }
+  function startLoop() { if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); } }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  cv.addEventListener('pointerdown', e => {
+    if (moving || over || veilFn) return; e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    const p = pos(e); drag = { sx: p.x, sy: p.y, x: p.x, y: p.y };
+  });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const p = pos(e); drag.x = p.x; drag.y = p.y; });
+  cv.addEventListener('pointerup', () => {
+    if (!drag) return; const dx = drag.sx - drag.x, dy = drag.sy - drag.y, d = Math.hypot(dx, dy); drag = null;
+    if (d < 6) return; shoot(Math.atan2(dy, dx), Math.min(1, d / DRAG));
+  });
+  cv.addEventListener('pointercancel', () => { drag = null; });
+  $('gfBtn').addEventListener('click', () => { if (veilFn) { const f = veilFn; f(); } });
+  $('gfNew').addEventListener('click', () => { if (online()) { if (NST.on && NST.host) { NET.lock(false); NET.send({ t: 'n' }); onlineIdle(); } return; } newGame(); });
+  SET.on(k => {
+    if (k.indexOf('golf.') !== 0) return;
+    if (k === 'golf.mode' && NST.on && !online()) NET.close();
+    sync(); if (online() && NST.on && !NST.host) return; newGame();
+  });
+  sync();
+  window.GOLF = {
+    enter() { sync(); if (!inited) { inited = true; newGame(); } startLoop(); },
+    _dbg: {
+      state: () => ({ ball: { x: ball.x, y: ball.y }, strokes, over, moving, hi, pl, par: hole.par, veil: !!veilFn, sc, n: order.length, T }),
+      shoot, advance, newGame, genHole, press: () => { if (veilFn) veilFn(); }, cup: () => hole.cup, hole: () => hole,
+      loadSeed: sd => { seed = 1; hole = genHole(sd); order = [0]; P = 1; pl = 0; sc = [[]]; ball = { x: hole.tee[0], y: hole.tee[1], vx: 0, vy: 0 }; rest = [ball.x, ball.y]; strokes = 0; T = 0; moving = false; sunk = 0; over = false; veil(''); },
+      trial: (ang, pw) => { const sb = { x: ball.x, y: ball.y }, sT = T, ss = strokes, sr = rest.slice(); shoot(ang, pw); let k = 0; while (moving && k++ < 3000) advance(0.01); const out = { x: ball.x, y: ball.y, over, sunk }; const wasOver = over; ball = { x: sb.x, y: sb.y, vx: 0, vy: 0 }; T = sT; strokes = ss; rest = sr; if (wasOver) { over = false; sunk = 0; veil(''); } moving = false; return out; },
+      moveTo: (x, y) => { ball.x = x; ball.y = y; ball.vx = ball.vy = 0; rest = [x, y]; }
+    }
+  };
 })();
 </script>
 
@@ -7898,7 +8630,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 <script id="bfit">
 /* ---------- اندازه‌ی صفحه‌ی بازی‌های خانه‌ای: همیشه کامل داخل صفحه ---------- */
 (function () {
-  const IDS = ['sudokuView', 'mineView', 'chkView', 'chsView', 'g2048View', 'memView', 'tankView', 'bqView'];
+  const IDS = ['sudokuView', 'mineView', 'chkView', 'chsView', 'g2048View', 'memView', 'tankView', 'bqView', 'doozView', 'golfView'];
   const MIN = 272;          /* کوچک‌ترین اندازه‌ی صفحه‌ی بازی؛ کمتر از این صفحه اسکرول می‌شود */
   let raf = 0, memo = '';
   const vh = () => Math.min(window.innerHeight || 1e9, document.documentElement.clientHeight || 1e9);
@@ -8032,7 +8764,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 /* ---------- منوی بازی‌ها: انتخاب یک مورد، افتادن دکمه‌های دیگر ---------- */
 (function () {
   const $ = id => document.getElementById(id);
-  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), tank: $('tankView'), bq: $('bqView'), onl: $('onlView'), settings: $('settingsView') };
+  const views = { menu: $('menuView'), sudoku: $('sudokuView'), mine: $('mineView'), snake: $('snakeView'), bounce: $('bounceView'), dino: $('dinoView'), race: $('raceView'), wordle: $('wordleView'), g2048: $('g2048View'), mem: $('memView'), brk: $('brkView'), tet: $('tetView'), pac: $('pacView'), chk: $('chkView'), chs: $('chsView'), tank: $('tankView'), bq: $('bqView'), dooz: $('doozView'), golf: $('golfView'), onl: $('onlView'), settings: $('settingsView') };
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const fx = (n, p) => { try { SND.fx(n, p); } catch (e) {} };
   let busy = false, current = 'menu', prev = 'menu';
@@ -8050,7 +8782,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     if (window.FS) window.FS.exit();
     $('fsBtn').hidden = n === 'menu' || n === 'settings' || n === 'onl';
     $('homeBtn').hidden = n === 'menu';
-    $('setBtn').hidden = n === 'menu' || n === 'settings';
+    $('setBtn').hidden = n === 'settings';
     if (n === 'mine') window.MINE.enter();
     if (n === 'snake') window.SNAKE.enter();
     if (n === 'bounce') window.BOUNCE.enter();
@@ -8066,6 +8798,8 @@ if (typeof module !== 'undefined') module.exports = CHESS;
     if (n === 'chs') window.CHESSUI.enter();
     if (n === 'tank') window.TANK.enter();
     if (n === 'bq') window.BQ.enter();
+    if (n === 'dooz') window.DOOZ.enter();
+    if (n === 'golf') window.GOLF.enter();
     if (n === 'onl') window.OLV.enter();
     if (n === 'menu') dropIn();
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -8102,7 +8836,7 @@ if (typeof module !== 'undefined') module.exports = CHESS;
         set('z-index', '40'); set('pointer-events', 'none'); set('animation-delay', (i * 110) + 'ms');
         set('--rot', (i % 2 ? 1 : -1) * (16 + i * 7) + 'deg');
         set('--dy', Math.min(1400, Math.max(window.innerHeight, 700) + 300) + 'px');
-        document.body.appendChild(gh);
+        $('menu').appendChild(gh);
         c.style.visibility = 'hidden';
       });
     }, 380);
@@ -8126,12 +8860,12 @@ if (typeof module !== 'undefined') module.exports = CHESS;
 /* ---------- بازی آنلاین: نام نمایشی و فهرست همه‌ی اتاق‌های عمومی ---------- */
 window.OLV = (function () {
   const $ = id => document.getElementById(id);
-  const MODE = { chk: 'checkers.mode', chs: 'chess.mode', mem: 'memory.mode', race: 'race.mode', bq: 'bq.mode' };
+  const MODE = { chk: 'checkers.mode', chs: 'chess.mode', mem: 'memory.mode', race: 'race.mode', bq: 'bq.mode', xo: 'dooz.mode', golf: 'golf.mode' };
   let lastRf = 0, rf = 0;
   const nm = () => { $('olName').textContent = NET.name() || '—'; };
   function open(game, then) {
     if (MODE[game]) SET.set(MODE[game], 'online');
-    window.GAMES.go(game);
+    window.GAMES.go(game === 'xo' ? 'dooz' : game);
     setTimeout(then, 30);
   }
   function refresh(force) {
@@ -8155,6 +8889,10 @@ window.OLV = (function () {
   });
   NET.onName(nm);
   setInterval(() => { if (!$('onlView').hidden && !document.hidden) refresh(false); }, 15000);
+  function fitMenu() { const v = $('menuView'); if (!v || v.hidden) { if (v) v.style.height = ''; return; } const top = v.getBoundingClientRect().top + (window.scrollY || 0); v.style.height = Math.max(160, window.innerHeight - top - 12) + 'px'; const over = document.documentElement.scrollHeight - window.innerHeight; if (over > 0) v.style.height = Math.max(160, v.offsetHeight - over) + 'px'; }
+  window.addEventListener('resize', fitMenu); window.addEventListener('orientationchange', () => setTimeout(fitMenu, 200));
+  try { new MutationObserver(fitMenu).observe($('menuView'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
+  setTimeout(fitMenu, 0); setTimeout(fitMenu, 600);
   if (!NET.hasName()) NET.askName(null, false);
   return { enter, refresh };
 })();
