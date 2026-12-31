@@ -337,7 +337,7 @@ app.addEventListener('change',async e=>{
     const val=v=>{const t=String(v||'').trim().toUpperCase();if(/[$%]/.test(t))return NaN;const m=/M$/.test(t)?1e6:/K$/.test(t)?1e3:1;return Math.round(num(t.replace(/[KM+↑↓]/g,''))*m)};
     found=(Array.isArray(res)?res:[]).map(x=>({a:String(x.name||'').trim(),n:val(x.price),c:val(x.change)||0,usd:/\$/.test(x.price)})).filter(x=>x.a&&!x.usd&&x.n>0&&isFinite(x.n));
     out.innerHTML=found.length?'<p>عددها را با عکس مقایسه کنید و اگر لازم بود اصلاح کنید:</p>'+found.map((x,i)=>{const o=S.prices[x.a],far=o&&Math.abs(x.n/o-1)>.2;return `<label>${esc(x.a)}${far?' ⚠️ با قیمت قبلی خیلی فرق دارد':''}<input data-i="${i}" inputmode="numeric" value="${x.n}"></label>`}).join('')+'<p><button class="main" id="apply">تأیید و به‌روزرسانی قیمت‌ها</button></p>':'<p>قیمتی در عکس پیدا نشد. عکس واضح‌تری بدهید.</p>';
-  }catch(err){out.innerHTML='<p>خواندن عکس انجام نشد. کمی بعد دوباره امتحان کنید.</p>'}
+  }catch(err){out.innerHTML='<p>خواندن عکس انجام نشد. دوباره امتحان کنید.</p><p class="mute" dir="ltr"><small>'+esc(String(err&&(err.code||err.message)||err).slice(0,200))+'</small></p>'}
   finally{input.disabled=false;input.value=''}
 });
 app.addEventListener('click',e=>{
